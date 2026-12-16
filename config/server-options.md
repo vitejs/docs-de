@@ -1,0 +1,3 @@
+Restrict serving files outside of [`server.fs.allow`](#server-fs-allow), which defaults to the workspace root.
+Restrict which files the dev server can serve, both under the project root and through `/@fs/`. When `server.fs.strict` is set to `true` or `'extended'`, accessing files outside this directory list that aren't imported from an allowed file will result in a 403.
+Whether or not to ignore source files in the server sourcemap, used to populate the `ignoreList` source map field (formerly known as the [`x_google_ignoreList` source map extension](https://developer.chrome.com/articles/x-google-ignore-list/)).

@@ -1,0 +1,1 @@
+- **Default:** [`server.headers`](./server-options#server-headers)
