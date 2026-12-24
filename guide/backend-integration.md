@@ -1,0 +1,1 @@
+   If you haven't disabled the [module preload polyfill](/config/build-options.md#build-modulepreload), you also need to import the polyfill in your entry
