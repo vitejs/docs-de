@@ -650,9 +650,15 @@ Diese Regeln werden erzwungen, um versehentliches Importieren von Dateien zu ver
 
 ## WebAssembly
 
-Vite unterstützt den Import vorkompilierter `.wasm`-Dateien auf zwei Arten: direkt als [ES-Modul](#esm-integration), wenn Sie nur die Exporte des Moduls benötigen, oder mit [`?init`](#manuelle-initialisierung), wenn Sie die Instanziierung explizit steuern möchten.
+Vite unterstützt den Import vorkompilierter `.wasm`-Dateien auf zwei Arten: direkt als [ES-Modul](#as-es-module), wenn Sie nur die Exporte des Moduls benötigen, oder mit [Source Phase Imports](#with-source-phase-import), wenn Sie die Instanziierung explizit steuern möchten.
 
-### ESM-Integration {#esm-integration}
+::: warning Für den SSR-Build werden nur Laufzeitumgebungen unterstützt, die mit Node.js kompatibel sind
+
+Auf Grund einer fehlenden universellen Möglichkeit eine Datei zu laden, ist die interne Implementierung für direkte `.wasm`-Importe, Source Phase Imports und `.wasm?init` auf das `node:fs`-Modul angewiesen. Das bedeutet, dass diese Features bei SSR-Builds nur in Laufzeitumgebungen funktionieren, die mit Node.js kompatibel sind.
+
+:::
+
+### Als ES-Modul {#as-es-module}
 
 Eine `.wasm`-Datei kann direkt importiert werden. Vite liest die Importe und Exporte des Moduls aus der Binärdatei, instanziiert es und stellt seine Exporte als benannte ES-Modul-Exporte bereit:
 
@@ -678,11 +684,9 @@ export function add(a: number, b: number): number
 
 :::
 
-::: details Unterstützung für Source Phase Imports
+### Mit Source Phase Import {#with-source-phase-import}
 
-#### Source Phase Imports {#source-phase-imports}
-
-Das ESM-Integration-Proposal definiert außerdem [Source Phase Imports](https://github.com/tc39/proposal-source-phase-imports) für `.wasm`-Dateien. Diese liefern Ihnen das kompilierte [`WebAssembly.Module`](https://developer.mozilla.org/en-US/docs/WebAssembly/JavaScript_interface/Module), ohne es zu instanziieren, und überlassen die Instanziierung vollständig Ihnen. Dies ist der Standardweg, um die Kontrolle über die Instanziierung zu übernehmen, und wird die empfohlene Alternative zu [`?init`](#manual-initialization) sein, sobald [TypeScript 7.1](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-beta/#source-phase-imports) als stabile Version veröffentlicht ist:
+Das ESM-Integration-Proposal definiert außerdem [Source Phase Imports](https://github.com/tc39/proposal-source-phase-imports) für `.wasm`-Dateien. Diese liefern Ihnen das kompilierte [`WebAssembly.Module`](https://developer.mozilla.org/en-US/docs/WebAssembly/JavaScript_interface/Module), ohne es zu instanziieren, und überlassen die Instanziierung vollständig Ihnen. Beachten Sie, dass diese Syntax TypeScript 7.1+ erfordert.
 
 ```js
 import source mod from './example.wasm'
@@ -712,11 +716,25 @@ Auch die dynamische Form wird zum `WebAssembly.Module` aufgelöst:
 const mod = await import.source('./example.wasm')
 ```
 
-:::
+### URL abrufen {#getting-the-url}
+
+Wenn Sie die URL der Wasm-Datei benötigen, verwenden Sie einen [expliziten URL-Import](./assets#explicit-url-imports), um das Asset aufzulösen:
+
+```js
+import wasmUrl from 'foo.wasm?url'
+
+const main = () => {
+  // `wasmUrl` verwenden
+}
+
+main()
+```
+
+::: details Veraltet: `.wasm?init`
 
 ### Manuelle Initialisierung {#manual-initialization}
 
-Wenn Sie steuern möchten, wann und wie das Modul instanziiert wird, importieren Sie es mit `?init`. Der Standardexport wird eine Initialisierungsfunktion sein, die ein Promise der [`WebAssembly.Instance`](https://developer.mozilla.org/en-US/docs/WebAssembly/JavaScript_interface/Instance) zurückgibt:
+Vite unterstützt einen nicht standardisierten `.wasm?init`-Import. Der Standardexport ist eine Initialisierungsfunktion, die ein Promise der [`WebAssembly.Instance`](https://developer.mozilla.org/en-US/docs/WebAssembly/JavaScript_interface/Instance) zurückgibt:
 
 ```js
 import init from './example.wasm?init'
@@ -740,31 +758,7 @@ init({
 })
 ```
 
-Im Produktions-Build werden `.wasm`-Dateien, die kleiner als `assetsInlineLimit` sind, als base64-Strings inlined. Andernfalls werden sie wie ein [statisches Asset](./assets) behandelt und bei Bedarf abgerufen.
-
-::: warning Für den SSR-Build werden nur Laufzeitumgebungen unterstützt, die mit Node.js kompatibel sind
-
-Auf Grund einer fehlenden universellen Möglichkeit eine Datei zu laden, ist die interne Implementierung für direkte `.wasm`-Importe, Source Phase Imports und `.wasm?init` auf das `node:fs`-Modul angewiesen. Das bedeutet, dass diese Features bei SSR-Builds nur in Laufzeitumgebungen funktioniert, die mit Node.js kompatibel sind.
-
 :::
-
-### Zugriff auf das WebAssembly-Modul
-
-Wenn Sie Zugriff auf das "Modul"-Objekt benötigen, z.B. um es mehrfach zu instanziieren, verwenden Sie einen [expliziten URL-Import](./assets#explicit-url-imports), um das Asset aufzulösen, und führen Sie dann die Instanziierung durch:
-
-```js
-import wasmUrl from 'foo.wasm?url'
-
-const main = async () => {
-  const responsePromise = fetch(wasmUrl)
-  const { module, instance } = await WebAssembly.instantiateStreaming(
-    responsePromise
-  )
-  /* ... */
-}
-
-main()
-```
 
 ## Web Workers
 
@@ -888,9 +882,6 @@ Vite generiert automatisch `<link rel="modulepreload">` Direktiven für Eintrags
 
 In realen Anwendungen erzeugt Rollup oft "gemeinsame" Chunks - Code, der von zwei oder mehreren anderen Chunks gemeinsam genutzt wird. In Kombination mit dynamischen Importen kommt es häufig zu folgendem Szenario:
 
-<script setup>
-import graphSvg from '../images/graph.svg?raw'
-</script>
 <svg-image :svg="graphSvg" />
 
 In den nicht optimierten Szenarien muss der Browser beim Import des asynchronen Chunks "A" zunächst "A" anfordern und analysieren, bevor er herausfinden kann, dass er auch den gemeinsamen Chunk "C" benötigt. Dies führt zu einem zusätzlichen Netzwerk-Roundtrip:
@@ -924,3 +915,24 @@ Mithilfe von Import Maps lässt sich dieses Problem vermeiden. Ist diese Optimie
 Beachten Sie, dass diese Optimierung derzeit nicht für CSS und Assets gilt. Wenn Sie ein Asset aktualisieren, werden die Chunks, die darauf verweisen, invalidiert. Die Invalidierung kaskadiert dabei jedoch nicht weiter, und der Chunk, der den invalidierten Chunk importiert, wird nicht invalidiert.
 
 Um diese Funktion zu aktivieren, setzen Sie [`build.chunkImportMap`](/config/build-options.md#build-chunkimportmap) auf `true`.
+
+<script setup>
+import { useRouter } from 'vitepress'
+import { watchPostEffect } from 'vue'
+import graphSvg from '../images/graph.svg?raw'
+
+const router = useRouter()
+const hashRedirects = new Map([
+  ['#esm-integration', '#as-es-module'],
+  ['#accessing-the-webassembly-module', '#getting-the-url'],
+])
+
+watchPostEffect(() => {
+  const hash = hashRedirects.get(router.route.hash)
+  if (typeof window !== 'undefined' && hash) {
+    void router.go(`${location.pathname}${location.search}${hash}`, {
+      replace: true,
+    })
+  }
+})
+</script>
