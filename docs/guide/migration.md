@@ -203,6 +203,57 @@ Die Option `build.rollupOptions.watch.chokidar` wurde entfernt. Bitte wechseln S
 
 Die Option `output.manualChunks` ist veraltet. Rolldown verfügt über die flexiblere Option [`codeSplitting`](https://rolldown.rs/reference/OutputOptions.codeSplitting). Weitere Informationen zu `codeSplitting` finden Sie in der Dokumentation von Rolldown: [Manual Code Splitting - Rolldown](https://rolldown.rs/in-depth/manual-code-splitting).
 
+### Entfernte Option `build.rollupOptions.output.experimentalMinChunkSize` {#removed-build-rollupoptions-output-experimentalminchunksize-option}
+
+Die Option `build.rollupOptions.output.experimentalMinChunkSize` wird nicht mehr unterstützt, und Rolldown hat keine Option, die kleine Chunks auf dieselbe Weise zusammenführt (`codeSplitting.minSize` führt keine Chunks zusammen, sondern überspringt nur `groups`, die zu klein sind). Wenn Sie sie verwendet haben, um viele kleine Dateien zu vermeiden, können Sie stattdessen [`codeSplitting.inlineChunks`](https://rolldown.rs/in-depth/inline-chunks) (Vite 8.4.4+) verwenden. Damit werden kleine gemeinsam genutzte Chunks in die Chunks kopiert, die sie importieren.
+
+Falls Ihre Konfiguration noch `build.rollupOptions` verwendet, benennen Sie es zuerst in `build.rolldownOptions` um. Sind beide gesetzt, ignoriert Vite `rollupOptions` ohne Warnung.
+
+Für eine App mit einer einzigen HTML-Seite beginnen Sie mit dieser Konfiguration:
+
+```js
+import { defineConfig } from 'vite'
+
+export default defineConfig({
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          // Gemeinsam genutzte Chunks unter 10 KiB (vor der Minifizierung)
+          // in die Chunks kopieren, die sie importieren
+          inlineChunks: {
+            maxSize: 10 * 1024,
+            // Chunks mit Styles getrennt lassen, da das Kopieren
+            // ändern kann, welche Style-Regel greift
+            exclude:
+              /\.(css|scss|sass|less|styl|stylus|pcss|postcss|sss)(\?|$)/,
+          },
+          groups: [
+            // Den beim Start benötigten Code zusammenhalten
+            {
+              name: 'initial',
+              tags: ['$initial'],
+              includeDependenciesRecursively: false,
+            },
+          ],
+        },
+      },
+    },
+  },
+})
+```
+
+Ihr bisheriger Wert für `experimentalMinChunkSize` lässt sich nicht übertragen. Beginnen Sie daher mit 10 KiB und vergleichen Sie, wie viele Dateien Ihre Seiten laden. Die erste Seite lädt eventuell ein paar Dateien mehr, prüfen Sie also auch andere Seiten.
+
+Manche Apps benötigen eine andere Konfiguration:
+
+- **Gemeinsam genutzte Komponenten mit Styles:** `exclude` hält sie in separaten Dateien. Wenn Ihre Styles nicht [von der Reihenfolge der Regeln abhängen](https://rolldown.rs/in-depth/inline-chunks#plugins), können Sie es entfernen, damit Seiten weniger Dateien laden.
+- **Bestehende `manualChunks` oder `groups`:** `manualChunks` wird ignoriert, wenn `codeSplitting` gesetzt ist. Um eine `manualChunks`-Funktion beizubehalten, fügen Sie sie als Gruppe hinzu: `{ name: manualChunks }`. Platzieren Sie sie und alle Vendor-Gruppen vor der Gruppe `initial`, die sonst die beim Start geladenen Module übernimmt.
+- **Viele kleine Module, die mit `import()` geladen werden, etwa Icons:** `inlineChunks` führt sie nicht zusammen. Wenn es in Ordnung ist, sie alle gemeinsam zu laden, fügen Sie nach der Gruppe `initial` eine Gruppe für sie hinzu, z. B. `{ name: 'icons', test: /[\\/]icons[\\/]/, includeDependenciesRecursively: false }`.
+- **Mehrere HTML-Seiten:** Entfernen Sie die Gruppe `initial`. Mit ihr würde jede Seite den Startcode aller Seiten laden.
+- **SSR- oder Bibliotheks-Builds:** Diese Builds schlagen mit dieser Konfiguration fehl, da sie die [Voraussetzungen von `inlineChunks`](https://rolldown.rs/in-depth/inline-chunks#usage) nicht erfüllen. Setzen Sie diese Optionen bei einer App mit SSR stattdessen in `environments.client.build.rolldownOptions`. Verwenden Sie diese Konfiguration nicht für eine Bibliothek.
+- **Ein Meta-Framework wie SvelteKit oder React Router im Framework-Modus:** Diese Konfiguration kann den Build fehlschlagen lassen. Wie die Aufteilung in Chunks konfiguriert wird, entnehmen Sie der Dokumentation des Frameworks.
+
 ### `build()` wirft `BundleError`
 
 _Diese Änderung betrifft nur Nutzer:innen der JS-API._
