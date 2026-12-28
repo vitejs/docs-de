@@ -18,13 +18,13 @@ Dieser Import führt im Browser zu einem Fehler. Vite erkennt solche "bare modul
 
 **Abhängigkeiten werden stark zwischengespeichert**
 
-Vite zwischenspeichert Abhängigkeitsanfragen über HTTP-Header. Wenn Sie also eine Abhängigkeit lokal bearbeiten/fehlerbeheben möchten, befolgen Sie die Schritte [hier](./dep-pre-bundling#browser-cache).
+Vite zwischenspeichert Abhängigkeitsanfragen über HTTP-Header. Wenn du also eine Abhängigkeit lokal bearbeiten/fehlerbeheben möchtest, befolge die Schritte [hier](./dep-pre-bundling#browser-cache).
 
 ## Hot Module Replacement (HMR)
 
 Vite bietet eine [HMR-API](./api-hmr) über nativen ESM. Frameworks mit HMR-Fähigkeiten können diese API nutzen, um sofortige und präzise Aktualisierungen ohne Neuladen der Seite oder Verlust des Anwendungsstatus bereitzustellen. Vite bietet First-Party-HMR-Integrationen für [Vue Single File Components](https://github.com/vitejs/vite-plugin-vue/tree/main/packages/plugin-vue) und [React Fast Refresh](https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react). Es gibt auch offizielle Integrationen für Preact über [@prefresh/vite](https://github.com/JoviDeCroock/prefresh/tree/main/packages/vite).
 
-Beachten Sie, dass Sie diese nicht manuell einrichten müssen - wenn Sie [eine App über `create-vite`](./) erstellen, sind diese Vorlagen bereits für Sie vorconfiguriert.
+Beachte, dass du diese nicht manuell einrichten musst - wenn du [eine App über `create-vite`](./) erstellst, sind diese Vorlagen bereits für dich vorkonfiguriert.
 
 ## TypeScript
 
@@ -32,19 +32,19 @@ Vite unterstützt das Importieren von `.ts`-Dateien von Haus aus.
 
 ### Nur Transpilation
 
-Beachten Sie, dass Vite nur Transpilierung für `.ts`-Dateien durchführt und **keine** Typüberprüfung durchführt. Es geht davon aus, dass die Typüberprüfung von Ihrer IDE und Ihrem Build-Prozess durchgeführt wird.
+Beachte, dass Vite nur Transpilierung für `.ts`-Dateien durchführt und **keine** Typüberprüfung durchführt. Es geht davon aus, dass die Typüberprüfung von deiner IDE und deinem Build-Prozess durchgeführt wird.
 
 Der Grund, warum Vite die Typüberprüfung nicht im Rahmen des Transformationsprozesses durchführt, ist, dass diese beiden Aufgaben grundlegend unterschiedlich arbeiten. Transpilation kann auf Dateiebene arbeiten und passt perfekt zum on-demand-Kompiliermodell von Vite. Im Vergleich dazu erfordert die Typüberprüfung Kenntnisse über den gesamten Modulgraphen. Das Hineinzwängen der Typüberprüfung in den Transformationsprozess von Vite wird zwangsläufig die Geschwindigkeitsvorteile von Vite beeinträchtigen.
 
-Vites Aufgabe ist es, Ihre Quellmodule so schnell wie möglich in eine Form zu bringen, die im Browser ausgeführt werden kann. Zu diesem Zweck empfehlen wir, statische Analyseprüfungen aus dem Transformationsprozess von Vite auszulagern. Dieses Prinzip gilt auch für andere statische Analyseprüfungen wie ESLint.
+Vites Aufgabe ist es, deine Quellmodule so schnell wie möglich in eine Form zu bringen, die im Browser ausgeführt werden kann. Zu diesem Zweck empfehlen wir, statische Analyseprüfungen aus dem Transformationsprozess von Vite auszulagern. Dieses Prinzip gilt auch für andere statische Analyseprüfungen wie ESLint.
 
-- Für Production-Builds können Sie den Befehl `tsc --noEmit` zusätzlich zum Build-Befehl von Vite ausführen.
+- Für Production-Builds kannst du den Befehl `tsc --noEmit` zusätzlich zum Build-Befehl von Vite ausführen.
 
-- Während der Entwicklung, wenn Sie mehr als nur IDE-Hinweise benötigen, empfehlen wir das Ausführen von `tsc --noEmit --watch` in einem separaten Prozess oder die Verwendung von [vite-plugin-checker](https://github.com/fi3ework/vite-plugin-checker), wenn Sie Typfehler direkt im Browser gemeldet haben möchten.
+- Während der Entwicklung, wenn du mehr als nur IDE-Hinweise benötigst, empfehlen wir das Ausführen von `tsc --noEmit --watch` in einem separaten Prozess oder die Verwendung von [vite-plugin-checker](https://github.com/fi3ework/vite-plugin-checker), wenn du Typfehler direkt im Browser gemeldet haben möchtest.
 
 Vite verwendet [Oxc Transformer](https://oxc.rs/docs/guide/usage/transformer.html), um TypeScript in JavaScript zu transpilieren, was schneller ist als das native `tsc`, und HMR-Updates können in weniger als 50 ms im Browser reflektiert werden.
 
-Verwenden Sie die [Type-Only Imports and Export](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-8.html#type-only-imports-and-export)-Syntax, um potenzielle Probleme wie falsche Bündelung von nur-Typ-Imports zu vermeiden, zum Beispiel:
+Verwende die [Type-Only Imports and Export](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-8.html#type-only-imports-and-export)-Syntax, um potenzielle Probleme wie falsche Bündelung von nur-Typ-Imports zu vermeiden, zum Beispiel:
 
 ```ts
 import type { T } from 'only/types'
@@ -67,9 +67,9 @@ Sollte auf `true` gesetzt werden.
 
 Der Grund dafür ist, dass Oxc Transformer nur die Transpilierung ohne Typinformationen durchführt und bestimmte Funktionen wie `const enum` und implizite nur-Typen-Imports nicht unterstützt.
 
-Sie müssen `"isolatedModules": true` in Ihrer `tsconfig.json` unter `compilerOptions` festlegen, damit TypeScript Sie vor den Funktionen warnt, die nicht mit isolierter Transpilierung funktionieren.
+Du musst `"isolatedModules": true` in deiner `tsconfig.json` unter `compilerOptions` festlegen, damit TypeScript dich vor den Funktionen warnt, die nicht mit isolierter Transpilierung funktionieren.
 
-Falls eine Bibliothek nicht gut mit `"isolatedModules": true` funktioniert, können Sie `"skipLibCheck": true` verwenden, um die Fehler vorübergehend zu unterdrücken, bis sie behoben sind.
+Falls eine Bibliothek nicht gut mit `"isolatedModules": true` funktioniert, kannst du `"skipLibCheck": true` verwenden, um die Fehler vorübergehend zu unterdrücken, bis sie behoben sind.
 
 #### `useDefineForClassFields`
 
@@ -81,9 +81,9 @@ Andere TypeScript-Ziele werden standardmäßig auf `false` gesetzt.
 
 `true` ist das standardmäßige Verhalten der ECMAScript-Laufzeitumgebung.
 
-Wenn Sie eine Bibliothek verwenden, die sich stark auf Klassenfelder stützt, achten Sie bitte auf die beabsichtigte Verwendung dieser Felder durch die Bibliothek.
+Wenn du eine Bibliothek verwendest, die sich stark auf Klassenfelder stützt, achte bitte auf die beabsichtigte Verwendung dieser Felder durch die Bibliothek.
 
-Während die meisten Bibliotheken `"useDefineForClassFields": true"` erwarten, können Sie `useDefineForClassFields` explizit auf `false` setzen, falls Ihre Bibliothek das nicht unterstützt.
+Während die meisten Bibliotheken `"useDefineForClassFields": true"` erwarten, kannst du `useDefineForClassFields` explizit auf `false` setzen, falls deine Bibliothek das nicht unterstützt.
 
 #### `target`
 
@@ -97,7 +97,7 @@ Um das Ziel in dev anzugeben, kann die Option [`oxc.target`](/config/shared-opti
 
 - [TypeScript-Dokumentation](https://www.typescriptlang.org/tsconfig#emitDecoratorMetadata)
 
-Diese Option wird nur teilweise unterstützt. Eine vollständige Unterstützung erfordert Typinferenz durch den TypeScript-Compiler, die nicht unterstützt wird. Details finden Sie in der [Dokumentation von Oxc Transformer](https://oxc.rs/docs/guide/usage/transformer/typescript.html#decorators).
+Diese Option wird nur teilweise unterstützt. Eine vollständige Unterstützung erfordert Typinferenz durch den TypeScript-Compiler, die nicht unterstützt wird. Details findest du in der [Dokumentation von Oxc Transformer](https://oxc.rs/docs/guide/usage/transformer/typescript.html#decorators).
 
 #### `paths`
 
@@ -105,7 +105,7 @@ Diese Option wird nur teilweise unterstützt. Eine vollständige Unterstützung 
 
 [`resolve.tsconfigPaths: true`](/config/shared-options.md#resolve-tsconfigpaths) kann spezifiziert werden, um Vite anzuweisen die `paths`-Option in der `tsconfig.json` zu nutzen, um Importe aufzulösen.
 
-Beachten Sie, dass diese Funktion Performanzeinbußen mit sich bringt und [das TypeScript-Team davon abrät, die Option zu verwenden, um das Verhalten der externen Tools zu verändern](https://www.typescriptlang.org/tsconfig/#paths:~:text=Note%20that%20this%20feature%20does%20not%20change%20how%20import%20paths%20are%20emitted%20by%20tsc%2C%20so%20paths%20should%20only%20be%20used%20to%20inform%20TypeScript%20that%20another%20tool%20has%20this%20mapping%20and%20will%20use%20it%20at%20runtime%20or%20when%20bundling.).
+Beachte, dass diese Funktion Performanzeinbußen mit sich bringt und [das TypeScript-Team davon abrät, die Option zu verwenden, um das Verhalten der externen Tools zu verändern](https://www.typescriptlang.org/tsconfig/#paths:~:text=Note%20that%20this%20feature%20does%20not%20change%20how%20import%20paths%20are%20emitted%20by%20tsc%2C%20so%20paths%20should%20only%20be%20used%20to%20inform%20TypeScript%20that%20another%20tool%20has%20this%20mapping%20and%20will%20use%20it%20at%20runtime%20or%20when%20bundling.).
 
 
 #### Andere Compiler-Optionen, die das Build-Ergebnis beeinflussen
@@ -121,12 +121,12 @@ Beachten Sie, dass diese Funktion Performanzeinbußen mit sich bringt und [das T
 - [`experimentalDecorators`](https://www.typescriptlang.org/tsconfig#experimentalDecorators)
 
 ::: tip `skipLibCheck`
-Vite-Start-Vorlagen haben `"skipLibCheck": true` gesetzt, um die Überprüfung von Abhängigkeiten zu vermeiden, da sie möglicherweise nur bestimmte Versionen und Konfigurationen von TypeScript unterstützen. Mehr dazu erfahren Sie unter [vuejs/vue-cli#5688](https://github.com/vuejs/vue-cli/pull/5688).
+Vite-Start-Vorlagen haben `"skipLibCheck": true` gesetzt, um die Überprüfung von Abhängigkeiten zu vermeiden, da sie möglicherweise nur bestimmte Versionen und Konfigurationen von TypeScript unterstützen. Mehr dazu erfährst du unter [vuejs/vue-cli#5688](https://github.com/vuejs/vue-cli/pull/5688).
 :::
 
 ### Client-Typen
 
-Die Standardtypen von Vite sind für die Node.js-API. Um die Umgebung von clientseitigem Code in einer Vite-Anwendung zu optimieren, fügen Sie `vite/client` to `compilerOptions.types` in der `tsconfig.json`: hinzu:
+Die Standardtypen von Vite sind für die Node.js-API. Um die Umgebung von clientseitigem Code in einer Vite-Anwendung zu optimieren, füge `vite/client` zu `compilerOptions.types` in der `tsconfig.json` hinzu:
 
 ```json [tsconfig.json]
 {
@@ -136,12 +136,12 @@ Die Standardtypen von Vite sind für die Node.js-API. Um die Umgebung von client
 }
 ```
 
-Beachten Sie, dass wenn [`compilerOptions.types`](https://www.typescriptlang.org/tsconfig#types) angegeben ist, werden nur diese Pakete in den globalen Bereich aufgenommen (anstelle aller sichtbaren „@types“-Pakete). Dies wird seit TS 5.9 empfohlen.
+Beachte: Wenn [`compilerOptions.types`](https://www.typescriptlang.org/tsconfig#types) angegeben ist, werden nur diese Pakete in den globalen Bereich aufgenommen (anstelle aller sichtbaren „@types“-Pakete). Dies wird seit TS 5.9 empfohlen.
 
 
 ::: details Using triple-slash directive
 
-Alternativ können Sie eine `d.ts`-Deklarationsdatei anlegen:
+Alternativ kannst du eine `d.ts`-Deklarationsdatei anlegen:
 
 ```typescript [vite-env.d.ts]
 /// <reference types="vite/client" />
@@ -155,24 +155,24 @@ Alternativ können Sie eine `d.ts`-Deklarationsdatei anlegen:
 - Typen für die [HMR-API](./api-hmr) unter `import.meta.hot`
 
 ::: tip
-Um die Standardtypisierung außer Kraft zu setzen, fügen Sie eine Typdefinitionsdatei hinzu, die Ihre Typisierungen enthält. Fügen Sie dann die Typreferenz vor "vite/client" ein.
+Um die Standardtypisierung außer Kraft zu setzen, füge eine Typdefinitionsdatei hinzu, die deine Typisierungen enthält. Füge dann die Typreferenz vor "vite/client" ein.
 
 Zum Beispiel, um den Standardimport von `*.svg` zu einer React-Komponente zu machen:
 
-- `vite-env-override.d.ts` (die Datei, die Ihre Eingaben enthält):
+- `vite-env-override.d.ts` (die Datei, die deine Eingaben enthält):
   ```ts
   declare module '*.svg' {
     const content: React.FC<React.SVGProps<SVGElement>>
     export default content
   }
   ```
-- Wenn Sie `compilerOptions.types` verwenden, stellen Sie sicher, dass die Datei in der `tsconfig.json` enthalten ist:
+- Wenn du `compilerOptions.types` verwendest, stell sicher, dass die Datei in der `tsconfig.json` enthalten ist:
   ```json [tsconfig.json]
   {
     "include": ["src", "./vite-env-override.d.ts"]
   }
   ```
-- Wenn Sie Triple-Slash-Direktiven verwenden, aktualisieren Sie die Datei, die den Verweis auf `vite/client` enthält (normalerweise `vite-env.d.ts`):
+- Wenn du Triple-Slash-Direktiven verwendest, aktualisiere die Datei, die den Verweis auf `vite/client` enthält (normalerweise `vite-env.d.ts`):
   ```ts
   /// <reference types="./vite-env-override.d.ts" />
   /// <reference types="vite/client" />
@@ -182,9 +182,9 @@ Zum Beispiel, um den Standardimport von `*.svg` zu einer React-Komponente zu mac
 
 ## HTML
 
-HTML-Dateien stehen im Mittelpunkt eines Vite-Projekts und dienen als Einstiegspunkte für Ihre Anwendung, wodurch die Erstellung von einseitigen und mehrseitigen Anwendungen vereinfacht wird.
+HTML-Dateien stehen im Mittelpunkt eines Vite-Projekts und dienen als Einstiegspunkte für deine Anwendung, wodurch die Erstellung von einseitigen und mehrseitigen Anwendungen vereinfacht wird.
 
-Alle HTML-Dateien im Stammverzeichnis Ihres Projekts können direkt über den entsprechenden Verzeichnispfad aufgerufen werden:
+Alle HTML-Dateien im Stammverzeichnis deines Projekts können direkt über den entsprechenden Verzeichnispfad aufgerufen werden:
 
 - `<root>/index.html` -> `http://localhost:5173/`
 - `<root>/about.html` -> `http://localhost:5173/about.html`
@@ -222,7 +222,7 @@ Von HTML-Elementen wie `<script type="module" src>` und `<link href>` referenzie
 </html>
 ```
 
-Um die HTML-Verarbeitung für bestimmte Elemente zu deaktivieren, können Sie das Attribut `vite-ignore` zum Element hinzufügen. Dies kann nützlich sein, wenn Sie auf externe Assets oder CDN verweisen.
+Um die HTML-Verarbeitung für bestimmte Elemente zu deaktivieren, kannst du das Attribut `vite-ignore` zum Element hinzufügen. Dies kann nützlich sein, wenn du auf externe Assets oder CDN verweist.
 
 ## Frameworks
 
@@ -242,7 +242,7 @@ Siehe [Plugins Guide](/plugins/) für mehr Informationen.
 
 .jsx"- und "tsx"-Dateien werden ebenfalls von Haus aus unterstützt. JSX Transpilierung wird auch über [Oxc Transformer](https://oxc.rs/docs/guide/usage/transformer.html) gehandhabt.
 
-Das Framework Ihrer Wahl konfiguriert JSX standardmäßig (z. B. Vue-Benutzer sollten das offizielle [@vitejs/plugin-vue-jsx](https://github.com/vitejs/vite-plugin-vue/tree/main/packages/plugin-vue-jsx) Plugin verwenden, das Vue 3-spezifische Funktionen wie HMR, globale Komponentenauflösung, Direktiven und Slots bietet).
+Das Framework deiner Wahl konfiguriert JSX standardmäßig (z. B. Vue-Benutzer sollten das offizielle [@vitejs/plugin-vue-jsx](https://github.com/vitejs/vite-plugin-vue/tree/main/packages/plugin-vue-jsx) Plugin verwenden, das Vue 3-spezifische Funktionen wie HMR, globale Komponentenauflösung, Direktiven und Slots bietet).
 
 Wenn JSX mit einem eigenen Framework verwendet wird, können benutzerdefinierte `jsxFactory` und `jsxFragment` mit der [`oxc` Option](/config/shared-options.md#oxc) konfiguriert werden. Zum Beispiel das Preact-Plugin würde Folgendes nutzen:
 
@@ -260,7 +260,7 @@ export default defineConfig({
 
 Mehr Details in der [Oxc-Transformer-Dokumentation](https://oxc.rs/docs/guide/usage/transformer/jsx.html).
 
-Sie können die JSX-Helfer mit `jsxInject` injizieren (eine Option, die nur für Vite verfügbar ist), um manuelle Importe zu vermeiden:
+Du kannst die JSX-Helfer mit `jsxInject` injizieren (eine Option, die nur für Vite verfügbar ist), um manuelle Importe zu vermeiden:
 
 ```js twoslash [vite.config.js]
 import { defineConfig } from 'vite'
@@ -274,7 +274,7 @@ export default defineConfig({
 
 ## CSS
 
-Der Import von `.css`-Dateien fügt deren Inhalt über ein `<style>`-Tag mit HMR-Unterstützung in die Seite ein. Sie können das verarbeitete CSS auch als Zeichenfolge als Standardexport des Moduls abrufen.
+Der Import von `.css`-Dateien fügt deren Inhalt über ein `<style>`-Tag mit HMR-Unterstützung in die Seite ein. Du kannst das verarbeitete CSS auch als Zeichenfolge als Standardexport des Moduls abrufen.
 
 ### `@import` Inlining und Rebasing
 
@@ -286,7 +286,7 @@ Vite ist vorkonfiguriert, um CSS `@import` Inlining über `postcss-import` zu un
 
 Wenn das Projekt eine gültige PostCSS-Konfiguration enthält (ein beliebiges Format, das von [postcss-load-config](https://github.com/postcss/postcss-load-config) unterstützt wird, z. B. `postcss.config.js`), wird diese automatisch auf alle importierten CSS angewendet.
 
-Beachten Sie, dass die CSS-Minifizierung nach PostCSS ausgeführt wird und die Option [`build.cssTarget`](/config/build-options.md#build-csstarget) verwendet wird.
+Beachte, dass die CSS-Minifizierung nach PostCSS ausgeführt wird und die Option [`build.cssTarget`](/config/build-options.md#build-csstarget) verwendet wird.
 
 ### CSS-Module
 
@@ -305,7 +305,7 @@ document.getElementById('foo').className = classes.red
 
 Das Verhalten von CSS-Modulen kann über die Option [`css.modules`](/config/shared-options.md#css-modules) konfiguriert werden.
 
-Wenn `css.modules.localsConvention` so eingestellt ist, dass camelCase locals aktiviert sind (z.B. `localsConvention: 'camelCaseOnly'`), können Sie auch benannte Importe verwenden:
+Wenn `css.modules.localsConvention` so eingestellt ist, dass camelCase locals aktiviert sind (z.B. `localsConvention: 'camelCaseOnly'`), kannst du auch benannte Importe verwenden:
 
 ```js
 // .apply-color -> applyColor
@@ -337,7 +337,7 @@ Vite verbessert die `@import`-Auflösung für Sass und Less, so dass Vite-Aliase
 
 `@import` alias und url rebasing werden für Stylus aufgrund seiner API-Beschränkungen nicht unterstützt.
 
-Sie können auch CSS-Module in Kombination mit Präprozessoren verwenden, indem Sie der Dateierweiterung `.module` voranstellen, zum Beispiel `style.module.scss`.
+Du kannst auch CSS-Module in Kombination mit Präprozessoren verwenden, indem du der Dateierweiterung `.module` voranstellen, zum Beispiel `style.module.scss`.
 
 ### Deaktivieren der CSS-Injektion in die Seite
 
@@ -349,20 +349,20 @@ import otherStyles from './bar.css?inline' // will not be injected
 ```
 
 :::tip HINWEIS
-Standard- und benannte Importe aus CSS-Dateien (z.B. `import style from './foo.css'`) wurden seit Vite 5 entfernt. Verwenden Sie stattdessen die `?inline`-Query-Komponente.
+Standard- und benannte Importe aus CSS-Dateien (z.B. `import style from './foo.css'`) wurden seit Vite 5 entfernt. Verwende stattdessen die `?inline`-Query-Komponente.
 :::
 
 ### Lightning CSS
 
 Vite verwendet standardmäßig [Lightning CSS](https://lightningcss.dev/), um CSS in Produktions-Builds zu minifizieren. Für die übrige CSS-Verarbeitung wird jedoch weiterhin PostCSS verwendet.
 
-Es gibt eine experimentelle Unterstützung, um die CSS-Verarbeitung vollständig mit Lightning CSS durchzuführen. Sie können sich dafür entscheiden, indem Sie [`css.transformer: 'lightningcss'`](../config/shared-options.md#css-transformer) hinzufügen.
+Es gibt eine experimentelle Unterstützung, um die CSS-Verarbeitung vollständig mit Lightning CSS durchzuführen. Du kannst dich dafür entscheiden, indem du [`css.transformer: 'lightningcss'`](../config/shared-options.md#css-transformer) hinzufügen.
 
-Um dies zu konfigurieren, können Sie Lightning CSS-Optionen an die Konfigurationsoption [`css.lightningcss`](../config/shared-options.md#css-lightningcss) übergeben. Um CSS-Module zu konfigurieren, verwenden Sie [`css.lightningcss.cssModules`](https://lightningcss.dev/css-modules.html) anstelle von [`css.modules`](../config/shared-options.md#css-modules) (die die Art und Weise konfiguriert, wie PostCSS CSS-Module behandelt).
+Um dies zu konfigurieren, kannst du Lightning CSS-Optionen an die Konfigurationsoption [`css.lightningcss`](../config/shared-options.md#css-lightningcss) übergeben. Um CSS-Module zu konfigurieren, verwende [`css.lightningcss.cssModules`](https://lightningcss.dev/css-modules.html) anstelle von [`css.modules`](../config/shared-options.md#css-modules) (die die Art und Weise konfiguriert, wie PostCSS CSS-Module behandelt).
 
 ## Statische Assets
 
-<ScrimbaLink href="https://scrimba.com/intro-to-vite-c03p6pbbdq/~05pq?via=vite" title="Statische Ressourcen in Vite">Sehen Sie sich eine interaktive Lektion auf Scrimba an</ScrimbaLink>
+<ScrimbaLink href="https://scrimba.com/intro-to-vite-c03p6pbbdq/~05pq?via=vite" title="Statische Ressourcen in Vite">Sieh dir eine interaktive Lektion auf Scrimba an</ScrimbaLink>
 
 Beim Importieren eines statischen Assets wird die aufgelöste öffentliche URL zurückgegeben, wenn es bereitgestellt wird:
 
@@ -393,7 +393,7 @@ import Worker from './worker.js?worker'
 import InlineWorker from './worker.js?worker&inline'
 ```
 
-Wenn `experimental.importAttributes` aktiviert ist, können Sie den Inhalt eines Assets außerdem mit `with { type: 'text' }` als UTF-8-String oder mit `with { type: 'bytes' }` als `Uint8Array` importieren.
+Wenn `experimental.importAttributes` aktiviert ist, kannst du den Inhalt eines Assets außerdem mit `with { type: 'text' }` als UTF-8-String oder mit `with { type: 'bytes' }` als `Uint8Array` importieren.
 
 Weitere Einzelheiten unter [Statische Vermögensverwaltung](./assets).
 
@@ -426,7 +426,7 @@ const modules = {
 }
 ```
 
-Sie können dann die Schlüssel des Objekts "Module" durchlaufen, um auf die entsprechenden Module zuzugreifen:
+Du kannst dann die Schlüssel des Objekts "Module" durchlaufen, um auf die entsprechenden Module zuzugreifen:
 
 ```js
 for (const path in modules) {
@@ -436,7 +436,7 @@ for (const path in modules) {
 }
 ```
 
-Übereinstimmende Dateien werden standardmäßig über den dynamischen Import nachgeladen und während des Builds in einzelne Teile aufgeteilt. Wenn Sie lieber alle Module direkt importieren möchten (z. B. im Vertrauen darauf, dass Seiteneffekte in diesen Modulen zuerst angewendet werden), können Sie `{ eager: true }` als zweites Argument übergeben:
+Übereinstimmende Dateien werden standardmäßig über den dynamischen Import nachgeladen und während des Builds in einzelne Teile aufgeteilt. Wenn du lieber alle Module direkt importieren möchtest (z. B. im Vertrauen darauf, dass Seiteneffekte in diesen Modulen zuerst angewendet werden), kannst du `{ eager: true }` als zweites Argument übergeben:
 
 ```js
 const modules = import.meta.glob('./dir/*.js', { eager: true })
@@ -464,7 +464,7 @@ const modules = import.meta.glob(['./dir/*.js', './another/*.js'])
 
 ### Negative Patterns
 
-Negative glob-Muster werden ebenfalls unterstützt (mit dem Präfix `!`). Um einige Dateien aus dem Ergebnis zu ignorieren, können Sie dem ersten Argument "exclude glob patterns" hinzufügen:
+Negative glob-Muster werden ebenfalls unterstützt (mit dem Präfix `!`). Um einige Dateien aus dem Ergebnis zu ignorieren, kannst du dem ersten Argument "exclude glob patterns" hinzufügen:
 
 ```js
 const modules = import.meta.glob(['./dir/*.js', '!**/bar.js'])
@@ -512,7 +512,7 @@ const modules = {
 }
 ```
 
-Setzen Sie `import` auf `default`, um den Standard-Export zu importieren.
+Setze `import` auf `default`, um den Standard-Export zu importieren.
 
 ```ts
 const modules = import.meta.glob('./dir/*.js', {
@@ -533,7 +533,7 @@ const modules = {
 
 #### Benutzerdefinierte Abfragen
 
-Sie können auch die Option `query` verwenden, um Abfragen für Importe zu stellen, zum Beispiel um Assets [als String](/guide/assets.html#importing-asset-as-string) oder [als URL](/guide/assets.html#importing-asset-as-url) zu importieren:
+Du kannst auch die Option `query` verwenden, um Abfragen für Importe zu stellen, zum Beispiel um Assets [als String](/guide/assets.html#importing-asset-as-string) oder [als URL](/guide/assets.html#importing-asset-as-url) zu importieren:
 
 ```ts
 const moduleStrings = import.meta.glob('./dir/*.svg', {
@@ -568,7 +568,7 @@ const modules = import.meta.glob('./dir/*.js', {
 
 #### Import-Attribute {#import-attributes}
 
-Wenn `experimental.importAttributes` aktiviert ist, können Sie mit der Option `with` Attribute an jeden generierten Import übergeben.
+Wenn `experimental.importAttributes` aktiviert ist, kannst du mit der Option `with` Attribute an jeden generierten Import übergeben.
 
 ```js
 const loadMessages = import.meta.glob('./messages/*.txt', {
@@ -581,7 +581,7 @@ const english = await loadMessages['./messages/en.txt']()
 
 #### Basispfad
 
-Sie können auch die `base`-Option nutzen, um einen Basispfad für Importe zu nutzen:
+Du kannst auch die `base`-Option nutzen, um einen Basispfad für Importe zu nutzen:
 
 ```ts twoslash
 import 'vite/client'
@@ -607,7 +607,7 @@ Alle resultierenden Modulschlüssel werden so geändert, dass sie relativ zur Ba
 
 #### Groß-/Kleinschreibung beim Abgleich
 
-Standardmäßig wird beim Glob-Abgleich zwischen Groß- und Kleinschreibung unterschieden. Mit der Option `caseSensitive` können Sie dieses Verhalten ändern:
+Standardmäßig wird beim Glob-Abgleich zwischen Groß- und Kleinschreibung unterschieden. Mit der Option `caseSensitive` kannst du dieses Verhalten ändern:
 
 ```ts twoslash
 import 'vite/client'
@@ -622,12 +622,12 @@ Mit `caseSensitive: false` findet der Glob Dateien unabhängig von der Groß-/Kl
 
 ### Glob Import Caveats
 
-Beachten Sie dies:
+Beachte dies:
 
 - Dies ist ein reines Vite-Feature und kein Web- oder ES-Standard.
 - Die glob-Muster werden wie Import-Spezifizierer behandelt: Sie müssen entweder relativ (beginnen mit `./`) oder absolut (beginnen mit `/`, aufgelöst relativ zum Projektroot) oder ein Alias-Pfad sein (siehe [Option `resolve.alias`](/config/shared-options.md#resolve-alias)).
-- Der Glob-Abgleich erfolgt über [`tinyglobby`](https://github.com/SuperchupuDev/tinyglobby). Sehen Sie sich die Dokumenation für [unterstützte Glob-Muster an](https://superchupu.dev/tinyglobby/comparison).
-- Sie sollten auch beachten, dass alle Argumente in `import.meta.glob` als Literale **übergeben werden müssen**. Sie können KEINE Variablen oder Ausdrücke in ihnen verwenden.
+- Der Glob-Abgleich erfolgt über [`tinyglobby`](https://github.com/SuperchupuDev/tinyglobby). Sieh dir die Dokumentation für [unterstützte Glob-Muster an](https://superchupu.dev/tinyglobby/comparison).
+- Du solltest auch beachten, dass alle Argumente in `import.meta.glob` als Literale **übergeben werden müssen**. Du kannst KEINE Variablen oder Ausdrücke in ihnen verwenden.
 
 ## Dynamischer Import
 
@@ -637,7 +637,7 @@ Beachten Sie dies:
 const module = await import(`./dir/${file}.js`, { with: { type: 'bytes' } })
 ```
 
-Beachten Sie, dass Variablen nur Dateinamen eine Ebene tiefer darstellen. Wenn `file` `'foo/bar'` ist, würde der Import fehlschlagen. Für fortgeschrittene Anwendungen können Sie die Funktion [glob-import](#glob-import) verwenden.
+Beachte, dass Variablen nur Dateinamen eine Ebene tiefer darstellen. Wenn `file` `'foo/bar'` ist, würde der Import fehlschlagen. Für fortgeschrittene Anwendungen kannst du die Funktion [glob-import](#glob-import) verwenden.
 
 Außerdem ist zu beachten, dass der dynamische Import den folgenden Regeln entsprechen muss, um gebündelt zu werden:
 
@@ -650,7 +650,7 @@ Diese Regeln werden erzwungen, um versehentliches Importieren von Dateien zu ver
 
 ## WebAssembly
 
-Vite unterstützt den Import vorkompilierter `.wasm`-Dateien auf zwei Arten: direkt als [ES-Modul](#as-es-module), wenn Sie nur die Exporte des Moduls benötigen, oder mit [Source Phase Imports](#with-source-phase-import), wenn Sie die Instanziierung explizit steuern möchten.
+Vite unterstützt den Import vorkompilierter `.wasm`-Dateien auf zwei Arten: direkt als [ES-Modul](#as-es-module), wenn du nur die Exporte des Moduls benötigst, oder mit [Source Phase Imports](#with-source-phase-import), wenn du die Instanziierung explizit steuern möchtest.
 
 ::: warning Für den SSR-Build werden nur Laufzeitumgebungen unterstützt, die mit Node.js kompatibel sind
 
@@ -676,7 +676,7 @@ Module werden mit aktivierten Proposals für [JS String Builtins](https://github
 
 ::: tip TypeScript-Unterstützung
 
-Da die Typen von `.wasm`-Dateien unbekannt sind, meldet TypeScript Fehler wie `Module '"*.wasm"' has no exported member 'add'`. Um das zu beheben, aktivieren Sie [`allowArbitraryExtensions`](https://www.typescriptlang.org/tsconfig/#allowArbitraryExtensions) in Ihrer `tsconfig.json` und legen neben Ihrer `.wasm`-Datei eine Deklarationsdatei an. Mit aktiviertem `allowArbitraryExtensions` sucht TypeScript beim Auflösen eines `.wasm`-Imports nach einer Deklarationsdatei mit dem Namen `{filename}.d.wasm.ts`. Für `add.wasm` legen Sie zum Beispiel `add.d.wasm.ts` an:
+Da die Typen von `.wasm`-Dateien unbekannt sind, meldet TypeScript Fehler wie `Module '"*.wasm"' has no exported member 'add'`. Um das zu beheben, aktiviere [`allowArbitraryExtensions`](https://www.typescriptlang.org/tsconfig/#allowArbitraryExtensions) in deiner `tsconfig.json` und lege neben deiner `.wasm`-Datei eine Deklarationsdatei an. Mit aktiviertem `allowArbitraryExtensions` sucht TypeScript beim Auflösen eines `.wasm`-Imports nach einer Deklarationsdatei mit dem Namen `{filename}.d.wasm.ts`. Für `add.wasm` legst du zum Beispiel `add.d.wasm.ts` an:
 
 ```ts [add.d.wasm.ts]
 export function add(a: number, b: number): number
@@ -686,17 +686,17 @@ export function add(a: number, b: number): number
 
 ### Mit Source Phase Import {#with-source-phase-import}
 
-Das ESM-Integration-Proposal definiert außerdem [Source Phase Imports](https://github.com/tc39/proposal-source-phase-imports) für `.wasm`-Dateien. Diese liefern Ihnen das kompilierte [`WebAssembly.Module`](https://developer.mozilla.org/en-US/docs/WebAssembly/JavaScript_interface/Module), ohne es zu instanziieren, und überlassen die Instanziierung vollständig Ihnen. Beachten Sie, dass diese Syntax TypeScript 7.1+ erfordert.
+Das ESM-Integration-Proposal definiert außerdem [Source Phase Imports](https://github.com/tc39/proposal-source-phase-imports) für `.wasm`-Dateien. Diese liefern dir das kompilierte [`WebAssembly.Module`](https://developer.mozilla.org/en-US/docs/WebAssembly/JavaScript_interface/Module), ohne es zu instanziieren, und überlassen die Instanziierung vollständig dir. Beachte, dass diese Syntax TypeScript 7.1+ erfordert.
 
 ```js
 import source mod from './example.wasm'
 
-// `mod` ist ein `WebAssembly.Module`; instanziieren Sie es, wann (und wie) Sie möchten
+// `mod` ist ein `WebAssembly.Module`; instanziiere es, wann (und wie) du möchtest
 const instance = await WebAssembly.instantiate(mod)
 instance.exports.test()
 ```
 
-Da Ihnen die `WebAssembly.Instance` gehört, können Sie die eigenen Importe des Moduls bedienen und es so oft wie nötig instanziieren:
+Da dir die `WebAssembly.Instance` gehört, kannst du die eigenen Importe des Moduls bedienen und es so oft wie nötig instanziieren:
 
 ```js
 import source mod from './example.wasm'
@@ -718,7 +718,7 @@ const mod = await import.source('./example.wasm')
 
 ### URL abrufen {#getting-the-url}
 
-Wenn Sie die URL der Wasm-Datei benötigen, verwenden Sie einen [expliziten URL-Import](./assets#explicit-url-imports), um das Asset aufzulösen:
+Wenn du die URL der Wasm-Datei benötigst, verwende einen [expliziten URL-Import](./assets#explicit-url-imports), um das Asset aufzulösen:
 
 ```js
 import wasmUrl from 'foo.wasm?url'
@@ -792,13 +792,13 @@ const worker = new MyWorker()
 
 Das Arbeitsskript kann auch ESM-`import`-Anweisungen anstelle von ìmportScripts()`Ω verwenden. **Anmerkung**: Während der Entwicklung ist dies auf [browser native support](https://caniuse.com/?search=module%20worker) angewiesen, aber für den Produktions-Build wird es wegkompiliert.
 
-Standardmäßig wird das Arbeitsskript als separater Chunk im Produktions-Build ausgegeben. Wenn Sie den Worker als base64-String einbinden möchten, fügen Sie die Abfrage `inline` hinzu:
+Standardmäßig wird das Arbeitsskript als separater Chunk im Produktions-Build ausgegeben. Wenn du den Worker als base64-String einbinden möchtest, füge die Abfrage `inline` hinzu:
 
 ```js
 import MyWorker from './worker?worker&inline'
 ```
 
-Wenn Sie den Worker als URL abrufen möchten, fügen Sie die Abfrage `url` hinzu:
+Wenn du den Worker als URL abrufen möchtest, füge die Abfrage `url` hinzu:
 
 ```js
 import MyWorker from './worker?worker&url'
@@ -817,7 +817,7 @@ Falls [`html.cspNonce`](/config/shared-options#html-cspnonce) gesetzt ist, fügt
 Der nonce-Wert eines Meta-Tags mit `property="csp-nonce"` wird von Vite bei Bedarf sowohl während der Entwicklung als auch nach dem Build verwendet.
 
 :::warning
-Stellen Sie sicher, dass Sie den Platzhalter bei jeder Anfrage durch einen eindeutigen Wert ersetzen. Dies ist wichtig, um zu verhindern, dass die Richtlinie einer Ressource umgangen wird, was sonst leicht möglich wäre.
+Stell sicher, dass du den Platzhalter bei jeder Anfrage durch einen eindeutigen Wert ersetzt. Dies ist wichtig, um zu verhindern, dass die Richtlinie einer Ressource umgangen wird, was sonst leicht möglich wäre.
 :::
 
 ### [`data:`](<https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/Sources#scheme-source:~:text=schemes%20(not%20recommended).-,data%3A,-Allows%20data%3A>)
@@ -862,17 +862,17 @@ MIT License
 ...
 ```
 
-Um die Datei an einem anderen Pfad bereitzustellen, kann beispielsweise `{ fileName: 'license.md' }` angegeben werden, damit sie durch `https://example.com/license.md` abgerufen werden kann. Für mehr Informationen, schauen Sie sich die [`build.license`](/config/build-options.md#build-license)-Dokumentation an.
+Um die Datei an einem anderen Pfad bereitzustellen, kann beispielsweise `{ fileName: 'license.md' }` angegeben werden, damit sie durch `https://example.com/license.md` abgerufen werden kann. Für mehr Informationen schau dir die [`build.license`](/config/build-options.md#build-license)-Dokumentation an.
 
 ## Build-Optimierungen
 
-> Die unten aufgeführten Funktionen werden (mit Ausnahme der experimentellen Chunk-Import-Map-Funktion) automatisch als Teil des Build-Prozesses angewendet und müssen nicht explizit konfiguriert werden, es sei denn, Sie möchten sie deaktivieren.
+> Die unten aufgeführten Funktionen werden (mit Ausnahme der experimentellen Chunk-Import-Map-Funktion) automatisch als Teil des Build-Prozesses angewendet und müssen nicht explizit konfiguriert werden, es sei denn, du möchtest sie deaktivieren.
 
 ### CSS-Code-Aufteilung
 
 Vite extrahiert automatisch das CSS, das von Modulen in einem asynchronen Chunk verwendet wird, und erzeugt dafür eine separate Datei. Die CSS-Datei wird automatisch über einen `<link>`-Tag geladen, wenn der zugehörige asynchrone Chunk geladen wird, und der asynchrone Chunk wird garantiert erst ausgewertet, nachdem das CSS geladen wurde, um [FOUC](https://en.wikipedia.org/wiki/Flash_of_unstyled_content#:~:text=A%20flash%20of%20unstyled%20content,before%20all%20information%20is%20retrieved.) zu vermeiden.
 
-Wenn Sie das gesamte CSS lieber in eine einzige Datei extrahiert haben möchten, können Sie die Aufteilung des CSS-Codes deaktivieren, indem Sie [`build.cssCodeSplit`](/config/build-options.md#build-csscodesplit) auf `false` setzen.
+Wenn du das gesamte CSS lieber in eine einzige Datei extrahiert haben möchtest, kannst du die Aufteilung des CSS-Codes deaktivieren, indem du [`build.cssCodeSplit`](/config/build-options.md#build-csscodesplit) auf `false` setzen.
 
 ### Generierung von Preload-Direktiven
 
@@ -902,7 +902,7 @@ Es ist möglich, dass "C" weitere Importe hat, was im nicht optimierten Szenario
 
 Um die Cache-Trefferquote von Chunks zu verbessern, kann Vite eine Import Map für Chunks erstellen. Dadurch wird das Problem der kaskadierenden Cache-Invalidierung vermieden, das bei ES-Modulen auftritt.
 
-Betrachten Sie zum Beispiel folgendes Szenario:
+Betrachte zum Beispiel folgendes Szenario:
 
 ```
 Entry --> A ---> C
@@ -912,9 +912,9 @@ Wird `C` aktualisiert, muss eigentlich nur `C` invalidiert werden. Verweist `A` 
 
 Mithilfe von Import Maps lässt sich dieses Problem vermeiden. Ist diese Optimierung aktiviert, erstellt Vite eine Import Map, die die ID jedes Chunks auf seine URL abbildet, und verwendet in den Import-Anweisungen die Chunk-ID statt der URL. So muss bei einer Aktualisierung nur der aktualisierte Chunk invalidiert werden, während die Chunks, die darauf verweisen, unverändert bleiben.
 
-Beachten Sie, dass diese Optimierung derzeit nicht für CSS und Assets gilt. Wenn Sie ein Asset aktualisieren, werden die Chunks, die darauf verweisen, invalidiert. Die Invalidierung kaskadiert dabei jedoch nicht weiter, und der Chunk, der den invalidierten Chunk importiert, wird nicht invalidiert.
+Beachte, dass diese Optimierung derzeit nicht für CSS und Assets gilt. Wenn du ein Asset aktualisierst, werden die Chunks, die darauf verweisen, invalidiert. Die Invalidierung kaskadiert dabei jedoch nicht weiter, und der Chunk, der den invalidierten Chunk importiert, wird nicht invalidiert.
 
-Um diese Funktion zu aktivieren, setzen Sie [`build.chunkImportMap`](/config/build-options.md#build-chunkimportmap) auf `true`.
+Um diese Funktion zu aktivieren, setze [`build.chunkImportMap`](/config/build-options.md#build-chunkimportmap) auf `true`.
 
 <script setup>
 import { useRouter } from 'vitepress'

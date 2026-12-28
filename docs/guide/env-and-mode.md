@@ -13,7 +13,7 @@ if (import.meta.env.DEV) {
 
 :::
 
-<ScrimbaLink href="https://scrimba.com/intro-to-vite-c03p6pbbdq/~05an?via=vite" title="Umgebungsvariablen in Vite">Sehen Sie sich eine interaktive Lektion auf Scrimba an</ScrimbaLink>
+<ScrimbaLink href="https://scrimba.com/intro-to-vite-c03p6pbbdq/~05an?via=vite" title="Umgebungsvariablen in Vite">Sieh dir eine interaktive Lektion auf Scrimba an</ScrimbaLink>
 
 ## Eingebaute Konstanten
 
@@ -33,37 +33,37 @@ Einige eingebaute Konstanten sind in allen folgenden Fällen verfügbar:
 
 Vite stellt Umgebungsvariablen als Zeichenketten durch das `import.meta.env`-Objekt automatisch bereit.
 
-Variablen mit dem Prefix `VITE_` werden in dem clientseitigen Quellcode verfügbar gemacht, nachdem mit Vite gebündelt wurde. Zur Vermeidung, dass Umgebungsvariablen versehentlich für den Client verfügbar gemacht werden, sollten Sie die Nutzung des Präfixes vermeiden.
+Variablen mit dem Prefix `VITE_` werden in dem clientseitigen Quellcode verfügbar gemacht, nachdem mit Vite gebündelt wurde. Zur Vermeidung, dass Umgebungsvariablen versehentlich für den Client verfügbar gemacht werden, solltest du die Nutzung des Präfixes vermeiden.
 
 ```[.env]
 VITE_SOME_KEY=123
 DB_PASSWORD=foobar
 ```
 
-Der eingelesene Wert von `VITE_SOME_KEY` - `"123"` - wird auf dem Client bereitgestellt, aber der Wert von `DB_PASSWORD` nicht. Sie können dieses Verhalten durch folgenden Code testen:
+Der eingelesene Wert von `VITE_SOME_KEY` - `"123"` - wird auf dem Client bereitgestellt, aber der Wert von `DB_PASSWORD` nicht. Du kannst dieses Verhalten durch folgenden Code testen:
 
 ```js
 console.log(import.meta.env.VITE_SOME_KEY) // "123"
 console.log(import.meta.env.DB_PASSWORD) // undefined
 ```
 
-Wenn Sie das Präfix für die Umgebungsvariablen ändern möchten, sehen Sie sich die [envPrefix](/config/shared-options.html#envprefix) Option an.
+Wenn du das Präfix für die Umgebungsvariablen ändern möchtest, sieh dir die [envPrefix](/config/shared-options.html#envprefix) Option an.
 
 :::tip Env Parsing
 
-Wie bereits oben erwähnt, ist `VITE_SOME_KEY` eine Zahl, gibt aber einen String zurück, wenn sie geparst wird. Das Gleiche gilt auch für boolesche Umgebungsvariablen. Stellen Sie sicher, dass Sie sie in den gewünschten Typ konvertieren, wenn Sie sie in Ihrem Code verwenden.
+Wie bereits oben erwähnt, ist `VITE_SOME_KEY` eine Zahl, gibt aber einen String zurück, wenn sie geparst wird. Das Gleiche gilt auch für boolesche Umgebungsvariablen. Stell sicher, dass du sie in den gewünschten Typ konvertierst, wenn du sie in deinem Code verwendest.
 :::
 
 :::warning Schützen von Geheimnissen
 
-`VITE_*`-Variablen sollten _keine_ sensiblen Informationen wie API-Schlüssel enthalten. Der Wert dieser Variablen wird zum Build-Zeitpunkt im Quellcode gebündelt. Für produktive Deployments sollten Sie den Einsatz eines Backend-Servers oder die Verwendung von Serverless/Edge-Funktionen in Betracht ziehen, um Ihre Geheimnisse richtig abzusichern.
+`VITE_*`-Variablen sollten _keine_ sensiblen Informationen wie API-Schlüssel enthalten. Der Wert dieser Variablen wird zum Build-Zeitpunkt im Quellcode gebündelt. Für produktive Deployments solltest du den Einsatz eines Backend-Servers oder die Verwendung von Serverless/Edge-Funktionen in Betracht ziehen, um deine Geheimnisse richtig abzusichern.
 
 :::
 
 
 ### `.env` Dateien
 
-Vite verwendet [dotenv](https://github.com/motdotla/dotenv), um zusätzliche Umgebungsvariablen aus den folgenden Dateien in Ihrem [Umgebungsverzeichnis](/config/shared-options.md#envdir) zu laden:
+Vite verwendet [dotenv](https://github.com/motdotla/dotenv), um zusätzliche Umgebungsvariablen aus den folgenden Dateien in deinem [Umgebungsverzeichnis](/config/shared-options.md#envdir) zu laden:
 
 ```
 .env                # in allen Fällen geladen
@@ -80,18 +80,18 @@ Vite lädt immer `.env` und `.env.local` zusätzlich zur modusspezifischen Datei
 
 Darüber hinaus haben Umgebungsvariablen, die bereits bei der Ausführung von Vite vorhanden sind, die höchste Priorität und werden nicht durch `.env`-Dateien überschrieben. Beispiel: Bei der Ausführung von `VITE_SOME_KEY=123 vite build`.
 
-`.env`-Dateien werden zu Beginn von Vite geladen. Starten Sie den Server neu, nachdem Sie Änderungen vorgenommen haben.
+`.env`-Dateien werden zu Beginn von Vite geladen. Starte den Server neu, nachdem du Änderungen vorgenommen hast.
 :::
 
 :::warning Bun Nutzer
 
-Wenn Sie [Bun](https://bun.sh) verwenden, beachten Sie bitte, dass Bun automatisch `.env`-Dateien lädt, bevor Ihr Skript ausgeführt wird. Dieses integrierte Verhalten lädt Umgebungsvariablen direkt in `process.env` und kann die Funktion von Vite beeinträchtigen, da es bestehende `process.env`-Werte berücksichtigt. Workarounds finden Sie unter [oven-sh/bun#5515](https://github.com/oven-sh/bun/issues/5515).
+Wenn du [Bun](https://bun.sh) verwendest, beachte bitte, dass Bun automatisch `.env`-Dateien lädt, bevor dein Skript ausgeführt wird. Dieses integrierte Verhalten lädt Umgebungsvariablen direkt in `process.env` und kann die Funktion von Vite beeinträchtigen, da es bestehende `process.env`-Werte berücksichtigt. Workarounds findest du unter [oven-sh/bun#5515](https://github.com/oven-sh/bun/issues/5515).
 
 :::
 
-Außerdem verwendet Vite [dotenv-expand](https://github.com/motdotla/dotenv-expand), um in env-Dateien geschriebene Variablen zu erweitern. Um mehr über die Syntax zu erfahren, sehen Sie sich [die Dokumentation](https://github.com/motdotla/dotenv-expand#what-rules-does-the-expansion-engine-follow) dazu an.
+Außerdem verwendet Vite [dotenv-expand](https://github.com/motdotla/dotenv-expand), um in env-Dateien geschriebene Variablen zu erweitern. Um mehr über die Syntax zu erfahren, sieh dir [die Dokumentation](https://github.com/motdotla/dotenv-expand#what-rules-does-the-expansion-engine-follow) dazu an.
 
-Beachten Sie, dass Sie, wenn Sie `$` in Ihrem Umgebungscode verwenden möchten, es mit `\` escapen müssen.
+Beachte, dass du `$` mit `\` escapen musst, wenn du es in deinem Umgebungscode verwenden möchtest.
 
 ```[.env]
 KEY=123
@@ -119,20 +119,20 @@ Um Interoperabilitätsprobleme zu vermeiden, wird empfohlen, sich nicht auf dies
 
 :::warning Lokale `.env`-Dateien ignorieren
 
-`.env.*.local`-Dateien sind nur lokal und können sensible Variablen enthalten. Sie sollten `*.local` zu Ihrer `.gitignore` hinzufügen, um das Einchecken in Git zu vermeiden.
+`.env.*.local`-Dateien sind nur lokal und können sensible Variablen enthalten. Du solltest `*.local` zu deiner `.gitignore` hinzufügen, um das Einchecken in Git zu vermeiden.
 
 :::
 
 
 ## IntelliSense für TypeScript
 
-Standardmäßig stellt Vite Typdefinitionen für `import.meta.env` in [`vite/client.d.ts`](https://github.com/vitejs/vite/blob/main/packages/vite/client.d.ts) bereit. Obwohl Sie in `.env.[mode]`-Dateien weitere benutzerdefinierte Umgebungsvariablen definieren können, möchten Sie möglicherweise TypeScript IntelliSense für benutzerdefinierte Umgebungsvariablen erhalten, die mit `VITE_` beginnen.
+Standardmäßig stellt Vite Typdefinitionen für `import.meta.env` in [`vite/client.d.ts`](https://github.com/vitejs/vite/blob/main/packages/vite/client.d.ts) bereit. Obwohl du in `.env.[mode]`-Dateien weitere benutzerdefinierte Umgebungsvariablen definieren kannst, möchtest du möglicherweise TypeScript IntelliSense für benutzerdefinierte Umgebungsvariablen erhalten, die mit `VITE_` beginnen.
 
-Um dies zu erreichen, können Sie eine `vite-env.d.ts`-Datei im `src`-Verzeichnis erstellen und `ImportMetaEnv` wie folgt erweitern:
+Um dies zu erreichen, kannst du eine `vite-env.d.ts`-Datei im `src`-Verzeichnis erstellen und `ImportMetaEnv` wie folgt erweitern:
 
 ```typescript [vite-env.d.ts]
 interface ViteTypeOptions {
-  // Durch das Hinzufügen der Zeile, können Sie den Typ von ImportMetaEnv strikt machen,
+  // Durch das Hinzufügen der Zeile kannst du den Typ von ImportMetaEnv strikt machen,
   // um unbekannte Typen zu verbieten.
   // strictImportMetaEnv: unknown
 }
@@ -147,7 +147,7 @@ interface ImportMeta {
 }
 ```
 
-Wenn Ihr Code auf Typen aus Browserumgebungen wie [DOM](https://github.com/microsoft/TypeScript/blob/main/tsc/internal/bundled/libs/lib.dom.d.ts) und [WebWorker](https://github.com/microsoft/TypeScript/blob/main/tsc/internal/bundled/libs/lib.webworker.d.ts) angewiesen ist, können Sie das Feld [lib](https://www.typescriptlang.org/tsconfig#lib) in `tsconfig.json` aktualisieren.
+Wenn dein Code auf Typen aus Browserumgebungen wie [DOM](https://github.com/microsoft/TypeScript/blob/main/tsc/internal/bundled/libs/lib.dom.d.ts) und [WebWorker](https://github.com/microsoft/TypeScript/blob/main/tsc/internal/bundled/libs/lib.webworker.d.ts) angewiesen ist, kannst du das Feld [lib](https://www.typescriptlang.org/tsconfig#lib) in `tsconfig.json` aktualisieren.
 
 ```json [tsconfig.json]
 {
@@ -157,7 +157,7 @@ Wenn Ihr Code auf Typen aus Browserumgebungen wie [DOM](https://github.com/micro
 
 :::warning Importe werden die Typenerweiterung unterbrechen
 
-Wenn die Erweiterung `ImportMetaEnv` nicht funktioniert, stellen Sie sicher, dass Sie keine `import`-Anweisungen in `vite-env.d.ts` haben. Weitere Informationen finden Sie in der [TypeScript-Dokumentation](https://www.typescriptlang.org/docs/handbook/2/modules.html#how-javascript-modules-are-defined).
+Wenn die Erweiterung `ImportMetaEnv` nicht funktioniert, stell sicher, dass du keine `import`-Anweisungen in `vite-env.d.ts` hast. Weitere Informationen findest du in der [TypeScript-Dokumentation](https://www.typescriptlang.org/docs/handbook/2/modules.html#how-javascript-modules-are-defined).
 
 ## HTML-Konstanten ersetzen
 
@@ -183,22 +183,22 @@ Dies bedeutet, dass bei Ausführung von `vite build` die Umgebungsvariablen aus 
 VITE_APP_TITLE=Meine App
 ```
 
-In Ihrer App können Sie den Titel mit `import.meta.env.VITE_APP_TITLE` rendern.
+In deiner App kannst du den Titel mit `import.meta.env.VITE_APP_TITLE` rendern.
 
-In einigen Fällen möchten Sie möglicherweise `vite build` mit einem anderen Modus ausführen, um einen anderen Titel zu rendern. Sie können den standardmäßig verwendeten Modus für einen Befehl überschreiben, indem Sie die Option `--mode` verwenden. Wenn Sie beispielsweise Ihre App für einen Staging-Modus erstellen möchten:
+In einigen Fällen möchtest du möglicherweise `vite build` mit einem anderen Modus ausführen, um einen anderen Titel zu rendern. Du kannst den standardmäßig verwendeten Modus für einen Befehl überschreiben, indem du die Option `--mode` verwendest. Wenn du beispielsweise deine App für einen Staging-Modus erstellen möchtest:
 
 ```bash
 vite build --mode staging
 ```
 
-Und erstellen Sie eine `.env.staging`-Datei:
+Und erstelle eine `.env.staging`-Datei:
 
 ```[.env.staging]
 
 VITE_APP_TITLE=Meine App (staging)
 ```
 
-Da `vite build` standardmäßig eine Produktionsversion erstellt, können Sie dies ebenfalls ändern und eine Entwicklungsversion erstellen, indem Sie einen anderen Modus und eine `.env`-Dateikonfiguration verwenden:
+Da `vite build` standardmäßig eine Produktionsversion erstellt, kannst du dies ebenfalls ändern und eine Entwicklungsversion erstellen, indem du einen anderen Modus und eine `.env`-Dateikonfiguration verwenden:
 
 ```[.env.testing]
 NODE_ENV=development
@@ -231,7 +231,7 @@ Die unterschiedlichen Werte von `NODE_ENV` und `mode` spiegeln sich auch in den 
 
 :::tip `NODE_ENV` in `.env` Dateien
 
-`NODE_ENV=...` kann sowohl im Befehl, als auch in Ihrer `.env`-Datei gesetzt werden. Wenn `NODE_ENV` in einer `.env.[mode]`-Datei angegeben ist, kann der Modus verwendet werden, um seinen Wert zu kontrollieren. Allerdings bleiben sowohl `NODE_ENV` als auch Modi zwei verschiedene Konzepte.
+`NODE_ENV=...` kann sowohl im Befehl, als auch in deiner `.env`-Datei gesetzt werden. Wenn `NODE_ENV` in einer `.env.[mode]`-Datei angegeben ist, kann der Modus verwendet werden, um seinen Wert zu kontrollieren. Allerdings bleiben sowohl `NODE_ENV` als auch Modi zwei verschiedene Konzepte.
 
-Der Hauptvorteil von `NODE_ENV=...` im Befehl ist, dass es Vite erlaubt, den Wert frühzeitig zu erkennen. Es erlaubt Ihnen auch, `process.env.NODE_ENV` in Ihrer Vite-Konfiguration auszulesen, da Vite die env-Dateien nur laden kann, wenn die Konfiguration ausgewertet wird.
+Der Hauptvorteil von `NODE_ENV=...` im Befehl ist, dass es Vite erlaubt, den Wert frühzeitig zu erkennen. Es erlaubt dir auch, `process.env.NODE_ENV` in deiner Vite-Konfiguration auszulesen, da Vite die env-Dateien nur laden kann, wenn die Konfiguration ausgewertet wird.
 :::
