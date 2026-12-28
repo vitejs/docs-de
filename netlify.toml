@@ -1,5 +1,5 @@
 [build.environment]
-  NODE_VERSION = "24"
+  NODE_VERSION = "26"
 
 [build]
   publish = "docs/.vitepress/dist"
