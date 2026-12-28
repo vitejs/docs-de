@@ -38,9 +38,9 @@ Siehe [Umgebungsvariablen und Modi](/guide/env-and-mode) für weitere Details.
 
 - **Typ:** `string | string[] | { [entryAlias: string]: string }`
 
-Einstiegspunkte Ihrer Anwendung, aufgelöst relativ zum Projekt-Root. Dient als Standardwert für [`build.rolldownOptions.input`](/config/build-options#build-rolldownoptions), [`build.lib.entry`](/config/build-options#build-lib), [`build.ssr`](/config/build-options#build-ssr) (falls `true`) und [`optimizeDeps.entries`](/config/dep-optimization-options#optimizedeps-entries), sofern diese nicht explizit gesetzt sind.
+Einstiegspunkte deiner Anwendung, aufgelöst relativ zum Projekt-Root. Dient als Standardwert für [`build.rolldownOptions.input`](/config/build-options#build-rolldownoptions), [`build.lib.entry`](/config/build-options#build-lib), [`build.ssr`](/config/build-options#build-ssr) (falls `true`) und [`optimizeDeps.entries`](/config/dep-optimization-options#optimizedeps-entries), sofern diese nicht explizit gesetzt sind.
 
-Das ist nützlich, wenn Ihre Anwendung keinen `index.html`-Einstieg verwendet: So müssen Sie den Einstieg nur einmal angeben, statt ihn in den oben genannten Optionen zu wiederholen.
+Das ist nützlich, wenn deine Anwendung keinen `index.html`-Einstieg verwendet: So musst du den Einstieg nur einmal angeben, statt ihn in den oben genannten Optionen zu wiederholen.
 
 ```js twoslash [vite.config.js]
 import { defineConfig } from 'vite'
@@ -70,7 +70,7 @@ export default defineConfig({
 ```
 
 :::tip HINWEIS
-Für TypeScript-Benutzer stellen Sie sicher, dass Sie die Typerklärungen in der Datei `vite-env.d.ts` hinzufügen, um Typprüfungen und Intellisense zu erhalten.
+Wenn du TypeScript verwendest, stell sicher, dass du die Typerklärungen in der Datei `vite-env.d.ts` hinzufügst, um Typprüfungen und Intellisense zu erhalten.
 
 Beispiel:
 
@@ -103,7 +103,7 @@ Siehe [Das `public`-Verzeichnis](/guide/assets#the-public-directory) für weiter
 - **Typ:** `string`
 - **Standard:** `"node_modules/.vite"`
 
-Verzeichnis zur Speicherung von Cache-Dateien. Dateien in diesem Verzeichnis sind vorab gebündelte Abhängigkeiten oder einige andere von Vite generierte Cache-Dateien, die die Leistung verbessern können. Sie können die Flagge `--force` verwenden oder das Verzeichnis manuell löschen, um die Cache-Dateien neu zu generieren. Der Wert kann entweder ein absoluter Dateisystempfad oder ein Pfad relativ zum Projektstamm sein. Standardmäßig auf `.vite`, wenn keine `package.json` erkannt wird.
+Verzeichnis zur Speicherung von Cache-Dateien. Dateien in diesem Verzeichnis sind vorab gebündelte Abhängigkeiten oder einige andere von Vite generierte Cache-Dateien, die die Leistung verbessern können. Du kannst die Flagge `--force` verwenden oder das Verzeichnis manuell löschen, um die Cache-Dateien neu zu generieren. Der Wert kann entweder ein absoluter Dateisystempfad oder ein Pfad relativ zum Projektstamm sein. Standardmäßig auf `.vite`, wenn keine `package.json` erkannt wird.
 
 ## resolve.alias
 
@@ -119,7 +119,7 @@ Beim Aliasieren von Dateisystempfaden sollten immer absolute Pfade verwendet wer
 Fortgeschrittene benutzerdefinierte Auflösung kann über [Plugins](/guide/api-plugin) erreicht werden.
 
 ::: warning Verwendung mit SSR
-Wenn Sie Aliase für [SSR-externe Abhängigkeiten](/guide/ssr.md#ssr-externals) konfiguriert haben, möchten Sie möglicherweise die tatsächlichen `node_modules`-Pakete als Alias festlegen. Sowohl [Yarn](https://classic.yarnpkg.com/en/docs/cli/add/#toc-yarn-add-alias) als auch [pnpm](https://pnpm.io/aliases/) unterstützen das Aliasieren über das Präfix `npm:`.
+Wenn du Aliase für [SSR-externe Abhängigkeiten](/guide/ssr.md#ssr-externals) konfiguriert hast, möchtest du möglicherweise die tatsächlichen `node_modules`-Pakete als Alias festlegen. Sowohl [Yarn](https://classic.yarnpkg.com/en/docs/cli/add/#toc-yarn-add-alias) als auch [pnpm](https://pnpm.io/aliases/) unterstützen das Aliasieren über das Präfix `npm:`.
 :::
 
 ### Objektformat (`Record<string, string>`)
@@ -158,7 +158,7 @@ Wenn `find` ein regulärer Ausdruck ist, kann die `replacement`-Option [Ersetzun
 
 - **Typ:** `string[]`
 
-Wenn Sie kopierte Kopien derselben Abhängigkeit in Ihrer App haben (wahrscheinlich aufgrund des Hoistings oder verknüpfter Pakete in Monorepos), verwenden Sie diese Option, um Vite dazu zu zwingen, aufgelistete Abhängigkeiten immer auf dieselbe Kopie (aus dem Projektstamm) zu lösen.
+Wenn du kopierte Kopien derselben Abhängigkeit in deiner App hast (wahrscheinlich aufgrund des Hoistings oder verknüpfter Pakete in Monorepos), verwende diese Option, um Vite dazu zu zwingen, aufgelistete Abhängigkeiten immer auf dieselbe Kopie (aus dem Projektstamm) zu lösen.
 
 :::warning SSR + ESM
 Für SSR-Builds funktioniert die Deduplizierung für ESM-Build-Ausgaben, die von `build.rolldownOptions.output` konfiguriert sind, nicht. Ein Workaround besteht darin, CJS-Build-Ausgaben zu verwenden, bis ESM eine bessere Plugin-Unterstützung für die Modulladung hat.
@@ -188,7 +188,7 @@ Hier sind `import` und `require` "Bedingungen". Bedingungen können verschachtel
 
 `development|production` ist ein spezieller Wert, der je nach dem Wert von `process.env.NODE_ENV` durch `production` oder `development` ersetzt wird. Er wird durch `production` ersetzt, wenn `process.env.NODE_ENV === 'production'` ist, und andernfalls durch `development`.
 
-Beachten Sie, dass die Bedingungen `import`, `require` und `default` immer angewendet werden, wenn die Anforderungen erfüllt sind.
+Beachte, dass die Bedingungen `import`, `require` und `default` immer angewendet werden, wenn die Anforderungen erfüllt sind.
 
 Außerdem wird die `style`-Bedingung angewendet, wenn Style-Importe aufgelöst werden, z. B. `@import 'my-library'`. Bei CSS-Pre-Prozessoren werden deren Bedingungen ebenfalls angewendet, das heißt `sass` für Sass und `less` für Less.
 
@@ -197,14 +197,14 @@ Außerdem wird die `style`-Bedingung angewendet, wenn Style-Importe aufgelöst w
 - **Typ:** `string[]`
 - **Standard:** `['browser', 'module', 'jsnext:main', 'jsnext']` (`defaultClientMainFields`)
 
-Liste der Felder in `package.json`, die bei der Auflösung des Einstiegspunktes eines Pakets zu versuchen sind. Beachten Sie, dass dies einen geringeren Vorrang hat als bedingte Exporte, die aus dem Feld `exports` aufgelöst werden: Wenn ein Einstiegspunkt erfolgreich aus `exports` aufgelöst wird, wird das Hauptfeld ignoriert.
+Liste der Felder in `package.json`, die bei der Auflösung des Einstiegspunktes eines Pakets zu versuchen sind. Beachte, dass dies einen geringeren Vorrang hat als bedingte Exporte, die aus dem Feld `exports` aufgelöst werden: Wenn ein Einstiegspunkt erfolgreich aus `exports` aufgelöst wird, wird das Hauptfeld ignoriert.
 
 ## resolve.extensions
 
 - **Typ:** `string[]`
 - **Standard:** `['.mjs', '.js', '.mts', '.ts', '.jsx', '.tsx', '.json']`
 
-Liste der Dateierweiterungen, die für Importe ohne Erweiterungen ausprobiert werden sollen. Beachten Sie, dass es **NICHT** empfohlen wird, Erweiterungen für benutzerdefinierte Importtypen (z. B. `.vue`) auszulassen, da dies die Unterstützung in der IDE und der Typprüfung stören kann.
+Liste der Dateierweiterungen, die für Importe ohne Erweiterungen ausprobiert werden sollen. Beachte, dass es **NICHT** empfohlen wird, Erweiterungen für benutzerdefinierte Importtypen (z. B. `.vue`) auszulassen, da dies die Unterstützung in der IDE und der Typprüfung stören kann.
 
 ## resolve.preserveSymlinks
 
@@ -222,7 +222,7 @@ Durch Aktivieren dieser Einstellung bestimmt Vite die Dateiidentität anhand des
 
 Aktiviert die Funktion der `tsconfig` zur Pfadauflösung. Die Option `paths` in der `tsconfig.json` wird genutzt, um Importe aufzulösen. Siehe [Funktionen](/guide/features.md#paths) für mehr Details.
 
-`paths` gilt nur für Dateien, die eine `tsconfig.json` über ihre Felder `files` oder `include` erfasst. Dateien mit Nicht-JS-Endungen sollten dort explizit aufgeführt werden, da ein einfaches `"src"`- oder `"**/*"`-`include` – in Übereinstimmung mit dem Verhalten von TypeScript – nur TS-/JS-Endungen erfasst. Um zum Beispiel einen `paths`-Alias in einer CSS-Datei zu verwenden (etwa `@import '@/foo.css'`), führen Sie diese Dateien in `files` auf oder ergänzen `include` um eine explizite Endung:
+`paths` gilt nur für Dateien, die eine `tsconfig.json` über ihre Felder `files` oder `include` erfasst. Dateien mit Nicht-JS-Endungen sollten dort explizit aufgeführt werden, da ein einfaches `"src"`- oder `"**/*"`-`include` – in Übereinstimmung mit dem Verhalten von TypeScript – nur TS-/JS-Endungen erfasst. Um zum Beispiel einen `paths`-Alias in einer CSS-Datei zu verwenden (etwa `@import '@/foo.css'`), führe diese Dateien in `files` auf oder ergänze `include` um eine explizite Endung:
 
 ```json [tsconfig.json]
 {
@@ -231,7 +231,7 @@ Aktiviert die Funktion der `tsconfig` zur Pfadauflösung. Die Option `paths` in 
 ```
 
 ::: warning Less wird nicht unterstützt
-`resolve.tsconfigPaths` greift nicht innerhalb von `.less`-Dateien. Less übergibt Vite nur das Verzeichnis der importierenden Datei, nicht die Datei selbst, sodass Vite die passende `tsconfig.json` nicht finden kann. Verwenden Sie für `@import` in Less einen relativen Pfad oder [`resolve.alias`](#resolve-alias).
+`resolve.tsconfigPaths` greift nicht innerhalb von `.less`-Dateien. Less übergibt Vite nur das Verzeichnis der importierenden Datei, nicht die Datei selbst, sodass Vite die passende `tsconfig.json` nicht finden kann. Verwende für `@import` in Less einen relativen Pfad oder [`resolve.alias`](#resolve-alias).
 :::
 
 
@@ -260,7 +260,7 @@ interface HtmlAssetSource {
 
 Legt zusätzliche HTML-Elemente und -Attribute fest, die als Asset-Quellen behandelt werden sollen. Dies erweitert die integrierte Liste, die Standardelemente wie `<img src>`, `<video src>`, `<link href>` usw. enthält.
 
-Das ist nützlich, wenn Sie eigene Web Components oder nicht standardisierte Attribute (wie `data-*`) verwenden, die auf Assets verweisen.
+Das ist nützlich, wenn du eigene Web Components oder nicht standardisierte Attribute (wie `data-*`) verwendest, die auf Assets verweisen.
 
 **Beispiel:**
 
@@ -318,7 +318,7 @@ export default defineConfig({
   }
   ```
 
-Konfigurieren Sie das Verhalten von CSS-Modulen. Die Optionen werden an [postcss-modules](https://github.com/css-modules/postcss-modules) übergeben.
+Konfiguriere das Verhalten von CSS-Modulen. Die Optionen werden an [postcss-modules](https://github.com/css-modules/postcss-modules) übergeben.
 
 Diese Option hat keine Auswirkungen, wenn [Lightning CSS](../guide/features.md#lightning-css) verwendet wird. Wenn aktiviert, sollte [`css.lightningcss.cssModules`](https://lightningcss.dev/css-modules.html) verwendet werden.
 
@@ -330,7 +330,7 @@ Inline-PostCSS-Konfiguration oder ein benutzerdefiniertes Verzeichnis zum Suchen
 
 Für die Inline-PostCSS-Konfiguration wird dasselbe Format wie `postcss.config.js` erwartet. Für die `plugins`-Eigenschaft kann nur das [Array-Format](https://github.com/postcss/postcss-load-config/blob/main/README.md#array) verwendet werden.
 
-Die Suche erfolgt mit [postcss-load-config](https://github.com/postcss/postcss-load-config) und nur die unterstützten Konfigurationsdateinamen werden geladen. Konfigurationsdateien außerhalb des Stammverzeichnisses des Arbeitsbereichs (oder des [Projekt-Stammverzeichnisses](/guide/#index-html-and-project-root), wenn kein Arbeitsbereich gefunden wird) werden standardmäßig nicht durchsucht. Sie können bei Bedarf einen benutzerdefinierten Pfad außerhalb des Stammverzeichnisses angeben, um stattdessen die spezifische Konfigurationsdatei zu laden.
+Die Suche erfolgt mit [postcss-load-config](https://github.com/postcss/postcss-load-config) und nur die unterstützten Konfigurationsdateinamen werden geladen. Konfigurationsdateien außerhalb des Stammverzeichnisses des Arbeitsbereichs (oder des [Projekt-Stammverzeichnisses](/guide/#index-html-and-project-root), wenn kein Arbeitsbereich gefunden wird) werden standardmäßig nicht durchsucht. Du kannst bei Bedarf einen benutzerdefinierten Pfad außerhalb des Stammverzeichnisses angeben, um stattdessen die spezifische Konfigurationsdatei zu laden.
 
 Hinweis: Wenn eine Inline-Konfiguration bereitgestellt wird, sucht Vite nicht nach anderen PostCSS-Konfigurationsquellen.
 
@@ -338,7 +338,7 @@ Hinweis: Wenn eine Inline-Konfiguration bereitgestellt wird, sucht Vite nicht na
 
 - **Typ:** `Record<string, object>`
 
-Geben Sie Optionen an, die an CSS-Präprozessoren übergeben werden sollen. Die Dateierweiterungen werden als Schlüssel für die Optionen verwendet. Die unterstützten Optionen für jeden Präprozessor finden Sie in der jeweiligen Dokumentation:
+Gib Optionen an, die an CSS-Präprozessoren übergeben werden sollen. Die Dateierweiterungen werden als Schlüssel für die Optionen verwendet. Die unterstützten Optionen für jeden Präprozessor findest du in der jeweiligen Dokumentation:
 
 - `sass`/`scss`:
   - Nutzt `sass-embedded`, falls es installiert ist. Ansonsten wird `sass` verwendet. Für die höchste Performanz empfehlen wir, das Paket `sass-embedded` zu installieren.
@@ -375,7 +375,7 @@ export default defineConfig({
 
 - **Typ:** `string | ((source: string, filename: string) => (string | { content: string; map?: SourceMap }))`
 
-Diese Option kann verwendet werden, um zusätzlichen Code für jeden Stil-Inhalt einzufügen. Beachten Sie, dass, wenn Sie tatsächliche Stile und nicht nur Variablen einfügen, diese Stile im endgültigen Paket dupliziert werden.
+Diese Option kann verwendet werden, um zusätzlichen Code für jeden Stil-Inhalt einzufügen. Beachte, dass, wenn du tatsächliche Stile und nicht nur Variablen einfügst, diese Stile im endgültigen Paket dupliziert werden.
 
 **Beispiel:**
 
@@ -392,7 +392,7 @@ export default defineConfig({
 ```
 
 ::: tip Import von Dateien
-Da derselbe Code vor Dateien in verschiedenen Verzeichnissen eingefügt wird, werden relative Pfade nicht korrekt aufgelöst. Verwenden Sie stattdessen absolute Pfade oder [Aliase](#resolve-alias).
+Da derselbe Code vor Dateien in verschiedenen Verzeichnissen eingefügt wird, werden relative Pfade nicht korrekt aufgelöst. Verwende stattdessen absolute Pfade oder [Aliase](#resolve-alias).
 :::
 
 ## css.preprocessorMaxWorkers
@@ -420,10 +420,10 @@ Wird `dev.sourcemap` auf einen `boolean` gesetzt, gilt dieser Wert sowohl für J
 - **Typ:** `'postcss' | 'lightningcss'`
 - **Standard:** `'postcss'`
 
-Wählt die für die CSS-Verarbeitung verwendete Engine aus. Weitere Informationen finden Sie unter [Lightning CSS](../guide/features.md#lightning-css).
+Wählt die für die CSS-Verarbeitung verwendete Engine aus. Weitere Informationen findest du unter [Lightning CSS](../guide/features.md#lightning-css).
 
 ::: info `@import` duplizieren
-Beachten Sie, dass `postcss` (`postcss-import`) derzeit ein anderes Verhalten mit duplizierten `@import` von Browsern aufweist. Siehe [postcss/postcss-import#462](https://github.com/postcss/postcss-import/issues/462).
+Beachte, dass `postcss` (`postcss-import`) derzeit ein anderes Verhalten mit duplizierten `@import` von Browsern aufweist. Siehe [postcss/postcss-import#462](https://github.com/postcss/postcss-import/issues/462).
 :::
 
 ## css.lightningcss
@@ -456,7 +456,7 @@ import type {
 }
 ```
 
-Konfigurieren Sie Lightning CSS. Die vollständigen Transformationsoptionen finden Sie im [Lightning CSS-Repo](https://github.com/parcel-bundler/lightningcss/blob/master/node/index.d.ts).
+Konfiguriere Lightning CSS. Die vollständigen Transformationsoptionen findest du im [Lightning CSS-Repo](https://github.com/parcel-bundler/lightningcss/blob/master/node/index.d.ts).
 
 ## json.namedExports
 
@@ -494,9 +494,9 @@ export default defineConfig({
 })
 ```
 
-Standardmäßig wird die Transformation von Oxc auf Dateien mit den Erweiterungen `ts`, `jsx` und `tsx` angewendet. Sie können dies mit `oxc.include` und `oxc.exclude` anpassen, die eine Regex, ein [picomatch-Muster](https://github.com/micromatch/picomatch#globbing-features) oder ein Array davon sein können.
+Standardmäßig wird die Transformation von Oxc auf Dateien mit den Erweiterungen `ts`, `jsx` und `tsx` angewendet. Du kannst dies mit `oxc.include` und `oxc.exclude` anpassen, die eine Regex, ein [picomatch-Muster](https://github.com/micromatch/picomatch#globbing-features) oder ein Array davon sein können.
 
-Darüber hinaus können Sie auch `oxc.jsxInject` verwenden, um automatisch JSX-Helper-Imports für jede von Oxc transformierte Datei einzufügen:
+Darüber hinaus kannst du auch `oxc.jsxInject` verwenden, um automatisch JSX-Helper-Imports für jede von Oxc transformierte Datei einzufügen:
 
 ```js
 export default defineConfig({
@@ -513,20 +513,20 @@ Auf `false` setzen, um die Oxc-Transformation zu deaktivieren.
 - **Typ:** `ESBuildOptions | false`
 - **Veraltet**
 
-Diese Option wird intern zu `oxc` konvertiert. Verwenden Sie stattdessen die `oxc`-Option.
+Diese Option wird intern zu `oxc` konvertiert. Verwende stattdessen die `oxc`-Option.
 
 ## assetsInclude
 
 - **Typ:** `string | RegExp | (string | RegExp)[]`
 - **Verwandt:** [Behandlung statischer Assets](/guide/assets)
 
-Geben Sie zusätzliche [picomatch-Muster](https://github.com/micromatch/picomatch#globbing-features) an, die als statische Assets behandelt werden sollen, damit:
+Gib zusätzliche [picomatch-Muster](https://github.com/micromatch/picomatch#globbing-features) an, die als statische Assets behandelt werden sollen, damit:
 
 - Sie aus der Plugin-Transformationspipeline ausgeschlossen werden, wenn sie aus HTML referenziert oder direkt über `fetch` oder XHR angefordert werden.
 
-- Beim Importieren aus JS wird ihre aufgelöste URL-Zeichenfolge zurückgegeben (dies kann überschrieben werden, wenn Sie ein Plugin mit `enforce: 'pre'` haben, um den Asset-Typ anders zu behandeln).
+- Beim Importieren aus JS wird ihre aufgelöste URL-Zeichenfolge zurückgegeben (dies kann überschrieben werden, wenn du ein Plugin mit `enforce: 'pre'` hast, um den Asset-Typ anders zu behandeln).
 
-Die eingebauten Asset-Typenliste finden Sie [hier](https://github.com/vitejs/vite/blob/main/packages/vite/src/node/constants.ts).
+Die eingebaute Asset-Typenliste findest du [hier](https://github.com/vitejs/vite/blob/main/packages/vite/src/node/constants.ts).
 
 **Beispiel:**
 
@@ -540,7 +540,7 @@ export default defineConfig({
 
 - **Typ:** `'info' | 'warn' | 'error' | 'silent'`
 
-Passen Sie die Konsolenausgabe an. Standardmäßig ist dies auf `'info'` gesetzt.
+Passe die Konsolenausgabe an. Standardmäßig ist dies auf `'info'` gesetzt.
 
 ## customLogger
 
@@ -558,7 +558,7 @@ Passen Sie die Konsolenausgabe an. Standardmäßig ist dies auf `'info'` gesetzt
   }
   ```
 
-Verwenden Sie einen benutzerdefinierten Logger, um Nachrichten zu protokollieren. Sie können die `createLogger`-API von Vite verwenden, um den Standard-Logger zu erhalten und ihn anpassen, um beispielsweise die Nachricht zu ändern oder bestimmte Warnungen auszufiltern.
+Verwende einen benutzerdefinierten Logger, um Nachrichten zu protokollieren. Du kannst die `createLogger`-API von Vite verwenden, um den Standard-Logger zu erhalten und ihn anzupassen, um beispielsweise die Nachricht zu ändern oder bestimmte Warnungen auszufiltern.
 
 ```js
 import { createLogger, defineConfig } from 'vite'
@@ -582,7 +582,7 @@ export default defineConfig({
 - **Typ:** `boolean`
 - **Standard:** `true`
 
-Legen Sie fest, ob der Konsolenbildschirm bei jedem Neustart gelöscht werden soll. Wenn Sie dieses Verhalten deaktivieren möchten, setzen Sie es auf `false`.
+Leg fest, ob der Konsolenbildschirm bei jedem Neustart gelöscht werden soll. Wenn du dieses Verhalten deaktivieren möchtest, setze es auf `false`.
 
 ## envDir
 
@@ -591,19 +591,19 @@ Legen Sie fest, ob der Konsolenbildschirm bei jedem Neustart gelöscht werden so
 
 Das Verzeichnis, aus dem die `.env`-Dateien geladen werden. Kann ein absoluter Pfad oder ein Pfad relativ zum Projektstammverzeichnis sein. `false` deaktiviert das Laden der `.env`-Datei.
 
-Weitere Informationen zu Umgebungsdateien finden Sie [hier](/guide/env-and-mode#env-files).
+Weitere Informationen zu Umgebungsdateien findest du [hier](/guide/env-and-mode#env-files).
 
 ## envPrefix
 
 - **Typ:** `string | string[]`
 - **Standard:** `VITE_`
 
-Umgebungsvariablen, die mit `envPrefix` beginnen, werden über `import.meta.env` in Ihrem Client-Quellcode freigegeben.
+Umgebungsvariablen, die mit `envPrefix` beginnen, werden über `import.meta.env` in deinem Client-Quellcode freigegeben.
 
 :::warning SICHERHEITSHINWEISE
-`envPrefix` sollte nicht als `''` festgelegt werden, da dies alle Ihre Umgebungsvariablen freigibt und unerwartetes Lecken sensibler Informationen verursachen kann. Vite gibt einen Fehler aus, wenn `''` erkannt wird.
+`envPrefix` sollte nicht als `''` festgelegt werden, da dies alle deine Umgebungsvariablen freigibt und unerwartetes Lecken sensibler Informationen verursachen kann. Vite gibt einen Fehler aus, wenn `''` erkannt wird.
 
-Wenn Sie eine nicht vorab festgelegte Variable freigeben möchten, können Sie [define](#define) verwenden, um sie freizugeben:
+Wenn du eine nicht vorab festgelegte Variable freigeben möchtest, kannst du [define](#define) verwenden, um sie freizugeben:
 
 ```js
 define: {
@@ -618,24 +618,24 @@ define: {
 - **Typ:** `'spa' | 'mpa' | 'custom'`
 - **Standard:** `'spa'`
 
-Ob Ihre Anwendung eine Single Page Application (SPA), eine [Multi Page Application (MPA)](../guide/build#multi-page-app) oder eine benutzerdefinierte Anwendung (SSR und Frameworks mit benutzerdefinierter HTML-Behandlung) ist:
+Ob deine Anwendung eine Single Page Application (SPA), eine [Multi Page Application (MPA)](../guide/build#multi-page-app) oder eine benutzerdefinierte Anwendung (SSR und Frameworks mit benutzerdefinierter HTML-Behandlung) ist:
 
-- `'spa'`: HTML-Middleware einschließen und SPA-Fallback verwenden. Konfigurieren Sie [sirv](https://github.com/lukeed/sirv) mit `single: true` in der Vorschau.
+- `'spa'`: HTML-Middleware einschließen und SPA-Fallback verwenden. Konfiguriere [sirv](https://github.com/lukeed/sirv) mit `single: true` in der Vorschau.
 - `'mpa'`: HTML-Middleware einschließen
 - `'custom'`: Keine HTML-Middleware einschließen
 
-Weitere Informationen finden Sie im [SSR-Handbuch von Vite](/guide/ssr#vite-cli). Verwandt: [`server.middlewareMode`](./server-options#server-middlewaremode).
+Weitere Informationen findest du im [SSR-Handbuch von Vite](/guide/ssr#vite-cli). Verwandt: [`server.middlewareMode`](./server-options#server-middlewaremode).
 
 ## devtools
 
-- **Experimentell:** [Geben Sie Feedback](https://github.com/vitejs/devtools/discussions)
+- **Experimentell:** [Gib Feedback](https://github.com/vitejs/devtools/discussions)
 - **Typ:** `boolean` | `DevToolsConfig`
 - **Standard:** `false`
 
-Aktivieren Sie die DevTools-Integration, um den Dev-Server zu untersuchen und Builds zu analysieren.
-Stellen Sie sicher, dass `@vitejs/devtools` als Abhängigkeit installiert ist. Installieren Sie `@vitejs/devtools-vite`, um den Vite-Dev-Server zu untersuchen, und `@vitejs/devtools-rolldown`, um die Build-Analyse zu aktivieren. DevTools läuft standardmäßig sowohl für `serve` als auch für `build`; verwenden Sie `apply`, um es auf einen der beiden Befehle zu beschränken.
+Aktiviere die DevTools-Integration, um den Dev-Server zu untersuchen und Builds zu analysieren.
+Stell sicher, dass `@vitejs/devtools` als Abhängigkeit installiert ist. Installiere `@vitejs/devtools-vite`, um den Vite-Dev-Server zu untersuchen, und `@vitejs/devtools-rolldown`, um die Build-Analyse zu aktivieren. DevTools läuft standardmäßig sowohl für `serve` als auch für `build`; verwende `apply`, um es auf einen der beiden Befehle zu beschränken.
 
-Die `config`-Hooks von Plugins können die Option `devtools` nicht ändern. Setzen Sie sie stattdessen in der Benutzerkonfiguration.
+Die `config`-Hooks von Plugins können die Option `devtools` nicht ändern. Setze sie stattdessen in der Benutzerkonfiguration.
 
 Sofern installiert, stellt `@vitejs/devtools` die Typdefinitionen für diese Option bereit:
 
@@ -649,7 +649,7 @@ export default defineConfig({
 })
 ```
 
-Weitere Details finden Sie unter [Vite DevTools](https://github.com/vitejs/devtools).
+Weitere Details findest du unter [Vite DevTools](https://github.com/vitejs/devtools).
 
 ## tsconfig
 
@@ -660,9 +660,9 @@ Pfad zur TypeScript-Konfigurationsdatei, die von Vite verwendet wird. Relative P
 Wenn diese Option nicht gesetzt ist, ermittelt Vite für jede Datei die nächstgelegene passende `tsconfig.json`. Siehe [TypeScript Compiler-Optionen](/guide/features#typescript-compiler-options) für weitere Details.
 
 ::: warning Automatische Ermittlung bevorzugen
-Von dieser Option wird abgeraten, da sie Vites dateibezogene tsconfig-Ermittlung überschreibt, die auf den TypeScript-Language-Server abgestimmt ist. Platzieren Sie stattdessen eine `tsconfig.json` in der Nähe der Dateien, die sie konfiguriert, und verwenden Sie für Multi-Projekt-Setups TypeScript-[`references`](https://www.typescriptlang.org/tsconfig/#references).
+Von dieser Option wird abgeraten, da sie Vites dateibezogene tsconfig-Ermittlung überschreibt, die auf den TypeScript-Language-Server abgestimmt ist. Platziere stattdessen eine `tsconfig.json` in der Nähe der Dateien, die sie konfiguriert, und verwende für Multi-Projekt-Setups TypeScript-[`references`](https://www.typescriptlang.org/tsconfig/#references).
 
-Wenn Sie Importe umleiten möchten, verwenden Sie lieber [`resolve.alias`](#resolve-alias) oder die Felder `imports` und `exports` in der `package.json`, anstatt eine tsconfig allein wegen [`compilerOptions.paths`](https://www.typescriptlang.org/tsconfig/#paths) auszuwählen. Verwenden Sie diese Option nur, wenn die automatische Ermittlung die beabsichtigte Konfiguration nicht erkennen kann.
+Wenn du Importe umleiten möchtest, verwende lieber [`resolve.alias`](#resolve-alias) oder die Felder `imports` und `exports` in der `package.json`, anstatt eine tsconfig allein wegen [`compilerOptions.paths`](https://www.typescriptlang.org/tsconfig/#paths) auszuwählen. Verwende diese Option nur, wenn die automatische Ermittlung die beabsichtigte Konfiguration nicht erkennen kann.
 :::
 
 ## future
@@ -670,6 +670,6 @@ Wenn Sie Importe umleiten möchten, verwenden Sie lieber [`resolve.alias`](#reso
 - **Typ:** `Record<string, 'warn' | undefined>`
 - **Verwandt:** [Breaking Changes](/changes/)
 
-Aktivieren Sie zukünftige grundlegende Änderungen, um eine reibungslose Migration zur nächsten Hauptversion von Vite vorzubereiten. Die Liste kann jederzeit aktualisiert, ergänzt oder gekürzt werden, wenn neue Funktionen entwickelt werden.
+Aktiviere zukünftige grundlegende Änderungen, um eine reibungslose Migration zur nächsten Hauptversion von Vite vorzubereiten. Die Liste kann jederzeit aktualisiert, ergänzt oder gekürzt werden, wenn neue Funktionen entwickelt werden.
 
-Weitere Informationen zu den möglichen Optionen finden Sie auf der Seite [Grundlegende Änderungen](/changes/).
+Weitere Informationen zu den möglichen Optionen findest du auf der Seite [Grundlegende Änderungen](/changes/).

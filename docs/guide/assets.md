@@ -20,15 +20,15 @@ Das Verhalten ähnelt dem von webpack's `file-loader`. Der Unterschied besteht d
 
 - Wenn das Vue-Plugin verwendet wird, werden Asset-Verweise in Vue-SFC-Vorlagen automatisch in Imports umgewandelt.
 
-- Häufig verwendete Bild-, Medien- und Schriftdateiformate werden automatisch als Assets erkannt. Sie können die interne Liste mithilfe der [`assetsInclude`-Option](/config/shared-options.md#assetsinclude) erweitern.
+- Häufig verwendete Bild-, Medien- und Schriftdateiformate werden automatisch als Assets erkannt. Du kannst die interne Liste mithilfe der [`assetsInclude`-Option](/config/shared-options.md#assetsinclude) erweitern.
 
 - Referenzierte Assets werden als Teil des Build-Asset-Graphen einbezogen, erhalten gehashte Dateinamen und können von Plugins zur Optimierung verarbeitet werden.
 
 - Assets, die weniger Bytes als die [`assetsInlineLimit`-Option](/config/build-options.md#build-assetsinlinelimit) haben, werden als Base64-Daten-URLs inline eingefügt.
 
-- Git LFS-Platzhalter werden automatisch vom Inline-Ausschluss ausgenommen, da sie den Inhalt der von ihnen repräsentierten Datei nicht enthalten. Um das Inline-Einfügen zu ermöglichen, stellen Sie sicher, dass Sie die Dateiinhalte über Git LFS vor dem Build herunterladen.
+- Git LFS-Platzhalter werden automatisch vom Inline-Ausschluss ausgenommen, da sie den Inhalt der von ihnen repräsentierten Datei nicht enthalten. Um das Inline-Einfügen zu ermöglichen, stell sicher, dass du die Dateiinhalte über Git LFS vor dem Build herunterlädst.
 
-- TypeScript erkennt statische Asset-Importe standardmäßig nicht als gültige Module. Um dies zu beheben, schließen Sie [`vite/client`](./features#client-types) ein.
+- TypeScript erkennt statische Asset-Importe standardmäßig nicht als gültige Module. Um dies zu beheben, schließe [`vite/client`](./features#client-types) ein.
 
 ::: tip Einbindung von SVGs durch `url()`
 Bei der Übergabe einer SVG-URL an eine manuell erstellte `url()` durch JS sollte die Variable in Anführungszeichen gesetzt werden.
@@ -72,7 +72,7 @@ import shaderString from './shader.glsl?raw'
 
 ### Assets mit Import-Attributen importieren {#importing-assets-with-import-attributes}
 
-Um Import-Attribute für Assets zu verwenden, aktivieren Sie `experimental.importAttributes` in Ihrer Vite-Konfiguration.
+Um Import-Attribute für Assets zu verwenden, aktiviere `experimental.importAttributes` in deiner Vite-Konfiguration.
 
 ```js [vite.config.js]
 import { defineConfig } from 'vite'
@@ -112,25 +112,25 @@ const sharedWorker = new SharedWorker()
 import InlineWorker from './shader.js?worker&inline'
 ```
 
-Weitere Details finden Sie im [Web Worker-Abschnitt](./features.md#web-workers).
+Weitere Details findest du im [Web Worker-Abschnitt](./features.md#web-workers).
 
 ## Das `public`-Verzeichnis
 
-Wenn Sie Assets haben, die:
+Wenn du Assets hast, die:
 
 - Im Quellcode nie referenziert werden (z. B. `robots.txt`)
 - Den exakt gleichen Dateinamen behalten müssen (ohne Hashing)
-- ...oder wenn Sie einfach nicht möchten, dass Sie zuerst ein Asset importieren müssen, um seine URL zu erhalten
+- ...oder wenn du einfach nicht zuerst ein Asset importieren möchtest, um seine URL zu erhalten
 
-Dann können Sie das Asset in einem speziellen `public`-Verzeichnis unter Ihrem Projektstamm platzieren. Assets in diesem Verzeichnis werden während der Entwicklung unter dem Pfad `/` bereitgestellt und im Verzeichnis `dist` unverändert im Stammverzeichnis kopiert.
+Dann kannst du das Asset in einem speziellen `public`-Verzeichnis unter deinem Projektstamm platzieren. Assets in diesem Verzeichnis werden während der Entwicklung unter dem Pfad `/` bereitgestellt und im Verzeichnis `dist` unverändert im Stammverzeichnis kopiert.
 
 Das Verzeichnis wird standardmäßig zu `<Projektstamm>/public` festgelegt, kann jedoch über die [`publicDir`-Option](/config/shared-options.md#publicdir) konfiguriert werden.
 
-Beachten Sie, dass Sie immer den absoluten Rootpfad von `public` Assets verwenden sollten - zum Beispiel sollte `public/icon.png` im Quellcode als `/icon.png` referenziert werden.
+Beachte, dass du immer den absoluten Rootpfad von `public` Assets verwenden solltest - zum Beispiel sollte `public/icon.png` im Quellcode als `/icon.png` referenziert werden.
 
 ::: tip Wahl zwischen Importen und dem `public`-Verzeichnis
 
-Im Allgemeinen sollten Sie bevorzugt Assets importieren, außer Sie brauchen genau die Garantien, die das `public`-Verzeichnis bietet.
+Im Allgemeinen solltest du bevorzugt Assets importieren, außer du brauchst genau die Garantien, die das `public`-Verzeichnis bietet.
 
 :::
 
@@ -182,5 +182,5 @@ function getImageUrl(name) {
 :::
 
 ::: warning Funktioniert nicht mit SSR
-Dieses Muster funktioniert nicht, wenn Sie Vite für Server-seitiges Rendern verwenden, da `import.meta.url` unterschiedliche Semantiken in Browsern gegenüber Node.js hat. Das Server-Bundle kann auch die Client-Host-URL im Voraus nicht ermitteln.
+Dieses Muster funktioniert nicht, wenn du Vite für Server-seitiges Rendern verwendest, da `import.meta.url` unterschiedliche Semantiken in Browsern gegenüber Node.js hat. Das Server-Bundle kann auch die Client-Host-URL im Voraus nicht ermitteln.
 :::

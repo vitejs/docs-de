@@ -2,7 +2,7 @@
 
 ## Prozess-Locks {#process-locks}
 
-Die Befehle `vite`, `vite build` und `vite preview` erstellen Lock-Dateien im Unterverzeichnis `lock` des [`cacheDir`](/config/shared-options#cachedir). Gehört ein Lock zu einem anderen laufenden Prozess mit demselben Befehl, demselben Projektstammverzeichnis, derselben Konfigurationsdatei und demselben Modus, beendet sich Vite. Um eine weitere Instanz auszuführen, übergeben Sie `--bypass-lock`.
+Die Befehle `vite`, `vite build` und `vite preview` erstellen Lock-Dateien im Unterverzeichnis `lock` des [`cacheDir`](/config/shared-options#cachedir). Gehört ein Lock zu einem anderen laufenden Prozess mit demselben Befehl, demselben Projektstammverzeichnis, derselben Konfigurationsdatei und demselben Modus, beendet sich Vite. Um eine weitere Instanz auszuführen, übergib `--bypass-lock`.
 
 ## Entwicklungs-Server
 
@@ -32,7 +32,7 @@ vite [root]
 | `--base <path>`           | Öffentlicher Basispfad (Standard: `/`) (`string`)                                                                                                                                                                                     |
 | `-l, --logLevel <level>`  | info \| warn \| error \| silent (`string`)                                                                                                                                                                                            |
 | `--clearScreen`           | Erlaubt/deaktiviert das Löschen des Bildschirms beim Protokollieren (`boolean`)                                                                                                                                                       |
-| `--configLoader <loader>` | Verwenden Sie `bundle`, um die Konfiguration mit Rolldown zu bündeln, oder `native`, um sie mit der nativen Laufzeitumgebung zu laden (Standard: `bundle`) |
+| `--configLoader <loader>` | Verwende `bundle`, um die Konfiguration mit Rolldown zu bündeln, oder `native`, um sie mit der nativen Laufzeitumgebung zu laden (Standard: `bundle`) |
 | `--profile [name]`        | Startet den integrierten Node.js-Inspector und schreibt das Profil nach `<name>.cpuprofile` (siehe [Performance Engpässe](/guide/troubleshooting#performance-bottlenecks)) (`boolean \| string`)                                                                                                             |
 | `-d, --debug [feat]`      | Zeigt Debug-Protokolle an (`string \| boolean`)                                                                                                                                                                                       |
 | `-f, --filter <filter>`   | Filtert Debug-Protokolle (`string`)                                                                                                                                                                                                   |
@@ -72,7 +72,7 @@ vite build [root]
 | `--base <path>`                | Öffentlicher Basispfad (Standard: `/`) (`string`)                                                                                                              |
 | `-l, --logLevel <level>`       | info \| warn \| error \| silent (`string`)                                                                                                                     |
 | `--clearScreen`                | Erlaubt/deaktiviert das Löschen des Bildschirms beim Protokollieren (`boolean`)                                                                                |
-| `--configLoader <loader>`      | Verwenden Sie `bundle`, um die Konfiguration mit Rolldown zu bündeln, oder `native`, um sie mit der nativen Laufzeitumgebung zu laden (Standard: `bundle`)          |
+| `--configLoader <loader>`      | Verwende `bundle`, um die Konfiguration mit Rolldown zu bündeln, oder `native`, um sie mit der nativen Laufzeitumgebung zu laden (Standard: `bundle`)               |
 | `--profile [name]`             | Startet den integrierten Node.js-Inspector und schreibt das Profil nach `<name>.cpuprofile` (siehe [Performance Engpässe](/guide/troubleshooting#performance-bottlenecks)) (`boolean \| string`)                                      |
 | `-d, --debug [feat]`           | Zeigt Debug-Protokolle an (`string \| boolean`)                                                                                                                |
 | `-f, --filter <filter>`        | Filtert Debug-Protokolle (`string`)                                                                                                                            |
@@ -103,7 +103,7 @@ vite optimize [root]
 | `--base <path>`           | Öffentlicher Basispfad (Standard: `/`) (`string`)                                                                                                     |
 | `-l, --logLevel <level>`  | info \| warn \| error \| silent (`string`)                                                                                                            |
 | `--clearScreen`           | Erlaubt/deaktiviert das Löschen des Bildschirms beim Protokollieren (`boolean`)                                                                       |
-| `--configLoader <loader>` | Verwenden Sie `bundle`, um die Konfiguration mit Rolldown zu bündeln, oder `native`, um sie mit der nativen Laufzeitumgebung zu laden (Standard: `bundle`) |
+| `--configLoader <loader>` | Verwende `bundle`, um die Konfiguration mit Rolldown zu bündeln, oder `native`, um sie mit der nativen Laufzeitumgebung zu laden (Standard: `bundle`) |
 | `-d, --debug [feat]`      | Zeigt Debug-Protokolle an (`string \| boolean`)                                                                                                       |
 | `-f, --filter <filter>`   | Filtert Debug-Protokolle (`string`)                                                                                                                   |
 | `-m, --mode <mode>`       | Setzt den Umgebungsmodus (`string`)                                                                                                                   |
@@ -111,9 +111,9 @@ vite optimize [root]
 
 ### `vite preview`
 
-Lokale Vorschau der Produktionsversion. Verwenden Sie dies nicht als Produktions-Server, da es nicht dafür ausgelegt ist.
+Lokale Vorschau der Produktionsversion. Verwende dies nicht als Produktions-Server, da es nicht dafür ausgelegt ist.
 
-Dieser Befehlt startet einen Server im Build-Verzeichnis (standardmäßig `dist`). Führen Sie `vite build` zuvor aus, um sicherzustellen, dass das Build-Verzeichnis aktuell ist. Abhängig von der Projektkonfiguration für [`appType`](/config/shared-options#apptype), wird bestimmte Middleware verwendet.
+Dieser Befehl startet einen Server im Build-Verzeichnis (standardmäßig `dist`). Führe `vite build` zuvor aus, um sicherzustellen, dass das Build-Verzeichnis aktuell ist. Abhängig von der Projektkonfiguration für [`appType`](/config/shared-options#apptype), wird bestimmte Middleware verwendet.
 
 #### Verwendung
 
@@ -135,7 +135,7 @@ vite preview [root]
 | `--base <path>`           | Öffentlicher Basispfad (Standard: `/`) (`string`)                                                                                                     |
 | `-l, --logLevel <level>`  | info \| warn \| error \| silent (`string`)                                                                                                            |
 | `--clearScreen`           | Erlaubt/deaktiviert das Löschen des Bildschirms beim Protokollieren (`boolean`)                                                                       |
-| `--configLoader <loader>` | Verwenden Sie `bundle`, um die Konfiguration mit Rolldown zu bündeln, oder `native`, um sie mit der nativen Laufzeitumgebung zu laden (Standard: `bundle`) |
+| `--configLoader <loader>` | Verwende `bundle`, um die Konfiguration mit Rolldown zu bündeln, oder `native`, um sie mit der nativen Laufzeitumgebung zu laden (Standard: `bundle`) |
 | `-d, --debug [feat]`      | Zeigt Debug-Protokolle an (`string \| boolean`)                                                                                                       |
 | `-f, --filter <filter>`   | Filtert Debug-Protokolle (`string`)                                                                                                                   |
 | `-m, --mode <mode>`       | Setzt den Umgebungsmodus (`string`)                                                                                                                   |

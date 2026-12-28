@@ -14,20 +14,20 @@ Ein weiterer spezieller Wert ist `'esnext'` - der die Unterstützung nativer dyn
 
 Die Transformierung erfolgt mit Oxc Transformer, und der Wert sollte eine gültige [Oxc Transfomer-Zieloption](https://oxc.rs/docs/guide/usage/transformer/lowering#target) sein. Benutzerdefinierte Ziele können entweder eine ES-Version sein (z.B. `es2015`), ein Browser mit Version (z.B. `chrome58`) oder ein Array von mehreren Zielzeichenketten.
 
-Beachten Sie, dass der Build eine Warnung ausgibt, wenn der Code Funktionen enthält, die von Oxc nicht sicher transpiliert werden können. Weitere Details finden Sie in den [Oxc-Dokumentationen](https://oxc.rs/docs/guide/usage/transformer/lowering#warnings).
+Beachte, dass der Build eine Warnung ausgibt, wenn der Code Funktionen enthält, die von Oxc nicht sicher transpiliert werden können. Weitere Details findest du in den [Oxc-Dokumentationen](https://oxc.rs/docs/guide/usage/transformer/lowering#warnings).
 
 ## build.modulePreload
 
 - **Typ:** `boolean | { polyfill?: boolean, resolveDependencies?: ResolveModulePreloadDependenciesFn }`
 - **Standard:** `{ polyfill: true }`
 
-Standardmäßig wird ein [Modul-Preload-Polyfill](https://guybedford.com/es-module-preloading-integrity#modulepreload-polyfill) automatisch eingefügt. Das Polyfill wird automatisch in das Proxy-Modul jeder `index.html`-Eingabe eingefügt. Wenn der Build so konfiguriert ist, dass eine benutzerdefinierte Eingabe verwendet wird, die nicht HTML ist, über `build.rolldownOptions.input`, ist es notwendig, das Polyfill in Ihrer benutzerdefinierten Eingabe manuell zu importieren:
+Standardmäßig wird ein [Modul-Preload-Polyfill](https://guybedford.com/es-module-preloading-integrity#modulepreload-polyfill) automatisch eingefügt. Das Polyfill wird automatisch in das Proxy-Modul jeder `index.html`-Eingabe eingefügt. Wenn der Build so konfiguriert ist, dass eine benutzerdefinierte Eingabe verwendet wird, die nicht HTML ist, über `build.rolldownOptions.input`, ist es notwendig, das Polyfill in deiner benutzerdefinierten Eingabe manuell zu importieren:
 
 ```js
 import 'vite/modulepreload-polyfill'
 ```
 
-Hinweis: Das Polyfill gilt **nicht** für den [Library-Modus](/guide/build#library-mode). Wenn Sie Browser ohne native Unterstützung für dynamisches Importieren unterstützen müssen, sollten Sie es wahrscheinlich in Ihrer Bibliothek vermeiden.
+Hinweis: Das Polyfill gilt **nicht** für den [Library-Modus](/guide/build#library-mode). Wenn du Browser ohne native Unterstützung für dynamisches Importieren unterstützen musst, solltest du es wahrscheinlich in deiner Bibliothek vermeiden.
 
 Das Polyfill kann mit `{ polyfill: false }` deaktiviert werden.
 
@@ -48,7 +48,7 @@ type ResolveModulePreloadDependenciesFn = (
 
 Die Funktion `resolveDependencies` wird für jeden dynamischen Import mit einer Liste der Chunks aufgerufen, von denen er abhängt, und sie wird auch für jeden Chunk aufgerufen, der in Entry-HTML-Dateien importiert wird. Ein neues dependencies-Array kann mit diesen gefilterten oder weiteren Abhängigkeiten zurückgegeben werden, wobei deren Pfade geändert werden. Die `deps`-Pfade sind relativ zum `build.outDir`. Der Rückgabewert sollte ein relativer Pfad zu `build.outDir` sein.
 
-Bei JavaScript-Hosts wird dieser Callback ausgeführt, bevor Rolldown die Chunk-Hashes berechnet. Pfade können Platzhalter wie `!~{001}~` enthalten, auf die Dateinamenfilter passen können. Behalten Sie die Platzhalter in den zurückgegebenen Pfaden bei, damit Rolldown sie auflösen kann.
+Bei JavaScript-Hosts wird dieser Callback ausgeführt, bevor Rolldown die Chunk-Hashes berechnet. Pfade können Platzhalter wie `!~{001}~` enthalten, auf die Dateinamenfilter passen können. Behalte die Platzhalter in den zurückgegebenen Pfaden bei, damit Rolldown sie auflösen kann.
 
 ```js twoslash
 /** @type {import('vite').UserConfig} */
@@ -70,7 +70,7 @@ Die aufgelösten Abhängigkeitspfade können weiter mithilfe des [Plugin-Hooks `
 
 - **Typ:** `boolean`
 - **Standard:** `true`
-- **Veraltet:** Verwenden Sie stattdessen `build.modulePreload.polyfill`
+- **Veraltet:** Verwende stattdessen `build.modulePreload.polyfill`
 
 Ob automatisch ein [Modul-Preload-Polyfill](https://guybedford.com/es-module-preloading-integrity#modulepreload-polyfill) eingefügt werden soll.
 
@@ -79,28 +79,28 @@ Ob automatisch ein [Modul-Preload-Polyfill](https://guybedford.com/es-module-pre
 - **Typ:** `string`
 - **Standard:** `dist`
 
-Geben Sie das Ausgabeverzeichnis an (relativ zum [Projektstamm](/guide/#index-html-und-projektstamm)).
+Gib das Ausgabeverzeichnis an (relativ zum [Projektstamm](/guide/#index-html-und-projektstamm)).
 
 ## build.assetsDir
 
 - **Typ:** `string`
 - **Standard:** `assets`
 
-Geben Sie das Verzeichnis an, unter dem generierte Assets eingebettet werden sollen (relativ zu `build.outDir`). Dies wird nicht im [Library-Modus](/guide/build#library-mode) verwendet.
+Gib das Verzeichnis an, unter dem generierte Assets eingebettet werden sollen (relativ zu `build.outDir`). Dies wird nicht im [Library-Modus](/guide/build#library-mode) verwendet.
 
 ## build.assetsInlineLimit
 
 - **Typ:** `number` | `((filePath: string, content: Buffer) => boolean | undefined)`
 - **Standard:** `4096` (4 KiB)
 
-Importierte oder referenzierte Assets, die kleiner als diese Schwelle sind, werden als base64-URLs eingebettet, um zusätzliche HTTP-Anfragen zu vermeiden. Setzen Sie dies auf `0`, um die Einbettung vollständig zu deaktivieren.
+Importierte oder referenzierte Assets, die kleiner als diese Schwelle sind, werden als base64-URLs eingebettet, um zusätzliche HTTP-Anfragen zu vermeiden. Setze dies auf `0`, um die Einbettung vollständig zu deaktivieren.
 
 Wenn ein Callback übergeben wird, kann ein boolescher Wert zurückgegeben werden, um ein opt-in oder opt-out zu bewirken. Wenn nichts zurückgegeben wird, dann greift die Standardlogik.
 
 Git LFS-Platzhalter werden automatisch von der Einbettung ausgeschlossen, da sie den Inhalt der Datei, die sie repräsentieren, nicht enthalten.
 
 :::tip HINWEIS
-Wenn Sie `build.lib` angeben, wird `build.assetsInlineLimit` ignoriert und Assets werden unabhängig von ihrer Größe oder ob es sich um einen Git LFS-Platzhalter handelt, immer eingebettet.
+Wenn du `build.lib` angibst, wird `build.assetsInlineLimit` ignoriert und Assets werden unabhängig von ihrer Größe oder ob es sich um einen Git LFS-Platzhalter handelt, immer eingebettet.
 :::
 
 ## build.cssCodeSplit
@@ -113,7 +113,7 @@ Aktivieren/Deaktivieren des Aufteilens von CSS-Code. Wenn diese Option aktiviert
 Wenn deaktiviert, wird das gesamte CSS im gesamten Projekt in eine einzelne CSS-Datei extrahiert.
 
 :::tip HINWEIS
-Wenn Sie `build.lib` angeben, wird `build.cssCodeSplit` standardmäßig auf `false` gesetzt.
+Wenn du `build.lib` angibst, wird `build.cssCodeSplit` standardmäßig auf `false` gesetzt.
 :::
 
 ## build.cssTarget
@@ -123,7 +123,7 @@ Wenn Sie `build.lib` angeben, wird `build.cssCodeSplit` standardmäßig auf `fal
 
 Diese Option ermöglicht es Benutzern, ein anderes Browserziel für die CSS-Minimierung als für die JavaScript-Transpilierung festzulegen.
 
-Es sollte nur verwendet werden, wenn Sie einen nicht-mainstream Browser anvisieren. Ein Beispiel ist der Android WeChat WebView, der die meisten modernen JavaScript-Funktionen unterstützt, aber nicht die [`#RGBA` hexadezimale Farbnotation in CSS](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value#rgb_colors). In diesem Fall müssen Sie `build.cssTarget` auf `chrome61` setzen, um zu verhindern, dass Vite `rgba()`-Farben in `#RGBA`-hexadezimale Notationen umwandelt.
+Es sollte nur verwendet werden, wenn du einen nicht-mainstream Browser anvisierst. Ein Beispiel ist der Android WeChat WebView, der die meisten modernen JavaScript-Funktionen unterstützt, aber nicht die [`#RGBA` hexadezimale Farbnotation in CSS](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value#rgb_colors). In diesem Fall musst du `build.cssTarget` auf `chrome61` setzen, um zu verhindern, dass Vite `rgba()`-Farben in `#RGBA`-hexadezimale Notationen umwandelt.
 
 Wenn `build.cssMinify` auf `'lightningcss'` steht (Standard), hat diese Option beim Minifizieren Vorrang vor [`css.lightningcss.targets`](./shared-options.md#css-lightningcss).
 
@@ -132,7 +132,7 @@ Wenn `build.cssMinify` auf `'lightningcss'` steht (Standard), hat diese Option b
 - **Typ:** `boolean | 'lightningcss' | 'esbuild'`
 - **Standard:** `'lightningcss'`, aber `false`, wenn [`build.minify`](#build-minify) für den Client-Build deaktiviert ist
 
-Diese Option ermöglicht es Benutzern, die CSS-Minimierung speziell zu überschreiben, anstatt auf die Standardwerte von `build.minify` zurückzugreifen. Dadurch können Sie die Minimierung für JS und CSS unabhängig voneinander konfigurieren. Vite verwendet standardmäßig [Lightning CSS](https://lightningcss.dev/minification.html), um CSS zu minimieren. Es kann mit [`css.lightningcss`](./shared-options.md#css-lightningcss) konfiguriert werden. Setzen sie die Option auf `'esbuild'`, um esbuild stattdessen zu verwenden.
+Diese Option ermöglicht es Benutzern, die CSS-Minimierung speziell zu überschreiben, anstatt auf die Standardwerte von `build.minify` zurückzugreifen. Dadurch kannst du die Minimierung für JS und CSS unabhängig voneinander konfigurieren. Vite verwendet standardmäßig [Lightning CSS](https://lightningcss.dev/minification.html), um CSS zu minimieren. Es kann mit [`css.lightningcss`](./shared-options.md#css-lightningcss) konfiguriert werden. Setze die Option auf `'esbuild'`, um esbuild stattdessen zu verwenden.
 
 esbuild muss installiert sein, wenn der Wert `'esbuild'` entspricht.
 
@@ -156,13 +156,13 @@ Erzeugen von Produktionsquellekarten. Wenn `true`, wird eine separate Sourcemap-
 
 Legt fest, ob Import Maps verwendet werden, um die Caching-Effizienz von Chunks zu verbessern.
 
-Beachten Sie, dass diese Option [Unterstützung für `import.meta.resolve`](https://caniuse.com/mdn-javascript_operators_import_meta_resolve) erfordert. Wenn Sie ältere Browser unterstützen müssen, sehen Sie sich [`@vitejs/plugin-legacy`](https://github.com/vitejs/vite/tree/main/packages/plugin-legacy) an.
+Beachte, dass diese Option [Unterstützung für `import.meta.resolve`](https://caniuse.com/mdn-javascript_operators_import_meta_resolve) erfordert. Wenn du ältere Browser unterstützen musst, sieh dir [`@vitejs/plugin-legacy`](https://github.com/vitejs/vite/tree/main/packages/plugin-legacy) an.
 
 ## build.rolldownOptions
 
 - **Typ:** [`RolldownOptions`](https://rolldown.rs/reference/)
 
-Direktes Anpassen des zugrunde liegenden Rolldown-Bündels. Dies entspricht den Optionen, die aus einer Rolldown-Konfigurationsdatei exportiert werden können, und wird mit den internen Rolldown-Optionen von Vite zusammengeführt. Weitere Details finden Sie in den [Rolldown-Optionen-Dokumenten](https://rolldown.rs/reference/).
+Direktes Anpassen des zugrunde liegenden Rolldown-Bündels. Dies entspricht den Optionen, die aus einer Rolldown-Konfigurationsdatei exportiert werden können, und wird mit den internen Rolldown-Optionen von Vite zusammengeführt. Weitere Details findest du in den [Rolldown-Optionen-Dokumenten](https://rolldown.rs/reference/).
 
 Vite überschreibt den Rolldown-Standardwert für `preserveEntrySignatures`. Wenn diese Option nicht gesetzt ist, verwendet Vite `false` für reguläre Client-Builds, `'strict'` für Library-Builds und `'allow-extension'` für SSR-Builds.
 
@@ -173,7 +173,7 @@ Statt `build.rolldownOptions.input` wird empfohlen, die Top-Level-Option [`input
 - **Typ:** `RolldownOptions`
 - **Veraltet**
 
-Diese Option ist ein Alias von der `build.rolldownOptions`-Option. Nutzen Sie stattdessen `build.rolldownOptions`.
+Diese Option ist ein Alias von der `build.rolldownOptions`-Option. Nutze stattdessen `build.rolldownOptions`.
 
 ## build.dynamicImportVarsOptions
 
@@ -191,7 +191,7 @@ Als Bibliothek erstellen. `entry` verwendet standardmäßig die Top-Level-Option
 
 `fileName` ist der Name der ausgegebenen Paketdatei, der standardmäßig dem `"name"` in `package.json` entspricht. Er kann auch als Funktion definiert werden, die `format` und `entryName` als Argumente übernimmt und den Dateinamen zurückgibt.
 
-Wenn Ihr Paket CSS importiert, kann `cssFileName` verwendet werden, um den Namen der CSS-Datei-Ausgabe anzugeben. Der Standardwert ist derselbe wie `fileName`, wenn dieser als Zeichenfolge festgelegt ist, andernfalls wird ebenfalls auf `name` in `package.json` zurückgegriffen.
+Wenn dein Paket CSS importiert, kann `cssFileName` verwendet werden, um den Namen der CSS-Datei-Ausgabe anzugeben. Der Standardwert ist derselbe wie `fileName`, wenn dieser als Zeichenfolge festgelegt ist, andernfalls wird ebenfalls auf `name` in `package.json` zurückgegriffen.
 
 ```js twoslash [vite.config.js]
 import { defineConfig } from 'vite'
@@ -238,7 +238,7 @@ Wenn `fileName` mit `.json` endet, werden die rohen JSON-Metadaten stattdessen g
 
 ::: tip
 
-Falls Sie die Lizenzdatei im gebauten Code referenzieren möchten, können Sie [`build.rolldownOptions.output.postBanner`](https://rolldown.rs/reference/OutputOptions.postBanner#postbanner) nutzen, um einen Kommentar am Beginn der Dateien einzufügen. Zum Beispiel:
+Falls du die Lizenzdatei im gebauten Code referenzieren möchtest, kannst du [`build.rolldownOptions.output.postBanner`](https://rolldown.rs/reference/OutputOptions.postBanner#postbanner) nutzen, um einen Kommentar am Beginn der Dateien einzufügen. Zum Beispiel:
 
 ```js twoslash [vite.config.js]
 import { defineConfig } from 'vite'
@@ -268,7 +268,7 @@ Legt fest, ob eine Manifestdatei erstellt werden soll, die eine Zuordnung von ni
 
 Wenn der Wert eine Zeichenfolge ist, wird er als Manifestdateipfad relativ zu `build.outDir` verwendet. Bei der Einstellung `true` lautet der Pfad `.vite/manifest.json`.
 
-Falls Sie ein Plugin schreiben und jeden Ausgabechunk oder Asset-bezogene CSS und statische Assets während des Builds inspizieren wollen, können Sie auch die [`viteMetadata`-Output-API für Bündelmetadaten](/guide/api-plugin#output-bundle-metadata) verwenden.
+Falls du ein Plugin schreibst und jeden Ausgabechunk oder Asset-bezogene CSS und statische Assets während des Builds inspizieren willst, kannst du auch die [`viteMetadata`-Output-API für Bündelmetadaten](/guide/api-plugin#output-bundle-metadata) verwenden.
 
 ## build.ssrManifest
 
@@ -286,7 +286,7 @@ Wenn der Wert eine Zeichenfolge ist, wird er als Manifestdateipfad relativ zu `b
 - **Standard:** `false`
 - **Verwandt:** [Server-seitiges Rendern](/guide/ssr)
 
-Erzeugen Sie einen build, der für serverseitiges Rendern (SSR) geeignet ist. Der Wert kann eine Zeichenkette sein, um das SSR-Eingabeziel direkt anzugeben, oder `true`,
+Erzeuge einen Build, der für serverseitiges Rendern (SSR) geeignet ist. Der Wert kann eine Zeichenkette sein, um das SSR-Eingabeziel direkt anzugeben, oder `true`,
 
 was erfordert, dass das SSR-Eingabeziel über [`input`](/config/shared-options#input) oder `build.rolldownOptions.input` festgelegt wird.
 
@@ -310,11 +310,11 @@ Während des SSR-Builds werden statische Assets nicht ausgegeben, da davon ausge
 - **Typ:** `boolean | 'oxc' | 'terser' | 'esbuild'`
 - **Standard:** 'oxc' für Client-Build, 'false' für SSR-Build
 
-Setzen Sie dies auf `false`, um die Minimierung zu deaktivieren, oder geben Sie den Minimierer an, der verwendet werden soll. Die Standardeinstellung ist [Oxc Minimierer](https://oxc.rs/docs/guide/usage/minifier), das 30 ~ 90x schneller als terser ist und nur eine 0,5 ~ 2% schlechtere Komprimierung bietet. [Benchmarks](https://github.com/privatenumber/minification-benchmarks)
+Setze dies auf `false`, um die Minimierung zu deaktivieren, oder gib den Minimierer an, der verwendet werden soll. Die Standardeinstellung ist [Oxc Minimierer](https://oxc.rs/docs/guide/usage/minifier), das 30 ~ 90x schneller als terser ist und nur eine 0,5 ~ 2% schlechtere Komprimierung bietet. [Benchmarks](https://github.com/privatenumber/minification-benchmarks)
 
 `build.minify: 'esbuild'` ist veraltet und wird in der Zukunft entfernt.
 
-Beachten Sie, dass die Option `build.minify` keine Leerzeichen minimiert, wenn das Format `'es'` im Lib-Modus verwendet wird, da es reine Anmerkungen entfernt und Tree-Shaking bricht.
+Beachte, dass die Option `build.minify` keine Leerzeichen minimiert, wenn das Format `'es'` im Lib-Modus verwendet wird, da es reine Anmerkungen entfernt und Tree-Shaking bricht.
 
 esbuild oder Terser müssen installiert sein, wenn der Wert auf `'esbuild'` oder `'terser'` gesetzt ist.
 
@@ -329,28 +329,28 @@ npm add -D terser
 
 Zusätzliche [Minimierungsoptionen](https://terser.org/docs/api-reference#minify-options), die an Terser übergeben werden sollen.
 
-Darüber hinaus können Sie auch die Option `maxWorkers: number` übergeben, um die maximale Anzahl der zu erzeugenden Worker anzugeben. Der Standardwert ist die Anzahl der CPUs - 1.
+Darüber hinaus kannst du auch die Option `maxWorkers: number` übergeben, um die maximale Anzahl der zu erzeugenden Worker anzugeben. Der Standardwert ist die Anzahl der CPUs - 1.
 
 ## build.write
 
 - **Typ:** `boolean`
 - **Standard:** `true`
 
-Setzen Sie dies auf `false`, um das Bündel nicht auf die Festplatte zu schreiben. Dies wird hauptsächlich bei [programmatischen `build()`-Aufrufen](/guide/api-javascript#build) verwendet, bei denen das Bündel vor dem Schreiben auf die Festplatte weiterverarbeitet werden muss.
+Setze dies auf `false`, um das Bündel nicht auf die Festplatte zu schreiben. Dies wird hauptsächlich bei [programmatischen `build()`-Aufrufen](/guide/api-javascript#build) verwendet, bei denen das Bündel vor dem Schreiben auf die Festplatte weiterverarbeitet werden muss.
 
 ## build.emptyOutDir
 
 - **Typ:** `boolean`
 - **Standard:** `true`, wenn `outDir` im `root` liegt
 
-Standardmäßig leert Vite das `outDir` beim Build, wenn es sich im Projektstamm befindet. Es wird eine Warnung ausgegeben, wenn `outDir` außerhalb des `root` liegt, um das versehentliche Löschen wichtiger Dateien zu vermeiden. Sie können diese Option explizit setzen, um die Warnung zu unterdrücken. Dies ist auch über die Befehlszeile als `--emptyOutDir` verfügbar.
+Standardmäßig leert Vite das `outDir` beim Build, wenn es sich im Projektstamm befindet. Es wird eine Warnung ausgegeben, wenn `outDir` außerhalb des `root` liegt, um das versehentliche Löschen wichtiger Dateien zu vermeiden. Du kannst diese Option explizit setzen, um die Warnung zu unterdrücken. Dies ist auch über die Befehlszeile als `--emptyOutDir` verfügbar.
 
 ## build.copyPublicDir
 
 - **Typ:** `boolean`
 - **Standard:** `true`
 
-Standardmäßig kopiert Vite Dateien aus dem `publicDir` in das `outDir` beim Build. Setzen Sie dies auf `false`, um dies zu deaktivieren.
+Standardmäßig kopiert Vite Dateien aus dem `publicDir` in das `outDir` beim Build. Setze dies auf `false`, um dies zu deaktivieren.
 
 ## build.reportCompressedSize
 
@@ -371,10 +371,10 @@ Begrenzung für die Größe von Chunk-Warnungen (in kB). Sie wird mit der unkomp
 - **Typ:** [`WatcherOptions`](https://rolldown.rs/reference/InputOptions.watch)`| null`
 - **Standard:** `null`
 
-Setzen Sie dies auf `{}`, um den Rolldown-Watcher zu aktivieren. Dies wird hauptsächlich in Fällen verwendet, die Build-only-Plugins oder Integrationsprozesse involvieren.
+Setze dies auf `{}`, um den Rolldown-Watcher zu aktivieren. Dies wird hauptsächlich in Fällen verwendet, die Build-only-Plugins oder Integrationsprozesse involvieren.
 
 ::: warning Verwendung von Vite unter WSL2
 
-Es gibt Fälle, in denen das Dateisystem-Watching nicht mit WSL2 funktioniert. Weitere Details finden Sie unter [`server.watch`](./server-options.md#server-watch).
+Es gibt Fälle, in denen das Dateisystem-Watching nicht mit WSL2 funktioniert. Weitere Details findest du unter [`server.watch`](./server-options.md#server-watch).
 
 :::

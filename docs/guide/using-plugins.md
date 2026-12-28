@@ -2,7 +2,7 @@
 
 Vite kann mithilfe von Plugins erweitert werden, die auf der gut durchdachten Plugin-Schnittstelle von Rollup basieren und einige zusätzliche Vite-spezifische Optionen bieten. Dies bedeutet, dass Vite-Benutzer auf das etablierte Ökosystem von Rollup-Plugins zurückgreifen können, während sie gleichzeitig den Dev-Server und die SSR-Funktionalität nach Bedarf erweitern können.
 
-<ScrimbaLink href="https://scrimba.com/intro-to-vite-c03p6pbbdq/~0y4g?via=vite" title="Plugins in Vite benutzen">Sehen Sie sich eine interaktive Lektion in Scrimba an</ScrimbaLink>
+<ScrimbaLink href="https://scrimba.com/intro-to-vite-c03p6pbbdq/~0y4g?via=vite" title="Plugins in Vite benutzen">Sieh dir eine interaktive Lektion in Scrimba an</ScrimbaLink>
 
 ## Hinzufügen eines Plugins
 
@@ -32,14 +32,14 @@ Falsche Plugins werden ignoriert, was dazu verwendet werden kann, Plugins einfac
 ## Plugins finden
 
 :::tip HINWEIS
-Vite zielt darauf ab, Out-of-the-Box-Unterstützung für gängige Webentwicklungsmuster bereitzustellen. Bevor Sie nach einem Vite- oder kompatiblen Rollup-Plugin suchen, werfen Sie einen Blick in den [Feature-Guide](../guide/features.md). Viele der Fälle, in denen ein Plugin in einem Rollup-Projekt benötigt wird, sind bereits in Vite abgedeckt.
+Vite zielt darauf ab, Out-of-the-Box-Unterstützung für gängige Webentwicklungsmuster bereitzustellen. Bevor du nach einem Vite- oder kompatiblen Rollup-Plugin suchst, wirf einen Blick in den [Feature-Guide](../guide/features.md). Viele der Fälle, in denen ein Plugin in einem Rollup-Projekt benötigt wird, sind bereits in Vite abgedeckt.
 :::
 
-In der [Plugins-Sektion](../plugins/) finden Sie Informationen über offizielle Plugins. Community-Plugins, welche auf NPM veröffentlich wurden, sind in der [Vite Plugin Registry](https://registry.vite.dev/plugins) aufgeführt.
+In der [Plugins-Sektion](../plugins/) findest du Informationen über offizielle Plugins. Community-Plugins, welche auf NPM veröffentlich wurden, sind in der [Vite Plugin Registry](https://registry.vite.dev/plugins) aufgeführt.
 
 ## Erzwingen der Plugin-Reihenfolge
 
-Für die Kompatibilität mit einigen Rollup-Plugins kann es notwendig sein, die Reihenfolge des Plugins zu erzwingen oder es nur zur Build-Zeit anzuwenden. Dies sollte ein Implementierungsdetail für Vite-Plugins sein. Sie können die Position eines Plugins mit dem `enforce`-Modifikator erzwingen:
+Für die Kompatibilität mit einigen Rollup-Plugins kann es notwendig sein, die Reihenfolge des Plugins zu erzwingen oder es nur zur Build-Zeit anzuwenden. Dies sollte ein Implementierungsdetail für Vite-Plugins sein. Du kannst die Position eines Plugins mit dem `enforce`-Modifikator erzwingen:
 
 - `pre`: Plugin vor den Vite-Kernplugins aufrufen
 - default: Plugin nach den Vite-Kernplugins aufrufen
@@ -59,11 +59,11 @@ export default defineConfig({
 })
 ```
 
-Ausführliche Informationen finden Sie im [Plugins API Guide](./api-plugin.md#plugin-ordering).
+Ausführliche Informationen findest du im [Plugins API Guide](./api-plugin.md#plugin-ordering).
 
 ## Bedingte Anwendung
 
-Standardmäßig werden Plugins sowohl für den Dev-Server als auch für den Build aufgerufen. In Fällen, in denen ein Plugin nur während des Dev-Servers oder des Builds bedingt angewendet werden muss, verwenden Sie die `apply`-Eigenschaft, um sie nur während des `'build'` oder `'serve'` aufzurufen:
+Standardmäßig werden Plugins sowohl für den Dev-Server als auch für den Build aufgerufen. In Fällen, in denen ein Plugin nur während des Dev-Servers oder des Builds bedingt angewendet werden muss, verwende die `apply`-Eigenschaft, um sie nur während des `'build'` oder `'serve'` aufzurufen:
 
 ```js twoslash [vite.config.js]
 import typescript2 from 'rollup-plugin-typescript2'
@@ -81,4 +81,4 @@ export default defineConfig({
 
 ## Erstellen von Plugins
 
-Werfen Sie einen Blick in den [Plugins API Guide](./api-plugin.md) für Dokumentation zur Erstellung von Plugins.
+Wirf einen Blick in den [Plugins API Guide](./api-plugin.md) für Dokumentation zur Erstellung von Plugins.
