@@ -810,7 +810,7 @@ See [Worker Options](/config/worker-options.md) for details on configuring the b
 
 Für den Einsatz von CSP müssen aufgrund von Vite's Interna bestimmte Direktiven oder Configs gesetzt werden.
 
-### [`'nonce-{RANDOM}'`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/Sources#nonce-base64-value)
+### [`'nonce-{RANDOM}'`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/Sources#nonce-nonce_value)
 
 Falls [`html.cspNonce`](/config/shared-options#html-cspnonce) gesetzt ist, fügt Vite ein nonce-Attribut mit dem angegebenen Wert zu allen `<script>`- und `<style>`-Tags sowie zu `<link>`-Tags für Stylesheets und Modul-Preloading hinzu. Falls diese Option gesetzt ist, fügt Vite außerdem ein Meta-Tag ein (`<meta property="csp-nonce" nonce="PLACEHOLDER" />`).
 
