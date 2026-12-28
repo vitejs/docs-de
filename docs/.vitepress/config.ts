@@ -512,7 +512,7 @@ const config = defineConfig({
       )
     }
 
-    // Für die Startseite können Sie die Links der Google-Schriftarten nach oben bewegen, um bessere Performanz zu erzielen.
+    // Für die Startseite kannst du die Links der Google-Schriftarten nach oben bewegen, um bessere Performanz zu erzielen.
     if (path === '') {
       const googleFontLinks: HeadConfig[] = []
       for (let i = 0; i < ctx.head.length; i++) {

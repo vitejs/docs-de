@@ -32,14 +32,14 @@ const sponsors = computed(
   <ViteFeatureGrid1 />
   <HeadingSection heading="Eine gemeinsame Grundlage, auf der wir aufbauen können" />
   <ViteFeatureGrid2 />
-  <HeadingSection heading="Unterstützung für Ihre bevorzugten Frameworks und Tools" />
+  <HeadingSection heading="Unterstützung für deine bevorzugten Frameworks und Tools" />
   <ViteFrameworks />
   <ViteCommunity />
   <Sponsors :sponsors="sponsors" />
   <Spacer />
   <Footer
-    heading="Beginnen Sie mit Vite"
-    subheading="Machen Sie sich bereit für eine Entwicklungsumgebung, die endlich mit Ihren Gedanken Schritt halten kann."
+    heading="Leg los mit Vite"
+    subheading="Mach dich bereit für eine Entwicklungsumgebung, die endlich mit deinen Gedanken Schritt halten kann."
     button-text="Erste Schritte"
     button-link="/guide/"
   />

@@ -11,7 +11,7 @@ defineProps<{
       <span class="play-icon"></span>
     </span>
     <a :href="href" target="_blank" rel="sponsored noopener" :title="title">
-      <slot>Sehen Sie sich eine interaktive Lektion auf Scrimba an</slot>
+      <slot>Sieh dir eine interaktive Lektion auf Scrimba an</slot>
     </a>
   </div>
 </template>

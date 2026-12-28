@@ -95,7 +95,7 @@ const testimonials: Testimonial[] = [
       <div class="flex flex-col gap-3">
         <h3 class="text-white max-w-xl text-balance">Geliebt von der Community</h3>
         <p class="max-w-md text-white/70 text-balance">
-          Glauben Sie nicht nur uns - hören Sie sich an, was die Mitglieder der Vite-Community zu sagen haben.
+          Glaub nicht nur uns – hör dir an, was die Mitglieder der Vite-Community zu sagen haben.
         </p>
       </div>
       <div class="flex gap-8 sm:gap-12 items-start justify-center sm:justify-start sm:pr-20">

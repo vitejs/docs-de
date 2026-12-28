@@ -24,8 +24,8 @@ const startTime = '2026-03-19T15:00:00.000Z'
     </template>
   </TimeoutSwitcher>
   <Footer
-    heading="Starten Sie mit Vite"
-    subheading="Freuen Sie sich auf eine Entwicklungsumgebung, die endlich mit der Geschwindigkeit Ihrer Gedanken mithält."
+    heading="Starte mit Vite"
+    subheading="Freu dich auf eine Entwicklungsumgebung, die endlich mit der Geschwindigkeit deiner Gedanken mithält."
     button-text="Loslegen"
     button-link="/guide/"
   />
