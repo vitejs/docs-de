@@ -1,7 +1,7 @@
 # Umgebungs-API für Plugins
 
 :::info Release-Kandidat
-Die Environment API ist allgemein in der Phase für einen Release-Kandidaten. Wir werden für Stabilität in den APIs zwischen den Hauptversionen sorgen, damit das Ökosystem damit experimentieren und darauf aufbauen kann. Beachten Sie trotzdessen, dass [einige spezifische APIs](/changes/#considering) weiterhin als experimentell betrachtet werden.
+Die Environment API ist allgemein in der Phase für einen Release-Kandidaten. Wir werden für Stabilität in den APIs zwischen den Hauptversionen sorgen, damit das Ökosystem damit experimentieren und darauf aufbauen kann. Beachte trotzdem, dass [einige spezifische APIs](/changes/#considering) weiterhin als experimentell betrachtet werden.
 
 Wir planen, diese neueren APIs (mit möglichen grundlegenden Änderungen) in einer zukünftigen Hauptversion zu stabilisieren, sobald nachgelagerte Projekte Zeit hatten, mit den neuen Funktionen zu experimentieren und sie zu validieren.
 
@@ -10,7 +10,7 @@ Ressourcen:
 - [Feedback-Diskussion](https://github.com/vitejs/vite/discussions/16358), wo wir Feedback zu den neuen APIs sammeln.
 - [Environment API PR](https://github.com/vitejs/vite/pull/16471), wo die neuen APIs implementiert und überprüft wurden.
 
-Bitte teilen Sie uns Ihr Feedback mit.
+Bitte teile uns dein Feedback mit.
 :::
 
 ## Hooks pro Umgebung und globale Hooks {#per-environment-hooks-and-global-hooks}
@@ -19,7 +19,7 @@ Plugins laufen in einer gemeinsamen Pipeline, ihre Hooks fallen jedoch in zwei K
 
 Globale Hooks werden genau einmal aufgerufen, unabhängig von den konfigurierten Umgebungen. Sie kümmern sich um anwendungsweite Belange wie das Auflösen der Konfiguration oder das Einrichten des Entwicklungs- und Vorschauservers, daher ist `this.environment` für sie nicht relevant. Hooks rund um die Konfigurationsauflösung und den Server sind globale Hooks.
 
-Hooks pro Umgebung werden einmal für jede Umgebung aufgerufen und stellen die aktuelle Umgebung über `this.environment` in ihrem Kontext bereit. Alle [Rolldown-Hooks](/guide/api-plugin#rolldown-hooks) sind Hooks pro Umgebung, ebenso andere Vite-spezifische Hooks, die Module verarbeiten. Beachten Sie jedoch, dass `buildStart` und `buildEnd` ohne [das Flag `perEnvironmentStartEndDuringDev: true`](#status-pro-umgebung-in-plugins) nur für die Client-Umgebung aufgerufen werden.
+Hooks pro Umgebung werden einmal für jede Umgebung aufgerufen und stellen die aktuelle Umgebung über `this.environment` in ihrem Kontext bereit. Alle [Rolldown-Hooks](/guide/api-plugin#rolldown-hooks) sind Hooks pro Umgebung, ebenso andere Vite-spezifische Hooks, die Module verarbeiten. Beachte jedoch, dass `buildStart` und `buildEnd` ohne [das Flag `perEnvironmentStartEndDuringDev: true`](#status-pro-umgebung-in-plugins) nur für die Client-Umgebung aufgerufen werden.
 
 ## Zugriff auf die aktuelle Umgebung in Hooks
 
@@ -41,9 +41,9 @@ Ein Plugin könnte die Instanz `environment` verwenden, um die Verarbeitung eine
 
 Während der Entwicklung können Plugins `this.environment.addSafeModule(id)` aufrufen, um zu erlauben, dass eine aufgelöste Modul-ID außerhalb von [`server.fs.allow`](/config/server-options#server-fs-allow) geladen wird.
 
-Übergeben Sie für Dateisystem-Module einen normalisierten absoluten Pfad, optional mit Query. Verwenden Sie Vites Hilfsfunktion `normalizePath`, um Dateisystempfade zu normalisieren. Die Methode registriert sowohl die vollständige ID als auch den Pfad ohne Query und Hash. Andere Query-Varianten müssen separat registriert werden.
+Übergib für Dateisystem-Module einen normalisierten absoluten Pfad, optional mit Query. Verwende Vites Hilfsfunktion `normalizePath`, um Dateisystempfade zu normalisieren. Die Methode registriert sowohl die vollständige ID als auch den Pfad ohne Query und Hash. Andere Query-Varianten müssen separat registriert werden.
 
-Wenn ein Plugin eine Referenz hinzufügt, die Vite nicht über die Importanalyse erkennen kann, registrieren Sie die referenzierte ID im selben `transform`-Hook. So besteht das referenzierte Modul die Zugriffsprüfung, wenn es später angefordert wird.
+Wenn ein Plugin eine Referenz hinzufügt, die Vite nicht über die Importanalyse erkennen kann, registriere die referenzierte ID im selben `transform`-Hook. So besteht das referenzierte Modul die Zugriffsprüfung, wenn es später angefordert wird.
 
 ```ts
 import type { Plugin } from 'vite'
@@ -160,7 +160,7 @@ Der Hook kann Folgendes auswählen:
   }
   ```
 
-- Geben Sie ein leeres Array zurück und führen Sie eine vollständige benutzerdefinierte HMR-Verarbeitung durch, indem Sie benutzerdefinierte Ereignisse an den Client senden:
+- Gib ein leeres Array zurück und führe eine vollständige benutzerdefinierte HMR-Verarbeitung durch, indem du benutzerdefinierte Ereignisse an den Client senden:
 
   ```js
   hotUpdate() {
@@ -188,7 +188,7 @@ Der Hook kann Folgendes auswählen:
 
 ## Status pro Umgebung in Plugins
 
-Da dieselbe Plugin-Instanz für verschiedene Umgebungen verwendet wird, muss der Plugin-Status mit `this.environment` verschlüsselt werden. Dies entspricht dem Muster, das das Ökosystem bereits verwendet, um den Status von Modulen zu speichern, wobei der boolesche Wert `ssr` als Schlüssel verwendet wird, um eine Vermischung des Status von Client- und SSR-Modulen zu vermeiden. Mit `Map<Environment, State>` kann der Status für jede Umgebung separat gespeichert werden. Beachten Sie, dass aus Gründen der Abwärtskompatibilität `buildStart` und `buildEnd` nur für die Client-Umgebung ohne das Flag `perEnvironmentStartEndDuringDev: true` aufgerufen werden. Das Gleiche gilt für `watchChange` und die Flag `perEnvironmentWatchChangeDuringDev: true`.
+Da dieselbe Plugin-Instanz für verschiedene Umgebungen verwendet wird, muss der Plugin-Status mit `this.environment` verschlüsselt werden. Dies entspricht dem Muster, das das Ökosystem bereits verwendet, um den Status von Modulen zu speichern, wobei der boolesche Wert `ssr` als Schlüssel verwendet wird, um eine Vermischung des Status von Client- und SSR-Modulen zu vermeiden. Mit `Map<Environment, State>` kann der Status für jede Umgebung separat gespeichert werden. Beachte, dass aus Gründen der Abwärtskompatibilität `buildStart` und `buildEnd` nur für die Client-Umgebung ohne das Flag `perEnvironmentStartEndDuringDev: true` aufgerufen werden. Das Gleiche gilt für `watchChange` und die Flag `perEnvironmentWatchChangeDuringDev: true`.
 
 ```js
 function PerEnvironmentCountTransformedModulesPlugin() {
@@ -271,7 +271,7 @@ export default defineConfig({
 })
 ```
 
-Beachten Sie, dass das von `applyToEnvironment` oder `perEnvironmentPlugin` zurückgegebene Plugin keine Vite-spezifischen Hooks verwenden sollte.
+Beachte, dass das von `applyToEnvironment` oder `perEnvironmentPlugin` zurückgegebene Plugin keine Vite-spezifischen Hooks verwenden sollte.
 
 Die `applyToEnvironment`-Hook wird zur Konfigurationszeit aufgerufen, aktuell nach `configResolved`, da Projekte im Ökosystem die Plugins in der Hook ändern. Das Auflösen der Umgebungs-Plugins könnte zukünftig vor `configResolved` stattfinden.
 
@@ -281,17 +281,17 @@ Mit `environment.hot` können Plugins mit dem Code auf der Anwendungsseite für 
 
 :::warning Hinweis
 
-Beachten Sie, dass diese Funktion nur für Umgebungen verfügbar ist, die HMR unterstützen.
+Beachte, dass diese Funktion nur für Umgebungen verfügbar ist, die HMR unterstützen.
 
 :::
 
 ### Verwalten der Anwendungsinstanzen
 
-Beachten Sie, dass möglicherweise mehrere Anwendungsinstanzen in derselben Umgebung ausgeführt werden. Wenn Sie beispielsweise mehrere Registerkarten im Browser geöffnet haben, ist jede Registerkarte eine separate Anwendungsinstanz und hat eine separate Verbindung zum Server.
+Beachte, dass möglicherweise mehrere Anwendungsinstanzen in derselben Umgebung ausgeführt werden. Wenn du beispielsweise mehrere Registerkarten im Browser geöffnet hast, ist jede Registerkarte eine separate Anwendungsinstanz und hat eine separate Verbindung zum Server.
 
 Wenn eine neue Verbindung hergestellt wird, wird ein `vite:client:connect`-Ereignis auf der `hot`-Instanz der Umgebung ausgegeben. Wenn die Verbindung geschlossen wird, wird ein `vite:client:disconnect`-Ereignis ausgelöst.
 
-Jeder Ereignis-Handler erhält den `NormalizedHotChannelClient` als zweites Argument. Der Client ist ein Objekt mit einer `send`-Methode, mit der Nachrichten an diese bestimmte Anwendungsinstanz gesendet werden können. Die Client-Referenz ist für dieselbe Verbindung immer gleich, sodass Sie sie zur Verfolgung der Verbindung beibehalten können.
+Jeder Ereignis-Handler erhält den `NormalizedHotChannelClient` als zweites Argument. Der Client ist ein Objekt mit einer `send`-Methode, mit der Nachrichten an diese bestimmte Anwendungsinstanz gesendet werden können. Die Client-Referenz ist für dieselbe Verbindung immer gleich, sodass du sie zur Verfolgung der Verbindung beibehalten kannst.
 
 ### Anwendungsbeispiel
 
@@ -310,7 +310,7 @@ configureServer(server) {
 }
 ```
 
-Die Anwendungsseite entspricht der Client-Server-Kommunikationsfunktion. Sie können das Objekt `import.meta.hot` verwenden, um Nachrichten an das Plugin zu senden.
+Die Anwendungsseite entspricht der Client-Server-Kommunikationsfunktion. Du kannst das Objekt `import.meta.hot` verwenden, um Nachrichten an das Plugin zu senden.
 
 ## Umgebung in Build-Hooks
 

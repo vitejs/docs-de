@@ -1,7 +1,7 @@
 # Environment API for Runtimes
 
 :::info Release-Kandidat
-Die Environment API ist allgemein in der Phase für einen Release-Kandidaten. Wir werden für Stabilität in den APIs zwischen den Hauptversionen sorgen, damit das Ökosystem damit experimentieren und darauf aufbauen kann. Beachten Sie trotzdessen, dass [einige spezifische APIs](/changes/#considering) weiterhin als experimentell betrachtet werden.
+Die Environment API ist allgemein in der Phase für einen Release-Kandidaten. Wir werden für Stabilität in den APIs zwischen den Hauptversionen sorgen, damit das Ökosystem damit experimentieren und darauf aufbauen kann. Beachte trotzdem, dass [einige spezifische APIs](/changes/#considering) weiterhin als experimentell betrachtet werden.
 
 Wir planen, diese neueren APIs (mit möglichen grundlegenden Änderungen) in einer zukünftigen Hauptversion zu stabilisieren, sobald nachgelagerte Projekte Zeit hatten, mit den neuen Funktionen zu experimentieren und sie zu validieren.
 
@@ -10,7 +10,7 @@ Ressourcen:
 - [Feedback-Diskussion](https://github.com/vitejs/vite/discussions/16358), wo wir Feedback zu den neuen APIs sammeln.
 - [Environment API PR](https://github.com/vitejs/vite/pull/16471), wo die neuen APIs implementiert und überprüft wurden.
 
-Bitte teilen Sie uns Ihr Feedback mit.
+Bitte teile uns dein Feedback mit.
 :::
 
 Diese Seite richtet sich an Runtime-Anbieter, also an Autor:innen, die eine JavaScript-Laufzeitumgebung in Vite integrieren. Eine Laufzeitumgebung ist hier die JavaScript-Engine, in der der transformierte Code ausgeführt wird, etwa Node.js, der Browser, Cloudflares workerd oder ein Worker-Thread. Ein Runtime-Anbieter stellt die Integration für eine dieser Laufzeitumgebungen bereit, damit Framework-Autor:innen und Endnutzer:innen (die Entwickler:innen, die eine App bauen) sie nicht selbst einrichten müssen.
@@ -158,7 +158,7 @@ function createWorkerdDevEnvironment(
 }
 ```
 
-Standardmäßig gelten für `HotChannel`-Transporte die Einschränkungen von `server.fs`, d. h. es können nur Dateien aus den erlaubten Verzeichnissen ausgeliefert werden. Wenn Ihr Transport nicht über das Netzwerk erreichbar ist (z. B. weil er über Worker-Threads oder prozessinterne Aufrufe kommuniziert), können Sie `skipFsCheck: true` für den `HotChannel` setzen, um diese Einschränkungen zu umgehen.
+Standardmäßig gelten für `HotChannel`-Transporte die Einschränkungen von `server.fs`, d. h. es können nur Dateien aus den erlaubten Verzeichnissen ausgeliefert werden. Wenn dein Transport nicht über das Netzwerk erreichbar ist (z. B. weil er über Worker-Threads oder prozessinterne Aufrufe kommuniziert), kannst du `skipFsCheck: true` für den `HotChannel` setzen, um diese Einschränkungen zu umgehen.
 
 Es gibt [mehrere Kommunikationsebenen für das `DevEnvironment`](/guide/api-environment-frameworks#devenvironment-communication-levels). Um Frameworks das Schreiben von laufzeitunabhängigem Code zu erleichtern, empfehlen wir, die flexibelste Kommunikationsebene zu implementieren.
 
@@ -196,9 +196,9 @@ export class ModuleRunner {
 }
 ```
 
-Der Modul-Evaluator in `ModuleRunner` ist für die Ausführung des Codes verantwortlich. Vite exportiert `ESModulesEvaluator` standardmäßig und verwendet `new AsyncFunction`, um den Code zu evaluieren. Sie können Ihre eigene Implementierung bereitstellen, wenn Ihre JavaScript-Laufzeitumgebung keine unsichere Evaluierung unterstützt.
+Der Modul-Evaluator in `ModuleRunner` ist für die Ausführung des Codes verantwortlich. Vite exportiert `ESModulesEvaluator` standardmäßig und verwendet `new AsyncFunction`, um den Code zu evaluieren. Du kannst deine eigene Implementierung bereitstellen, wenn deine JavaScript-Laufzeitumgebung keine unsichere Evaluierung unterstützt.
 
-Der Modul-Runner stellt die Methode `import` zur Verfügung. Wenn der Vite-Server das HMR-Ereignis `full-reload` auslöst, werden alle betroffenen Module erneut ausgeführt. Beachten Sie, dass der Modul-Runner in diesem Fall das Objekt `exports` nicht aktualisiert (sondern überschreibt), sodass Sie `import` ausführen oder das Modul erneut aus `evaluatedModules` abrufen müssen, wenn Sie auf das aktuelle Objekt `exports` angewiesen sind.
+Der Modul-Runner stellt die Methode `import` zur Verfügung. Wenn der Vite-Server das HMR-Ereignis `full-reload` auslöst, werden alle betroffenen Module erneut ausgeführt. Beachte, dass der Modul-Runner in diesem Fall das Objekt `exports` nicht aktualisiert (sondern überschreibt), sodass du `import` ausführen oder das Modul erneut aus `evaluatedModules` abrufen musst, wenn du auf das aktuelle Objekt `exports` angewiesen sind.
 
 **Beispielnutzung:**
 
@@ -324,7 +324,7 @@ interface ModuleRunnerTransport {
 
 Transportobjekt, das über einen RPC oder durch direkten Aufruf der Funktion mit der Umgebung kommuniziert. Wenn die Methode `invoke` nicht implementiert ist, müssen die Methoden `send` und `connect` implementiert werden. Vite erstellt die Methode `invoke` intern.
 
-Sie müssen sie mit der Instanz `HotChannel` auf dem Server koppeln, wie in diesem Beispiel, in dem der Modul-Runner im Worker-Thread erstellt wird:
+Du musst sie mit der Instanz `HotChannel` auf dem Server koppeln, wie in diesem Beispiel, in dem der Modul-Runner im Worker-Thread erstellt wird:
 
 ::: code-group
 
@@ -423,7 +423,7 @@ await createServer({
 
 :::
 
-Stellen Sie sicher, dass Sie die Ereignisse `vite:client:connect` und `vite:client:disconnect` in den Methoden `on` und `off` implementieren, sofern diese Methoden vorhanden sind. Das Ereignis `vite:client:connect` sollte ausgelöst werden, wenn die Verbindung hergestellt wird, und das Ereignis `vite:client:disconnect` sollte ausgelöst werden, wenn die Verbindung geschlossen wird. Das an den Ereignis-Handler übergebene `HotChannelClient`-Objekt muss für dieselbe Verbindung dieselbe Referenz haben.
+Stell sicher, dass du die Ereignisse `vite:client:connect` und `vite:client:disconnect` in den Methoden `on` und `off` implementieren, sofern diese Methoden vorhanden sind. Das Ereignis `vite:client:connect` sollte ausgelöst werden, wenn die Verbindung hergestellt wird, und das Ereignis `vite:client:disconnect` sollte ausgelöst werden, wenn die Verbindung geschlossen wird. Das an den Ereignis-Handler übergebene `HotChannelClient`-Objekt muss für dieselbe Verbindung dieselbe Referenz haben.
 
 Ein anderes Beispiels, bei dem HTTP-Anfragen verwendet werden, um zwischen dem Runner und dem Server zu kommunizieren: 
 
@@ -466,7 +466,7 @@ server.onRequest((request: Request) => {
 })
 ```
 
-Beachten Sie allerdings, dass für die HMR-Unterstützung `send`- und `connect`-Methoden notwendig sind. Die `send`-Methode wird üblicherweise aufgerufen, wenn das benutzerdefinierte Event ausgelöst wird (wie beispielsweise `import.meta.hot.send("my-event")`).
+Beachte allerdings, dass für die HMR-Unterstützung `send`- und `connect`-Methoden notwendig sind. Die `send`-Methode wird üblicherweise aufgerufen, wenn das benutzerdefinierte Event ausgelöst wird (wie beispielsweise `import.meta.hot.send("my-event")`).
 
 Für eine SSR-Umgebung, die im selben Node.js-Prozess wie der Vite-Server läuft, exportiert Vite `createServerHotChannel` als fertigen `HotChannel`:
 

@@ -1,7 +1,7 @@
 # Verwendung von `Environment` Instanzen
 
 :::info Release-Kandidat
-Die Environment API ist allgemein in der Phase für einen Release-Kandidaten. Wir werden für Stabilität in den APIs zwischen den Hauptversionen sorgen, damit das Ökosystem damit experimentieren und darauf aufbauen kann. Beachten Sie trotzdessen, dass [einige spezifische APIs](/changes/#considering) weiterhin als experimentell betrachtet werden.
+Die Environment API ist allgemein in der Phase für einen Release-Kandidaten. Wir werden für Stabilität in den APIs zwischen den Hauptversionen sorgen, damit das Ökosystem damit experimentieren und darauf aufbauen kann. Beachte trotzdem, dass [einige spezifische APIs](/changes/#considering) weiterhin als experimentell betrachtet werden.
 
 Wir planen, diese neueren APIs (mit möglichen grundlegenden Änderungen) in einer zukünftigen Hauptversion zu stabilisieren, sobald nachgelagerte Projekte Zeit hatten, mit den neuen Funktionen zu experimentieren und sie zu validieren.
 
@@ -10,7 +10,7 @@ Ressourcen:
 - [Feedback-Diskussion](https://github.com/vitejs/vite/discussions/16358), wo wir Feedback zu den neuen APIs sammeln.
 - [Environment API PR](https://github.com/vitejs/vite/pull/16471), wo die neuen APIs implementiert und überprüft wurden.
 
-Teilen Sie gerne Ihr Feedback mit uns.
+Teile gerne dein Feedback mit uns.
 :::
 
 ## Zugriff auf die Umgebungen
@@ -18,14 +18,14 @@ Teilen Sie gerne Ihr Feedback mit uns.
 Während der Entwicklung können die verfügbaren Umgebungen in einem Entwicklungs-Server unter `server.environments` abgerufen werden:
 
 ```js
-// Erstellen des Servers oder erhalten Sie ihn von der configureServer-Hook
+// Server erstellen oder aus dem configureServer-Hook erhalten
 const server = await createServer(/* options */)
 
 const clientEnvironment = server.environments.client
 clientEnvironment.transformRequest(url)
 console.log(server.environments.ssr.moduleGraph)
 ```
-Sie können auch auf die aktuelle Umgebung durch Plugins zugreifen. Siehe [Environment API for Plugins](./api-environment-plugins.md#accessing-the-current-environment-in-hooks) für mehr Details.
+Du kannst auch über Plugins auf die aktuelle Umgebung zugreifen. Siehe [Environment API for Plugins](./api-environment-plugins.md#accessing-the-current-environment-in-hooks) für mehr Details.
 
 ## `DevEnvironment`-Klasse
 
@@ -79,7 +79,7 @@ class DevEnvironment {
   async transformRequest(url: string): Promise<TransformResult | null>
 
   /**
-   * Registrieren Sie eine Anfrage, die mit niedriger Priorität verarbeitet werden soll. Dies ist nützlich,
+   * Registriert eine Anfrage, die mit niedriger Priorität verarbeitet werden soll. Dies ist nützlich,
    * um Wasserfälle zu vermeiden. Der Vite-Server verfügt über Informationen zu den
    * von anderen Anfragen importierten Modulen, sodass er den Modulgraphen vorab laden kann,
    * damit die Module bereits verarbeitet sind, wenn sie angefordert werden.
@@ -132,7 +132,7 @@ interface TransformResult {
 }
 ```
 
-Eine Umgebungsinstanz im Vite-Server ermöglicht es Ihnen, eine URL mit der Methode `environment.transformRequest(url)` zu verarbeiten. Diese Funktion verwendet die Plugin-Pipeline, um die `url` in eine Modul-`id` aufzulösen, sie zu laden (indem sie die Datei aus dem Dateisystem oder über ein Plugin liest, das ein virtuelles Modul implementiert) und dann den Code zu transformieren. Während der Transformation des Moduls werden Importe und andere Metadaten im Umgebungsmodulgraphen aufgezeichnet, indem der entsprechende Modulknoten erstellt oder aktualisiert wird. Nach Abschluss der Verarbeitung wird das Transformationsergebnis ebenfalls im Modul gespeichert.
+Eine Umgebungsinstanz im Vite-Server ermöglicht es dir, eine URL mit der Methode `environment.transformRequest(url)` zu verarbeiten. Diese Funktion verwendet die Plugin-Pipeline, um die `url` in eine Modul-`id` aufzulösen, sie zu laden (indem sie die Datei aus dem Dateisystem oder über ein Plugin liest, das ein virtuelles Modul implementiert) und dann den Code zu transformieren. Während der Transformation des Moduls werden Importe und andere Metadaten im Umgebungsmodulgraphen aufgezeichnet, indem der entsprechende Modulknoten erstellt oder aktualisiert wird. Nach Abschluss der Verarbeitung wird das Transformationsergebnis ebenfalls im Modul gespeichert.
 
 :::info transformRequest Namensgebung
 In der aktuellen Version dieses Vorschlags verwenden wir `transformRequest(url)` und `warmupRequest(url)`, um die Diskussion und das Verständnis für Benutzer zu erleichtern, die mit der aktuellen Vite-API vertraut sind. Wir können diese Namen vor der Veröffentlichung auch noch einmal überprüfen. Sie könnten beispielsweise `environment.processModule(url)` oder `environment.loadModule(url)` heißen, in Anlehnung an Rollups `context.load(id)` in Plugin-Hooks. Derzeit halten wir es jedoch für besser, die aktuellen Namen beizubehalten und diese Diskussion zu verschieben.

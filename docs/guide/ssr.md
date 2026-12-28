@@ -1,20 +1,20 @@
 # Serverseitiges Rendern (SSR)
 
 :::tip HINWEIS
-SSR bezieht sich speziell auf Frontend-Frameworks (zum Beispiel React, Preact, Vue und Svelte), die die Ausführung derselben Anwendung in Node.js unterstützen, sie in HTML vorrendern und schließlich im Client hydratisieren. Wenn Sie nach Integration mit herkömmlichen serverseitigen Frameworks suchen, werfen Sie stattdessen einen Blick auf den [Leitfaden zur Backend-Integration](./backend-integration).
+SSR bezieht sich speziell auf Frontend-Frameworks (zum Beispiel React, Preact, Vue und Svelte), die die Ausführung derselben Anwendung in Node.js unterstützen, sie in HTML vorrendern und schließlich im Client hydratisieren. Wenn du nach Integration mit herkömmlichen serverseitigen Frameworks suchst, wirf stattdessen einen Blick auf den [Leitfaden zur Backend-Integration](./backend-integration).
 
-Der folgende Leitfaden setzt auch voraus, dass Sie bereits Erfahrung im Umgang mit SSR in Ihrem Framework Ihrer Wahl haben und konzentriert sich nur auf Vite-spezifische Integrationsdetails.
+Der folgende Leitfaden setzt auch voraus, dass du bereits Erfahrung im Umgang mit SSR in deinem Framework deiner Wahl hast, und konzentriert sich nur auf Vite-spezifische Integrationsdetails.
 :::
 
 :::warning Niedrigstufige API
-Dies ist eine niedrigstufige API, die für Bibliotheks- und Framework-Autoren gedacht ist. Wenn Ihr Ziel darin besteht, eine Anwendung zu erstellen, sollten Sie zuerst die höherstufigigen SSR-Plugins und Tools im [Awesome Vite SSR-Abschnitt](https://github.com/vitejs/awesome-vite#ssr) überprüfen. Viele Anwendungen werden jedoch erfolgreich direkt auf der nativen niedrigstufigen API von Vite erstellt.
+Dies ist eine niedrigstufige API, die für Bibliotheks- und Framework-Autoren gedacht ist. Wenn dein Ziel darin besteht, eine Anwendung zu erstellen, solltest du zuerst die höherstufigen SSR-Plugins und Tools im [Awesome Vite SSR-Abschnitt](https://github.com/vitejs/awesome-vite#ssr) überprüfen. Viele Anwendungen werden jedoch erfolgreich direkt auf der nativen niedrigstufigen API von Vite erstellt.
 
-Derzeit arbeitet Vite an einer verbesserten SSR-API mit der [Environment API](https://github.com/vitejs/vite/discussions/16358). Unter dem Link finden Sie weitere Details.
+Derzeit arbeitet Vite an einer verbesserten SSR-API mit der [Environment API](https://github.com/vitejs/vite/discussions/16358). Unter dem Link findest du weitere Details.
 :::
 
 ## Beispielprojekte
 
-Vite bietet integrierte Unterstützung für serverseitiges Rendering (SSR). [`create-vite-extra`](https://github.com/bluwy/create-vite-extra) enthält Beispiel-SSR-Setups, die Sie als Referenz für diesen Leitfaden verwenden können:
+Vite bietet integrierte Unterstützung für serverseitiges Rendering (SSR). [`create-vite-extra`](https://github.com/bluwy/create-vite-extra) enthält Beispiel-SSR-Setups, die du als Referenz für diesen Leitfaden verwenden kannst:
 
 - [Vue 3](https://github.com/vitejs/vite-plugin-vue/tree/main/playground/ssr-vue)
 - [React](https://github.com/vitejs/vite-plugin-react/tree/main/playground/ssr-react)
@@ -39,11 +39,11 @@ Die `index.html` muss auf `entry-client.js` verweisen und einen Platzhalter enth
 <script type="module" src="/src/entry-client.js"></script>
 ```
 
-Sie können jeden gewünschten Platzhalter anstelle von `<!--ssr-outlet-->` verwenden, solange er präzise ersetzt werden kann.
+Du kannst jeden gewünschten Platzhalter anstelle von `<!--ssr-outlet-->` verwenden, solange er präzise ersetzt werden kann.
 
 ## Bedingte Logik
 
-Wenn Sie bedingte Logik basierend auf SSR gegenüber Client ausführen müssen, können Sie folgendes verwenden:
+Wenn du bedingte Logik basierend auf SSR gegenüber Client ausführen musst, kannst du Folgendes verwenden:
 
 ```js
 if (import.meta.env.SSR) {
@@ -55,7 +55,7 @@ Dies wird während des Builds statisch ersetzt und ermöglicht das Entfernen von
 
 ## Einrichten des Entwicklungsservers
 
-Wenn Sie eine SSR-Anwendung erstellen, möchten Sie wahrscheinlich die volle Kontrolle über Ihren Hauptserver haben und Vite von der Produktionsumgebung entkoppeln. Es wird daher empfohlen, Vite im Middleware-Modus zu verwenden. Hier ist ein Beispiel mit [Express](https://expressjs.com/):
+Wenn du eine SSR-Anwendung erstellst, möchtest du wahrscheinlich die volle Kontrolle über deinen Hauptserver haben und Vite von der Produktionsumgebung entkoppeln. Es wird daher empfohlen, Vite im Middleware-Modus zu verwenden. Hier ist ein Beispiel mit [Express](https://expressjs.com/):
 
 ```js{12-15} twoslash [server.js]
 import fs from 'node:fs'
@@ -66,7 +66,7 @@ import { createServer as createViteServer } from 'vite'
 async function createServer() {
   const app = express()
 
-  // Erstellen Sie den Vite-Server im Middleware-Modus und konfigurieren Sie den App-Typ als
+  // Erstelle den Vite-Server im Middleware-Modus und konfiguriere den App-Typ als
   // 'custom', um die eigene HTML-Bereitstellungslogik von Vite zu deaktivieren, damit der übergeordnete Server
   // die Kontrolle übernehmen kann
   const vite = await createViteServer({
@@ -74,8 +74,8 @@ async function createServer() {
     appType: 'custom'
   })
 
-  // Verwenden Sie die Connect-Instanz von vite als Middleware. Wenn Sie Ihren eigenen
-  // Express-Router (express.Router()) verwenden, sollten Sie router.use
+  // Verwende die Connect-Instanz von vite als Middleware. Wenn du deinen eigenen
+  // Express-Router (express.Router()) verwendest, solltest du router.use
   // Wenn der Server neu startet (z.B. nachdem der Benutzer die
   // vite.config.js), ist `vite.middlewares` immer noch die gleiche
   // Referenz (mit einem neuen internen Stapel von Vite und Plugin-injected
@@ -83,7 +83,7 @@ async function createServer() {
   app.use(vite.middlewares)
 
   app.use('*all', async (req, res) => {
-    // Stellen Sie die index.html bereit - wir werden diese als Nächstes angehen
+    // Stelle die index.html bereit - wir werden diese als Nächstes angehen
   })
 
   app.listen(5173)
@@ -95,7 +95,7 @@ createServer()
 Hier ist `vite` eine Instanz von [ViteDevServer](./api-javascript#vitedevserver). `vite.middlewares` ist eine [Connect](https://github.com/senchalabs/connect)-Instanz, die in jedem Connect-kompatiblen Node.js-Framework als Middleware verwendet werden kann.
 
 ::: tip Updates von reinen SSR-Modulen
-Standardmäßig führt das Aktualisieren eines Moduls, das nur von der SSR-Umgebung importiert wird, nicht zu einem Neuladen der Seite im Browser. Framework-Integrationen übernehmen dies in der Regel für Sie. Für ein eigenes Low-Level-SSR-Setup können Sie ein Plugin hinzufügen, das den Browser neu lädt, wenn sich ein reines SSR-Modul ändert:
+Standardmäßig führt das Aktualisieren eines Moduls, das nur von der SSR-Umgebung importiert wird, nicht zu einem Neuladen der Seite im Browser. Framework-Integrationen übernehmen dies in der Regel für dich. Für ein eigenes Low-Level-SSR-Setup kannst du ein Plugin hinzufügen, das den Browser neu lädt, wenn sich ein reines SSR-Modul ändert:
 
 ```ts twoslash
 import type { EnvironmentModuleNode, Plugin } from 'vite'
@@ -137,7 +137,7 @@ export function ssrReload(): Plugin {
 }
 ```
 
-Fügen Sie `ssrReload()` im obigen Beispiel zum `plugins`-Array hinzu, das an `createViteServer` übergeben wird. Details finden Sie beim [`hotUpdate`-Hook](./api-environment-plugins#the-hotupdate-hook).
+Füge `ssrReload()` im obigen Beispiel zum `plugins`-Array hinzu, das an `createViteServer` übergeben wird. Details findest du beim [`hotUpdate`-Hook](./api-environment-plugins#the-hotupdate-hook).
 :::
 
 Der nächste Schritt ist die Implementierung des `*`-Handlers, um serverseitig gerendertes HTML auszuliefern:
@@ -157,18 +157,18 @@ app.use('*all', async (req, res, next) => {
   const url = req.originalUrl
 
   try {
-    // 1. Lesen Sie die index.html
+    // 1. Lies die index.html
     let template = fs.readFileSync(
       path.resolve(import.meta.dirname, 'index.html'),
       'utf-8'
     )
 
-    // 2. Wenden Sie Vite-HTML-Transformationen an. Dadurch wird der Vite HMR-Client eingefügt,
+    // 2. Wende Vite-HTML-Transformationen an. Dadurch wird der Vite HMR-Client eingefügt,
     //    und es werden auch HTML-Transformationen von Vite-Plugins angewendet, z. B. globale
     //    Präambeln von @vitejs/plugin-react
     template = await vite.transformIndexHtml(url, template)
 
-    // 3. Laden Sie den Server-Einstieg. ssrLoadModule transformiert automatisch
+    // 3. Lade den Server-Einstieg. ssrLoadModule transformiert automatisch
     //    ESM-Quellcode, damit er in Node.js verwendbar ist! Es ist kein Bündeln erforderlich und bietet
     //    effiziente Ungültigmachung ähnlich wie HMR.
     const { render } = await vite.ssrLoadModule('/src/entry-server.js')
@@ -178,13 +178,13 @@ app.use('*all', async (req, res, next) => {
     //    z.B. ReactDOMServer.renderToString()
     const appHtml = await render(url)
 
-    // 5. Fügen Sie den von der App gerenderten HTML-Code in die Vorlage ein.
+    // 5. Füge den von der App gerenderten HTML-Code in die Vorlage ein.
     const html = template.replace(`<!--ssr-outlet-->`, () => appHtml)
 
-    // 6. Senden Sie das gerenderte HTML zurück.
+    // 6. Sende das gerenderte HTML zurück.
     res.status(200).set({ 'Content-Type': 'text/html' }).end(html)
   } catch (e) {
-    // Wenn ein Fehler auftritt, lässt Vite den Stapelverfolgung korrigieren, damit er auf Ihren tatsächlichen Quellcode verweist.
+    // Wenn ein Fehler auftritt, lässt Vite den Stapelverfolgung korrigieren, damit er auf deinen tatsächlichen Quellcode verweist.
     vite.ssrFixStacktrace(e)
     next(e)
   }
@@ -204,7 +204,7 @@ Das `dev`-Skript in `package.json` sollte ebenfalls geändert werden, um stattde
 
 Um ein SSR-Projekt für die Produktion bereitzustellen, müssen wir Folgendes tun:
 
-1. Erstellen Sie wie gewohnt einen Client-Build;
+1. Erzeugen eines Client-Builds wie gewohnt;
 2. Erzeugen eines SSR-Builds, der direkt über `import()` geladen werden kann, so dass wir nicht durch das `ssrLoadModule` von Vite gehen müssen;
 
 Unsere Skripts in `package.json` sehen folgendermaßen aus:
@@ -219,17 +219,17 @@ Unsere Skripts in `package.json` sehen folgendermaßen aus:
 }
 ```
 
-Beachten Sie die `--ssr`-Flagge, die darauf hinweist, dass dies ein SSR-Build ist. Sie sollte auch den SSR-Einstieg angeben.
+Beachte die `--ssr`-Flagge, die darauf hinweist, dass dies ein SSR-Build ist. Sie sollte auch den SSR-Einstieg angeben.
 
 Dann müssen wir in `server.js` einige spezifische Logik für die Produktion hinzufügen, indem wir `process.env.NODE_ENV` überprüfen:
 
-- Anstatt die Stammdatei `index.html` zu lesen, verwenden Sie die Datei `dist/client/index.html` als Vorlage, da sie die richtigen Asset-Links zum Client-Build enthält.
+- Anstatt die Stammdatei `index.html` zu lesen, verwende die Datei `dist/client/index.html` als Vorlage, da sie die richtigen Asset-Links zum Client-Build enthält.
 
-- Statt `await vite.ssrLoadModule('/src/entry-server.js')`, verwenden Sie `import('./dist/server/entry-server.js')` (diese Datei ist das Ergebnis des SSR-Builds).
+- Statt `await vite.ssrLoadModule('/src/entry-server.js')`, verwende `import('./dist/server/entry-server.js')` (diese Datei ist das Ergebnis des SSR-Builds).
 
-- Verschieben Sie die Erstellung und alle Verwendungen des `vite`-Entwicklungsservers hinter bedingte Verzweigungen, die nur für die Entwicklung gelten, und fügen Sie statische Dateiserver-Middleware hinzu, um Dateien aus `dist/client` zu servieren.
+- Verschiebe die Erstellung und alle Verwendungen des `vite`-Entwicklungsservers hinter bedingte Verzweigungen, die nur für die Entwicklung gelten, und füge statische Dateiserver-Middleware hinzu, um Dateien aus `dist/client` zu servieren.
 
-In den [Beispielprojekten](#example-projects) finden Sie eine funktionierende Einrichtung.
+In den [Beispielprojekten](#example-projects) findest du eine funktionierende Einrichtung.
 
 ## Generieren von Preload-Direktiven
 
@@ -264,12 +264,12 @@ Abhängigkeiten werden standardmäßig von Vites SSR-Transformationsmodul-System
 
 Wenn eine Abhängigkeit von Vites Pipeline transformiert werden muss, beispielsweise, weil Vite-Funktionen in ihnen untransformiert verwendet werden, können sie zu [`ssr.noExternal`](../config/ssr-options.md#ssr-noexternal) hinzugefügt werden.
 
-Verknüpfte Abhängigkeiten werden standardmäßig nicht externalisiert, um von Vites HMR zu profitieren. Wenn dies nicht gewünscht ist, beispielsweise, um Abhängigkeiten zu testen, als wären sie nicht verknüpft, können Sie sie zu [`ssr.external`](../config/ssr-options.md#ssr-external) hinzufügen.
+Verknüpfte Abhängigkeiten werden standardmäßig nicht externalisiert, um von Vites HMR zu profitieren. Wenn dies nicht gewünscht ist, beispielsweise, um Abhängigkeiten zu testen, als wären sie nicht verknüpft, kannst du sie zu [`ssr.external`](../config/ssr-options.md#ssr-external) hinzufügen.
 
 :::warning Arbeit mit Aliasen
-Wenn Sie Alias-Konfigurationen haben, die eine Paketumleitung von einem auf ein
+Wenn du Alias-Konfigurationen hast, die eine Paketumleitung von einem auf ein
 
-anderes Paket vornehmen, möchten Sie möglicherweise die tatsächlichen `node_modules`-Pakete aliassen, um sie für SSR-externalisierte Abhängigkeiten zu aktivieren. Sowohl [Yarn](https://classic.yarnpkg.com/en/docs/cli/add/#toc-yarn-add-alias) als auch [pnpm](https://pnpm.io/aliases/) unterstützen das Aliasieren über das Präfix `npm:`.
+anderes Paket vornehmen, möchtest du möglicherweise die tatsächlichen `node_modules`-Pakete aliassen, um sie für SSR-externalisierte Abhängigkeiten zu aktivieren. Sowohl [Yarn](https://classic.yarnpkg.com/en/docs/cli/add/#toc-yarn-add-alias) als auch [pnpm](https://pnpm.io/aliases/) unterstützen das Aliasieren über das Präfix `npm:`.
 :::
 
 ## SSR-spezifische Plugin-Logik
@@ -284,7 +284,7 @@ export function mySSRPlugin() {
     name: 'my-ssr',
     transform(code, id, options) {
       if (options?.ssr) {
-        // Führen Sie Transformationen spezifisch für SSR aus...
+        // Führe Transformationen spezifisch für SSR aus...
       }
     },
   }
@@ -294,16 +294,16 @@ export function mySSRPlugin() {
 Das `options`-Objekt in `load` und `transform` ist optional, Rollup verwendet dieses Objekt derzeit nicht, kann diese Hooks jedoch in Zukunft um zusätzliche Metadaten erweitern.
 
 :::tip HINWEIS
-Vor Vite 2.7 wurde dies mit einem positionalen `ssr`-Parameter an Plugin-Hooks übergeben, anstatt das `options`-Objekt zu verwenden. Alle wichtigen Frameworks und Plugins wurden aktualisiert, aber Sie können veraltete Beiträge finden, die die vorherige API verwenden.
+Vor Vite 2.7 wurde dies mit einem positionalen `ssr`-Parameter an Plugin-Hooks übergeben, anstatt das `options`-Objekt zu verwenden. Alle wichtigen Frameworks und Plugins wurden aktualisiert, aber du kannst veraltete Beiträge finden, die die vorherige API verwenden.
 :::
 
 ## SSR-Ziel
 
-Das Standardziel für den SSR-Build ist eine Node-Umgebung, aber Sie können den Server auch in einem Web Worker ausführen. Die Paket-Eintragsauflösung ist für jede Plattform unterschiedlich. Sie können das Ziel auf Web Worker setzen, indem Sie `ssr.target` auf `'webworker'` setzen.
+Das Standardziel für den SSR-Build ist eine Node-Umgebung, aber du kannst den Server auch in einem Web Worker ausführen. Die Paket-Eintragsauflösung ist für jede Plattform unterschiedlich. Du kannst das Ziel auf Web Worker setzen, indem du `ssr.target` auf `'webworker'` setzen.
 
 ## SSR-Bundle
 
-In einigen Fällen, wie bei `webworker`-Laufzeiten, möchten Sie Ihren SSR-Build möglicherweise in eine einzige JavaScript-Datei bündeln. Dieses Verhalten können Sie aktivieren, indem Sie `ssr.noExternal` auf `true` setzen. Dies hat zwei Auswirkungen:
+In einigen Fällen, wie bei `webworker`-Laufzeiten, möchtest du deinen SSR-Build möglicherweise in eine einzige JavaScript-Datei bündeln. Dieses Verhalten kannst du aktivieren, indem du `ssr.noExternal` auf `true` setzen. Dies hat zwei Auswirkungen:
 
 - Alle Abhängigkeiten werden als `noExternal` behandelt.
 - Ein Fehler wird ausgelöst, wenn Node.js-Standardmodule importiert werden.
@@ -314,8 +314,8 @@ By default package entry resolution will use the conditions set in [`resolve.con
 
 ## Vite CLI
 
-Die CLI-Befehle `$ vite dev` und `$ vite preview` können auch für SSR-Anwendungen verwendet werden. Sie können Ihre SSR-Middleware dem Entwicklungsserver mit [`configureServer`](/guide/api-plugin#configureserver) und dem Vorschau-Server mit [`configurePreviewServer`](/guide/api-plugin#configurepreviewserver) hinzufügen.
+Die CLI-Befehle `$ vite dev` und `$ vite preview` können auch für SSR-Anwendungen verwendet werden. Du kannst deine SSR-Middleware dem Entwicklungsserver mit [`configureServer`](/guide/api-plugin#configureserver) und dem Vorschau-Server mit [`configurePreviewServer`](/guide/api-plugin#configurepreviewserver) hinzufügen.
 
 :::tip HINWEIS
-Verwenden Sie einen Post-Hook, damit Ihre SSR-Middleware _nach_ den Mittelwaren von Vite ausgeführt wird.
+Verwende einen Post-Hook, damit deine SSR-Middleware _nach_ den Middlewares von Vite ausgeführt wird.
 :::

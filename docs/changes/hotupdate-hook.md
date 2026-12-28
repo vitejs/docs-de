@@ -1,7 +1,7 @@
 # HMR `hotUpdate` Plugin Hook
 
 ::: tip Feedback
-Geben Sie uns Rückmeldungen in der ["Environment API Feedback"-Diskussion](https://github.com/vitejs/vite/discussions/16358)
+Gib uns Rückmeldungen in der ["Environment API Feedback"-Diskussion](https://github.com/vitejs/vite/discussions/16358)
 :::
 
 Wir planen, den Plugin-Hook `handleHotUpdate` zugunsten des [Hooks `hotUpdate`](/guide/api-environment-plugins#the-hotupdate-hook) zu verwerfen, um [Environment API](/guide/api-environment.md)-kompatibel zu sein und zusätzliche Überwachungsereignisse mit `create` und `delete` zu verarbeiten.
@@ -9,7 +9,7 @@ Wir planen, den Plugin-Hook `handleHotUpdate` zugunsten des [Hooks `hotUpdate`](
 Betroffener Bereich: `Vite Plugin-Authoren`
 
 ::: warning Future Deprecation
-`hotUpdate` wurde zum ersten Mal in `v6.0` eingeführt. Die Veraltung von `handleHotUpdate` ist für eine zukünftige Hauptversion geplant. Wir empfehlen, vorerst noch nicht von `handleHotUpdate` abzuweichen. Wenn Sie herumexperimentieren möchten, können Sie gerne die `future.removePluginHookHandleHotUpdate` in Ihrer Vite-Konfiguration auf `"warn"` setzen und uns Feedback geben.
+`hotUpdate` wurde zum ersten Mal in `v6.0` eingeführt. Die Veraltung von `handleHotUpdate` ist für eine zukünftige Hauptversion geplant. Wir empfehlen, vorerst noch nicht von `handleHotUpdate` abzuweichen. Wenn du herumexperimentieren möchtest, kannst du gerne die `future.removePluginHookHandleHotUpdate` in deiner Vite-Konfiguration auf `"warn"` setzen und uns Feedback geben.
 :::
 
 ## Motivation
@@ -43,7 +43,7 @@ interface HotUpdateOptions {
 
 Auf die aktuelle Entwicklungsumgebung kann, wie in anderen Plugin-Hooks, mit `this.environment` zugegriffen werden. Die `modules`-Liste wird von nun an nur noch Modulknoten aus der aktuellen Umgebung enthalten. Jedes Umgebungsupdate kann unterschiedliche Strategien zur Aktualisierung festlegen.
 
-Diese Hook wird nun auch für zusätzliche "watch"-Events aufgerufen und nicht nur für `'update'`. Verwenden Sie `type`, um zwischen ihnen zu unterscheiden.
+Diese Hook wird nun auch für zusätzliche "watch"-Events aufgerufen und nicht nur für `'update'`. Verwende `type`, um zwischen ihnen zu unterscheiden.
 
 ## Migrationsleitfaden
 

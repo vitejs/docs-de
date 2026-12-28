@@ -1,17 +1,17 @@
 # Plugin API
 
-Vite-Plugins erweitern die gut gestaltete Plugin-Schnittstelle von Rolldown um einige zusätzliche Vite-spezifische Optionen. Dadurch können Sie ein Vite-Plugin einmal schreiben und es sowohl für die Entwicklung als auch für die Erstellung verwenden.
+Vite-Plugins erweitern die gut gestaltete Plugin-Schnittstelle von Rolldown um einige zusätzliche Vite-spezifische Optionen. Dadurch kannst du ein Vite-Plugin einmal schreiben und es sowohl für die Entwicklung als auch für die Erstellung verwenden.
 
-**Es wird empfohlen, zuerst die [Plugin-Dokumentation von Rolldown](https://rolldown.rs/apis/plugin-api) durchzugehen, bevor Sie die unten stehenden Abschnitte lesen.**
+**Es wird empfohlen, zuerst die [Plugin-Dokumentation von Rolldown](https://rolldown.rs/apis/plugin-api) durchzugehen, bevor du die unten stehenden Abschnitte liest.**
 
 ## Erstellen eines Plugins
 
-Vite bemüht sich, etablierte Muster von Anfang an anzubieten. Bevor Sie ein neues Plugin erstellen, sollten Sie daher die [Anleitung zu den Funktionen](/guide/features) überprüfen, um zu sehen, ob Ihre Anforderungen bereits abgedeckt sind. Überprüfen Sie auch verfügbare Community-Plugins, sowohl in Form eines [kompatiblen Rollup-Plugins](https://github.com/rollup/awesome) als auch [Vite-spezifischer Plugins](https://github.com/vitejs/awesome-vite#plugins).
+Vite bemüht sich, etablierte Muster von Anfang an anzubieten. Bevor du ein neues Plugin erstellst, solltest du daher die [Anleitung zu den Funktionen](/guide/features) überprüfen, um zu sehen, ob deine Anforderungen bereits abgedeckt sind. Überprüfe auch verfügbare Community-Plugins, sowohl in Form eines [kompatiblen Rollup-Plugins](https://github.com/rollup/awesome) als auch [Vite-spezifischer Plugins](https://github.com/vitejs/awesome-vite#plugins).
 
-Wenn Sie ein Plugin erstellen, können Sie es direkt in Ihrer `vite.config.js` einbetten. Es ist nicht notwendig, ein neues Paket dafür zu erstellen. Wenn Sie feststellen, dass ein Plugin in Ihren Projekten nützlich war, erwägen Sie, es zu teilen, um anderen [in der Community](https://chat.vite.dev) zu helfen.
+Wenn du ein Plugin erstellst, kannst du es direkt in deiner `vite.config.js` einbetten. Es ist nicht notwendig, ein neues Paket dafür zu erstellen. Wenn du feststellst, dass ein Plugin in deinen Projekten nützlich war, erwäge, es zu teilen, um anderen [in der Community](https://chat.vite.dev) zu helfen.
 
 ::: tip
-Wenn Sie lernen, Fehler beheben oder Plugins erstellen, empfehlen wir Ihnen, [vite-plugin-inspect](https://github.com/antfu/vite-plugin-inspect) in Ihr Projekt aufzunehmen. Damit können Sie den Zwischenzustand von Vite-Plugins inspizieren. Nach der Installation können Sie `localhost:5173/__inspect/` besuchen, um die Module und Transformationskette Ihres Projekts zu inspizieren. Weitere Installationsanweisungen finden Sie in der [Dokumentation von vite-plugin-inspect](https://github.com/antfu/vite-plugin-inspect).
+Wenn du lernst, Fehler behebst oder Plugins erstellst, empfehlen wir dir, [vite-plugin-inspect](https://github.com/antfu/vite-plugin-inspect) in dein Projekt aufzunehmen. Damit kannst du den Zwischenzustand von Vite-Plugins inspizieren. Nach der Installation kannst du `localhost:5173/__inspect/` besuchen, um die Module und Transformationskette deines Projekts zu inspizieren. Weitere Installationsanweisungen findest du in der [Dokumentation von vite-plugin-inspect](https://github.com/antfu/vite-plugin-inspect).
 ![vite-plugin-inspect](../images/vite-plugin-inspect.webp)
 :::
 
@@ -20,17 +20,17 @@ Wenn Sie lernen, Fehler beheben oder Plugins erstellen, empfehlen wir Ihnen, [vi
 Wenn das Plugin keine Vite-spezifischen Hooks verwendet und als [kompatibles Rolldown-Plugin](#rolldown-plugin-kompatibilität) implementiert werden kann, wird empfohlen, die [Rolldown-Plugin-Namenskonventionen](https://rolldown.rs/apis/plugin-api#conventions) zu verwenden.
 
 - Rolldown-Plugins sollten einen klaren Namen mit dem Präfix `rolldown-plugin-` haben.
-- Fügen Sie die Schlüsselwörter `rolldown-plugin` und `vite-plugin` im Abschnitt `keywords` in der package.json hinzu.
+- Füge die Schlüsselwörter `rolldown-plugin` und `vite-plugin` im Abschnitt `keywords` in der package.json hinzu.
 
 Dies ermöglicht es, das Plugin auch in reinen Rolldown- oder Rollup-basierten Projekten zu verwenden.
 
 Für ausschließlich Vite-Plugins
 
 - Vite-Plugins sollten einen klaren Namen mit dem Präfix `vite-plugin-` haben.
-- Fügen Sie das Schlüsselwort `vite-plugin` im Abschnitt `keywords` in der package.json hinzu.
-- Fügen Sie einen Abschnitt in der Plugin-Dokumentation hinzu, der erläutert, warum es sich um ein Vite-spezifisches Plugin handelt (zum Beispiel verwendet es Vite-spezifische Plugin-Hooks).
+- Füge das Schlüsselwort `vite-plugin` im Abschnitt `keywords` in der package.json hinzu.
+- Füge einen Abschnitt in der Plugin-Dokumentation hinzu, der erläutert, warum es sich um ein Vite-spezifisches Plugin handelt (zum Beispiel verwendet es Vite-spezifische Plugin-Hooks).
 
-Wenn Ihr Plugin nur für ein bestimmtes Framework funktionieren soll, sollte dessen Name als Teil des Präfixes enthalten sein.
+Wenn dein Plugin nur für ein bestimmtes Framework funktionieren soll, sollte dessen Name als Teil des Präfixes enthalten sein.
 
 - `vite-plugin-vue-` Präfix für Vue-Plugins
 - `vite-plugin-react-` Präfix für React-Plugins
@@ -105,7 +105,7 @@ export default function myPlugin() {
 
 ### Importieren einer virtuellen Datei
 
-Virtuelle Module ermöglichen es, Build-Zeit-Informationen mit normaler ESM-Importsyntax an die Quelldateien zu übergeben. Die vollständige Konvention finden Sie unter [Konvention für virtuelle Module](https://rolldown.rs/apis/plugin-api#virtual-modules).
+Virtuelle Module ermöglichen es, Build-Zeit-Informationen mit normaler ESM-Importsyntax an die Quelldateien zu übergeben. Die vollständige Konvention findest du unter [Konvention für virtuelle Module](https://rolldown.rs/apis/plugin-api#virtual-modules).
 
 ```js
 import { exactRegex } from '@rolldown/pluginutils'
@@ -159,7 +159,7 @@ Die folgenden Hooks werden bei jeder eingehenden Modulanforderung aufgerufen:
 - [`load`](https://rolldown.rs/reference/Interface.Plugin#load)
 - [`transform`](https://rolldown.rs/reference/Interface.Plugin#transform)
 
-Diese Hooks haben auch eine erweiterte `options`-Parameter mit zusätzlichen Vite-spezifischen Eigenschaften. Weitere Informationen finden Sie in der [SSR-Dokumentation](/guide/ssr#ssr-specific-plugin-logic).
+Diese Hooks haben auch eine erweiterte `options`-Parameter mit zusätzlichen Vite-spezifischen Eigenschaften. Weitere Informationen findest du in der [SSR-Dokumentation](/guide/ssr#ssr-specific-plugin-logic).
 
 Einige `resolveId`-Aufrufe können `importer` als absoluten Pfad für eine generische `index.html` im Stamm haben, da es nicht immer möglich ist, den tatsächlichen Importeur aufgrund des unbündelten Dev-Server-Musters von Vite abzuleiten. Für Imports, die innerhalb der Vite-Auflösungspipeline verarbeitet werden, kann der Importeur während der Importanalyse verfolgt werden, um den korrekten `importer`-Wert bereitzustellen.
 
@@ -168,7 +168,7 @@ Die folgenden Hooks werden aufgerufen, wenn der Server geschlossen wird:
 - [`buildEnd`](https://rolldown.rs/reference/Interface.Plugin#buildend)
 - [`closeBundle`](https://rolldown.rs/reference/Interface.Plugin#closebundle)
 
-Beachten Sie, dass der Hook [`moduleParsed`](https://rolldown.rs/reference/Interface.Plugin#moduleparsed) **nicht** während der Entwicklung aufgerufen wird, da Vite aus Leistungsgründen vollständige AST-Analysen vermeidet.
+Beachte, dass der Hook [`moduleParsed`](https://rolldown.rs/reference/Interface.Plugin#moduleparsed) **nicht** während der Entwicklung aufgerufen wird, da Vite aus Leistungsgründen vollständige AST-Analysen vermeidet.
 
 [Hooks zur Ausgabenerzeugung](https://rolldown.rs/apis/plugin-api#output-generation-hooks) (außer `closeBundle`) werden **nicht** während der Entwicklung aufgerufen.
 
@@ -220,7 +220,7 @@ Vite-Plugins können auch Hooks bereitstellen, die speziell für Vite-Zwecke die
 - **Art:** `async`, `parallel`
 - **Geltungsbereich:** [Global](/guide/api-environment-plugins#per-environment-hooks-and-global-hooks)
 
-  Wird aufgerufen, nachdem die Vite-Konfiguration aufgelöst wurde. Verwenden Sie diesen Hook, um die endgültige aufgelöste Konfiguration zu lesen und zu speichern. Er ist auch nützlich, wenn das Plugin basierend auf dem ausgeführten Befehl etwas anderes tun muss.
+  Wird aufgerufen, nachdem die Vite-Konfiguration aufgelöst wurde. Verwende diesen Hook, um die endgültige aufgelöste Konfiguration zu lesen und zu speichern. Er ist auch nützlich, wenn das Plugin basierend auf dem ausgeführten Befehl etwas anderes tun muss.
 
   **Beispiel:**
 
@@ -236,7 +236,7 @@ Vite-Plugins können auch Hooks bereitstellen, die speziell für Vite-Zwecke die
         config = resolvedConfig
       },
 
-      // Verwenden Sie die gespeicherte Konfiguration in anderen Hooks
+      // Verwende die gespeicherte Konfiguration in anderen Hooks
       transform(code, id) {
         if (config.command === 'serve') {
           // dev: Plugin, das vom Dev-Server aufgerufen wird
@@ -248,7 +248,7 @@ Vite-Plugins können auch Hooks bereitstellen, die speziell für Vite-Zwecke die
   }
   ```
 
-  Beachten Sie, dass der Wert von `command` in der Entwicklung 'serve' ist (in der CLI sind 'vite', 'vite dev' und 'vite serve' Aliase).
+  Beachte, dass der Wert von `command` in der Entwicklung 'serve' ist (in der CLI sind 'vite', 'vite dev' und 'vite serve' Aliase).
 
 ### `configureServer`
 
@@ -272,7 +272,7 @@ Vite-Plugins können auch Hooks bereitstellen, die speziell für Vite-Zwecke die
 
   **Einfügen von Post-Middleware**
 
-  Der `configureServer`-Hook wird vor der Installation der internen Middlewares aufgerufen, sodass die benutzerdefinierten Middlewares standardmäßig vor den internen Middlewares ausgeführt werden. Wenn Sie eine Middleware **nach** den internen Middlewares einfügen möchten, können Sie eine Funktion aus `configureServer` zurückgeben, die nach der Installation der internen Middlewares aufgerufen wird:
+  Der `configureServer`-Hook wird vor der Installation der internen Middlewares aufgerufen, sodass die benutzerdefinierten Middlewares standardmäßig vor den internen Middlewares ausgeführt werden. Wenn du eine Middleware **nach** den internen Middlewares einfügen möchtest, kannst du eine Funktion aus `configureServer` zurückgeben, die nach der Installation der internen Middlewares aufgerufen wird:
 
   ```js
   const myPlugin = () => ({
@@ -309,7 +309,7 @@ Vite-Plugins können auch Hooks bereitstellen, die speziell für Vite-Zwecke die
   }
   ```
 
-  Beachten Sie, dass `configureServer` beim Ausführen des Produktionsbuilds nicht aufgerufen wird. Ihre anderen Hooks müssen also gegen dessen Abwesenheit absichern.
+  Beachte, dass `configureServer` beim Ausführen des Produktionsbuilds nicht aufgerufen wird. Deine anderen Hooks müssen also gegen dessen Abwesenheit absichern.
 
 ### `configurePreviewServer`
 
@@ -318,7 +318,7 @@ Vite-Plugins können auch Hooks bereitstellen, die speziell für Vite-Zwecke die
 - **Geltungsbereich:** [Global](/guide/api-environment-plugins#per-environment-hooks-and-global-hooks)
 - **Siehe auch:** [PreviewServer](./api-javascript#previewserver)
 
-  Ähnlich wie [`configureServer`](/guide/api-plugin.html#configureserver), aber für den Vorschau-Server. Ähnlich wie `configureServer` wird der `configurePreviewServer`-Hook vor der Installation anderer Middlewares aufgerufen. Wenn Sie eine Middleware **nach** anderen Middlewares einfügen möchten, können Sie eine Funktion aus `configurePreviewServer` zurückgeben, die nach der Installation der internen Middlewares aufgerufen wird:
+  Ähnlich wie [`configureServer`](/guide/api-plugin.html#configureserver), aber für den Vorschau-Server. Ähnlich wie `configureServer` wird der `configurePreviewServer`-Hook vor der Installation anderer Middlewares aufgerufen. Wenn du eine Middleware **nach** anderen Middlewares einfügen möchtest, kannst du eine Funktion aus `configurePreviewServer` zurückgeben, die nach der Installation der internen Middlewares aufgerufen wird:
 
   ```js
   const myPlugin = () => ({
@@ -457,7 +457,7 @@ interface HtmlTagDescriptor {
 ```
 
 ::: warning Hinweis
-Dieser Hook wird nicht aufgerufen, wenn Sie ein Framework verwenden, das eine eigene Handhabung von Eingabedateien nutzt (wie zum Beispiel [SvelteKit](https://github.com/sveltejs/kit/discussions/8269#discussioncomment-4509145)).
+Dieser Hook wird nicht aufgerufen, wenn du ein Framework verwendest, das eine eigene Handhabung von Eingabedateien nutzt (wie zum Beispiel [SvelteKit](https://github.com/sveltejs/kit/discussions/8269#discussioncomment-4509145)).
 :::
 
 ### `handleHotUpdate`
@@ -467,7 +467,7 @@ Dieser Hook wird nicht aufgerufen, wenn Sie ein Framework verwenden, das eine ei
 - **Geltungsbereich:** [Pro Umgebung](/guide/api-environment-plugins#per-environment-hooks-and-global-hooks)
 - **Siehe auch:** [HMR API](./api-hmr)
 
-  Führen Sie die benutzerdefinierte HMR-Updateverarbeitung durch. Der Hook erhält ein Kontextobjekt mit folgender Signatur:
+  Führe die benutzerdefinierte HMR-Updateverarbeitung durch. Der Hook erhält ein Kontextobjekt mit folgender Signatur:
 
   ```ts
   interface HmrContext {
@@ -522,7 +522,7 @@ Dieser Hook wird nicht aufgerufen, wenn Sie ein Framework verwenden, das eine ei
     ```js
     if (import.meta.hot) {
       import.meta.hot.on('special-update', (data) => {
-        // Führen Sie die benutzerdefinierte Aktualisierung durch
+        // Führe die benutzerdefinierte Aktualisierung durch
       })
     }
     ```
@@ -535,7 +535,7 @@ Für Plugin-Hooks mit Zugriff auf den Plugin-Kontext stellt Vite zusätzliche Ei
 
 ::: tip Rolldown-basiertes Vite erkennen
 
-[`this.meta.rolldownVersion`](https://rolldown.rs/reference/Interface.PluginContextMeta#rolldownversion) ist nur in Rolldown-basiertem Vite (d. h. Vite 8+) verfügbar. Damit können Sie erkennen, ob die aktuelle Vite-Instanz auf Rolldown basiert:
+[`this.meta.rolldownVersion`](https://rolldown.rs/reference/Interface.PluginContextMeta#rolldownversion) ist nur in Rolldown-basiertem Vite (d. h. Vite 8+) verfügbar. Damit kannst du erkennen, ob die aktuelle Vite-Instanz auf Rolldown basiert:
 
 ```ts
 function versionCheckPlugin(): Plugin {
@@ -595,11 +595,11 @@ function outputMetadataPlugin(): Plugin {
 
 ## Auf ausgegebene Assets verweisen {#referencing-emitted-assets}
 
-Um ein Asset aus einem Plugin auszugeben, rufen Sie [`this.emitFile({ type: 'asset', ... })`](https://rolldown.rs/reference/Interface.PluginContext#in-depth-type-asset) auf. Dies gibt eine `referenceId` zurück, mit der Sie die URL des Assets erzeugen können, da dessen endgültiger Dateiname erst bekannt ist, wenn das Bundle generiert wird.
+Um ein Asset aus einem Plugin auszugeben, rufe [`this.emitFile({ type: 'asset', ... })`](https://rolldown.rs/reference/Interface.PluginContext#in-depth-type-asset) auf. Dies gibt eine `referenceId` zurück, mit der du die URL des Assets erzeugen kannst, da dessen endgültiger Dateiname erst bekannt ist, wenn das Bundle generiert wird.
 
 ### In JavaScript {#in-javascript}
 
-Verwenden Sie `import.meta.ROLLDOWN_FILE_URL_<referenceId>`:
+Verwende `import.meta.ROLLDOWN_FILE_URL_<referenceId>`:
 
 ```js
 const referenceId = this.emitFile({
@@ -608,13 +608,13 @@ const referenceId = this.emitFile({
   source: fileContent,
 })
 
-// es ist ein JavaScript-Ausdruck, hängen Sie Query oder Hash also per String-Verkettung an
+// es ist ein JavaScript-Ausdruck, hänge Query oder Hash also per String-Verkettung an
 return `export default import.meta.ROLLDOWN_FILE_URL_${referenceId} + '#frag'`
 ```
 
 ### In CSS oder HTML {#in-css-or-html}
 
-`import.meta.ROLLDOWN_FILE_URL_<referenceId>` funktioniert nur an der Position eines JavaScript-Ausdrucks. Verwenden Sie in CSS oder HTML stattdessen das Token `__VITE_ASSET__<referenceId>__` und hängen Sie Query oder Hash direkt dahinter an:
+`import.meta.ROLLDOWN_FILE_URL_<referenceId>` funktioniert nur an der Position eines JavaScript-Ausdrucks. Verwende in CSS oder HTML stattdessen das Token `__VITE_ASSET__<referenceId>__` und hänge Query oder Hash direkt dahinter an:
 
 ```css
 background: url(__VITE_ASSET__<referenceId>__#frag);
@@ -632,11 +632,11 @@ Ein Vite-Plugin kann zusätzlich eine `enforce`-Eigenschaft angeben (ähnlich wi
 - Benutzer-Plugins mit `enforce: 'post'`
 - Vite-Post-Build-Plugins (minify, manifest, reporting)
 
-Beachten Sie, dass dies unabhängig von der Reihenfolge der Hooks ist, denn diese unterliegen immer noch separat dem [`order`-Attribut](https://rolldown.rs/reference/TypeAlias.ObjectHook#order), wie es für Rolldown-Hooks üblich ist.
+Beachte, dass dies unabhängig von der Reihenfolge der Hooks ist, denn diese unterliegen immer noch separat dem [`order`-Attribut](https://rolldown.rs/reference/TypeAlias.ObjectHook#order), wie es für Rolldown-Hooks üblich ist.
 
 ## Bedingte Anwendung
 
-Standardmäßig werden Plugins sowohl für den Serve- als auch für den Build-Vorgang aufgerufen. In Fällen, in denen ein Plugin nur während des Serve- oder Build-Vorgangs bedingt angewendet werden muss, verwenden Sie die `apply`-Eigenschaft, um sie nur während `'build'` oder `'serve'` aufzurufen:
+Standardmäßig werden Plugins sowohl für den Serve- als auch für den Build-Vorgang aufgerufen. In Fällen, in denen ein Plugin nur während des Serve- oder Build-Vorgangs bedingt angewendet werden muss, verwende die `apply`-Eigenschaft, um sie nur während `'build'` oder `'serve'` aufzurufen:
 
 ```js
 function myPlugin() {
@@ -668,7 +668,7 @@ Im Allgemeinen sollte ein Rolldown-/Rollup-Plugin als Vite-Plugin funktionieren,
 
 Wenn ein Rolldown-/Rollup-Plugin nur für die Build-Phase Sinn macht, kann es unter `build.rolldownOptions.plugins` angegeben werden. Es funktioniert genauso wie ein Vite-Plugin mit `enforce: 'post'` und `apply: 'build'`.
 
-Sie können auch ein vorhandenes Rolldown-/Rollup-Plugin mit Vite-spezifischen Eigenschaften erweitern:
+Du kannst auch ein vorhandenes Rolldown-/Rollup-Plugin mit Vite-spezifischen Eigenschaften erweitern:
 
 ```js [vite.config.js]
 import example from 'rolldown-plugin-example'
@@ -708,7 +708,7 @@ zur Verwendung des standardmäßigen Include-/Exclude-Filtermusters zu ermutigen
 
 Rolldown hat eine [Hook-Filter-Funktion](https://rolldown.rs/apis/plugin-api/hook-filters) eingeführt, um den Kommunikationsoverhead zwischen Rust und JavaScript zu reduzieren. Dieses Feature ermöglicht Plugins ein Muster festzulegen, dass bestimmt wann Hooks aufgerufen werden. Dadurch werden unnötige Hook-Aufrufe vermieden, was die Performanz verbessert.
 
-Das wird auch von Rollup 4.38.0+ und Vite 6.3.0+ unterstützt. Um Ihr Plugin abwärtskompatibel mit älteren Versionen zu machen, müssen Sie sicherstellen, dass der Filter auch in den Hook-Handlern ausgeführt wird.
+Das wird auch von Rollup 4.38.0+ und Vite 6.3.0+ unterstützt. Um dein Plugin abwärtskompatibel mit älteren Versionen zu machen, musst du sicherstellen, dass der Filter auch in den Hook-Handlern ausgeführt wird.
 
 ```js
 export default function myPlugin() {
@@ -749,7 +749,7 @@ Diese Funktion ist experimentell und kann sich in Zukunft ändern.
 
 Wenn die Option [`build.chunkImportMap`](/config/build-options#build-chunkimportmap) aktiviert ist, verwenden die Import-Anweisungen in den generierten Chunks für jeden Chunk eine eindeutige ID statt des Dateipfads.
 
-Um die Zuordnung von Chunk-ID zu Dateipfad zu erhalten, können Sie in den Hooks `generateBundle` oder `writeBundle` auf die Import Map zugreifen, die in das Bundle ausgegeben wird. Die Import Map trägt den in [`build.rolldownOptions.experimental.chunkImportMap.fileName`](https://rolldown.rs/reference/InputOptions.experimental#chunkimportmap) angegebenen Namen (Standard: `importmap.json`).
+Um die Zuordnung von Chunk-ID zu Dateipfad zu erhalten, kannst du in den Hooks `generateBundle` oder `writeBundle` auf die Import Map zugreifen, die in das Bundle ausgegeben wird. Die Import Map trägt den in [`build.rolldownOptions.experimental.chunkImportMap.fileName`](https://rolldown.rs/reference/InputOptions.experimental#chunkimportmap) angegebenen Namen (Standard: `importmap.json`).
 
 ```ts
 function accessImportMap() {
@@ -801,10 +801,10 @@ export default defineConfig({
 ```
 
 :::tip HINWEIS
-Wir empfehlen, Ihre Ereignisnamen **immer zu präfixieren**, um Kollisionen mit anderen Plugins zu vermeiden.
+Wir empfehlen, deine Ereignisnamen **immer zu präfixieren**, um Kollisionen mit anderen Plugins zu vermeiden.
 :::
 
-Auf der Client-Seite verwenden Sie [`hot.on`](/guide/api-hmr.html#hot-on-event-cb), um auf die Ereignisse zu hören:
+Auf der Client-Seite verwendest du [`hot.on`](/guide/api-hmr.html#hot-on-event-cb), um auf die Ereignisse zu hören:
 
 ```ts
 // Client-Seite
@@ -826,7 +826,7 @@ if (import.meta.hot) {
 }
 ```
 
-Dann verwenden Sie "server.ws.on" und horchen auf die Ereignisse auf der Serverseite:
+Dann verwendest du "server.ws.on" und horchst auf die Ereignisse auf der Serverseite:
 
 ```js [vite.config.js]
 export default defineConfig({
@@ -850,7 +850,7 @@ export default defineConfig({
 Intern leitet Vite den Typ einer Payload vom `CustomEventMap`-Interface ab. Es ist möglich benutzerdefinierte Events durch eine Erweiterung des Interfaces zu typisieren:
 
 :::tip Anmerkung
-Stellen Sie sicher, dass Sie bei der Angabe von TypeScript-Deklarationsdateien die Erweiterung `.d.ts` einbeziehen. Andernfalls weiß TypeScript möglicherweise nicht, welche Datei das Modul versucht zu erweitern.
+Stell sicher, dass du bei der Angabe von TypeScript-Deklarationsdateien die Erweiterung `.d.ts` einbeziehen. Andernfalls weiß TypeScript möglicherweise nicht, welche Datei das Modul versucht zu erweitern.
 :::
 
 ```ts [events.d.ts]
@@ -864,7 +864,7 @@ declare module 'vite/types/customEvent.d.ts' {
 }
 ```
 
-Diese Schnittstellenerweiterung wird von `InferCustomEventPayload<T>` genutzt, um den Typ der Payload für das Event `T` abzuleiten. Für mehr Informationen, sehen Sie sich die [HMR-API-Dokumentation](./api-hmr#hmr-api) an.
+Diese Schnittstellenerweiterung wird von `InferCustomEventPayload<T>` genutzt, um den Typ der Payload für das Event `T` abzuleiten. Weitere Informationen findest du in der [HMR-API-Dokumentation](./api-hmr#hmr-api).
 
 ```ts twoslash
 import 'vite/client'
