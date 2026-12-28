@@ -57,7 +57,7 @@ Ein typischer Anwendungsfall für `optimizeDeps.include` oder `optimizeDeps.excl
 
 Sowohl `include` als auch `exclude` können verwendet werden, um dieses Problem zu lösen. Wenn die Abhängigkeit groß ist (mit vielen internen Modulen) oder CommonJS ist, dann solltest du sie einschließen; wenn die Abhängigkeit klein ist und bereits gültiges ESM ist, kannst du sie ausschließen und den Browser sie direkt laden lassen.
 
-Du kannst esbuild auch mit der Option [`optimizeDeps.esbuildOptions`] (/config/dep-optimization-options.md#optimizedeps-esbuildoptions) weiter anpassen. Zum Beispiel durch das Hinzufügen eines Rolldown-Plugins zur Behandlung spezieller Dateien in Abhängigkeiten oder durch das Ändern des [build `target`](https://esbuild.github.io/api/#target).
+Du kannst esbuild auch mit der Option [`optimizeDeps.esbuildOptions`](/config/dep-optimization-options.md#optimizedeps-esbuildoptions) weiter anpassen. Zum Beispiel durch das Hinzufügen eines Rolldown-Plugins zur Behandlung spezieller Dateien in Abhängigkeiten oder durch das Ändern des [build `target`](https://esbuild.github.io/api/#target).
 
 <!-- TODO: update the link above to Rolldown's documentation -->
 
@@ -80,7 +80,7 @@ Wenn du aus irgendeinem Grund möchtest, dass Vite Abhängigkeiten erneut bünde
 
 ### Browser-Cache
 
-Aufgelöste Abhängigkeitsanfragen werden mit HTTP-Headern `max-age=31536000,immutable` stark zwischengespeichert, um die Leistung beim Neuladen der Seite während der Entwicklung zu verbessern. Sobald diese Anfragen zwischengespeichert sind, werden sie nie wieder den Entwicklungsserver treffen. Sie werden automatisch ungültig, wenn eine andere Version installiert ist (wie im Paketmanager-Sperrdatei angezeigt). Wenn du deine Abhängigkeiten zum Debuggen durch lokale Bearbeitungen ändern möchtest, kannst du so vorgehen:
+Aufgelöste Abhängigkeitsanfragen werden mit HTTP-Headern `max-age=31536000,immutable` stark zwischengespeichert, um die Leistung beim Neuladen der Seite während der Entwicklung zu verbessern. Sobald diese Anfragen zwischengespeichert sind, werden sie nie wieder den Entwicklungsserver treffen. Sie werden automatisch ungültig, wenn eine andere Version installiert ist (wie in der Lock-Datei des Paketmanagers angegeben). Wenn du deine Abhängigkeiten zum Debuggen durch lokale Bearbeitungen ändern möchtest, kannst du so vorgehen:
 
 1. Deaktiviere vorübergehend den Cache über das Netzwerk-Tab deiner Browser-Entwicklertools.
 2. Starte den Vite-Entwicklungsserver mit der `--force`-Flagge, um die Abhängigkeiten erneut zu bündeln.

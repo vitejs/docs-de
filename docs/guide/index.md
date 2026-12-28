@@ -79,7 +79,7 @@ Vite erfordert [Node.js](https://nodejs.org/en/) Version 20.19+, 22.12+. Einige 
 
 :::: details Verwendung von `create vite` mit Kommandozeilenoptionen
 
-Du kannst auch direkt den Projektnamen und die zu verwendende Vorlage über zusätzliche Befehlszeilenoptionen angeben. Führe zum Beispiel ein Vite + Vue-Projekt aus, um ein Scaffold zu erstellen:
+Du kannst auch direkt den Projektnamen und die zu verwendende Vorlage über zusätzliche Befehlszeilenoptionen angeben. Um zum Beispiel ein Vite + Vue-Projekt zu erstellen, führe Folgendes aus:
 
 ::: code-group
 
@@ -270,7 +270,7 @@ Um mehr zu erfahren, wie und wann Vite neue Releases veröffentlicht, kannst du 
 
 ::: tip Abhängigkeiten die Vite benutzen
 
-Um die von Abhängigkeiten transitiv verwendeter Vite-Version zu ersetzen, solltest du [npm-Überschreibungen](https://docs.npmjs.com/cli/v11/configuring-npm/package-json#overrides) oder [pnpm-Überschreibungen](https://pnpm.io/settings#overrides) verwenden.
+Um die von Abhängigkeiten transitiv verwendete Vite-Version zu ersetzen, solltest du [npm-Überschreibungen](https://docs.npmjs.com/cli/v11/configuring-npm/package-json#overrides) oder [pnpm-Überschreibungen](https://pnpm.io/settings#overrides) verwenden.
 
 :::
 

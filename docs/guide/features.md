@@ -18,7 +18,7 @@ Dieser Import führt im Browser zu einem Fehler. Vite erkennt solche "bare modul
 
 **Abhängigkeiten werden stark zwischengespeichert**
 
-Vite zwischenspeichert Abhängigkeitsanfragen über HTTP-Header. Wenn du also eine Abhängigkeit lokal bearbeiten/fehlerbeheben möchtest, befolge die Schritte [hier](./dep-pre-bundling#browser-cache).
+Vite speichert Abhängigkeitsanfragen über HTTP-Header zwischen. Wenn du also eine Abhängigkeit lokal bearbeiten/fehlerbeheben möchtest, befolge die Schritte [hier](./dep-pre-bundling#browser-cache).
 
 ## Hot Module Replacement (HMR)
 
@@ -159,7 +159,7 @@ Um die Standardtypisierung außer Kraft zu setzen, füge eine Typdefinitionsdate
 
 Zum Beispiel, um den Standardimport von `*.svg` zu einer React-Komponente zu machen:
 
-- `vite-env-override.d.ts` (die Datei, die deine Eingaben enthält):
+- `vite-env-override.d.ts` (die Datei, die deine Typisierungen enthält):
   ```ts
   declare module '*.svg' {
     const content: React.FC<React.SVGProps<SVGElement>>

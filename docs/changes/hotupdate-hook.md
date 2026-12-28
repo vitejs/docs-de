@@ -43,7 +43,7 @@ interface HotUpdateOptions {
 
 Auf die aktuelle Entwicklungsumgebung kann, wie in anderen Plugin-Hooks, mit `this.environment` zugegriffen werden. Die `modules`-Liste wird von nun an nur noch Modulknoten aus der aktuellen Umgebung enthalten. Jedes Umgebungsupdate kann unterschiedliche Strategien zur Aktualisierung festlegen.
 
-Diese Hook wird nun auch für zusätzliche "watch"-Events aufgerufen und nicht nur für `'update'`. Verwende `type`, um zwischen ihnen zu unterscheiden.
+Dieser Hook wird nun auch für zusätzliche "watch"-Events aufgerufen und nicht nur für `'update'`. Verwende `type`, um zwischen ihnen zu unterscheiden.
 
 ## Migrationsleitfaden
 

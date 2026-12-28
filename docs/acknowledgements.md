@@ -22,13 +22,13 @@ Vite baut auf den Errungenschaften großer Vorbilder auf. Wir möchten allen Pro
 
 ## Beitragende
 
-Vite wird von einem internationalem Team von Beitragenden entwickelt. Schau dir die [Team-Seite](/team) an, um die Mitglieder des Kernteams kennenzulernen.
+Vite wird von einem internationalen Team von Beitragenden entwickelt. Schau dir die [Team-Seite](/team) an, um die Mitglieder des Kernteams kennenzulernen.
 
 Wir danken auch allen [Beitragenden auf GitHub](https://github.com/vitejs/vite/graphs/contributors), welche durch Code-Beiträge, Bug-Meldungen, Dokumentationen und Übersetzungen von Dokumentationen zu der Verbesserung von Vite beigetragen haben.
 
 ## Sponsoren
 
-Die Entwicklung von Vite wird aktuelle von großzügigen Sponsoren unterstützt. Du kannst Vite auch durch [GitHub Sponsors](https://github.com/sponsors/vitejs) oder [Open Collective](https://opencollective.com/vite) unterstützen.
+Die Entwicklung von Vite wird aktuell von großzügigen Sponsoren unterstützt. Du kannst Vite auch durch [GitHub Sponsors](https://github.com/sponsors/vitejs) oder [Open Collective](https://opencollective.com/vite) unterstützen.
 
 <div class="sponsors-container">
   <VPSponsors :data="sponsors ?? []" />

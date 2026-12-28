@@ -77,7 +77,7 @@ Setze den Wert auf `true`, damit Vite sich beendet, wenn der Port bereits belegt
 
 - **Typ:** `https.ServerOptions`
 
-Aktiviere TLS + HTTP/2. Der Wert ist ein [Option-Objekt](https://nodejs.org/api/https.html#https_https_createserver_options_requestlistener), dass an `https.createServer()` weitergegeben wird.
+Aktiviere TLS + HTTP/2. Der Wert ist ein [Option-Objekt](https://nodejs.org/api/https.html#https_https_createserver_options_requestlistener), das an `https.createServer()` weitergegeben wird.
 
 Ein gültiges Zertifikat ist erforderlich. Für eine grundlegende Einrichtung kannst du [@vitejs/plugin-basic-ssl](https://github.com/vitejs/vite-plugin-basic-ssl) zu den Projekt-Plugins hinzufügen, das automatisch ein selbstsigniertes Zertifikat erstellt und zwischenspeichert. Wir empfehlen jedoch, eigene Zertifikate zu erstellen.
 
@@ -233,10 +233,10 @@ Schau dir [`vite-setup-catalogue`](https://github.com/sapphi-red/vite-setup-cata
 Mit der Standardkonfiguration wird erwartet, dass Reverse-Proxys vor Vite WebSocket-Proxying unterstützen. Wenn der Vite HMR-Client keine Verbindung zum WebSocket herstellen kann, fällt der Client auf die direkte Verbindung zum Vite HMR-Server zurück und umgeht die Reverse-Proxys:
 
 ```
-Direkter WebSocket-Verbindungsrückfall. Weitere Informationen findest du unter https://vite.dev/config/server-options.html#server-ws, um den vorherigen Verbindungsfehler zu entfernen.
+Direct websocket connection fallback. Check out https://vite.dev/config/server-options.html#server-ws to remove the previous connection error.
 ```
 
-Der Fehler, der im Browser angezeigt wird, wenn der Rückfall erfolgt, kann ignoriert werden. Um den Fehler zu vermeiden, indem du die Reverse-Proxys direkt umgehst, kannst du entweder:
+Der Fehler, der im Browser angezeigt wird, wenn der Rückfall erfolgt, kann ignoriert werden. Um den Fehler zu vermeiden, indem die Reverse-Proxys direkt umgangen werden, hast du folgende Möglichkeiten:
 
 - Konfiguriere den Reverse-Proxy so, dass er auch WebSocket proxyt
 - Setze [`server.strictPort = true`](#server-strictport) und leg `server.ws.clientPort` auf denselben Wert wie `server.port` fest

@@ -184,7 +184,7 @@ app.use('*all', async (req, res, next) => {
     // 6. Sende das gerenderte HTML zurück.
     res.status(200).set({ 'Content-Type': 'text/html' }).end(html)
   } catch (e) {
-    // Wenn ein Fehler auftritt, lässt Vite den Stapelverfolgung korrigieren, damit er auf deinen tatsächlichen Quellcode verweist.
+    // Wenn ein Fehler auftritt, lass Vite den Stacktrace korrigieren, damit er auf deinen tatsächlichen Quellcode verweist.
     vite.ssrFixStacktrace(e)
     next(e)
   }
@@ -225,7 +225,7 @@ Dann müssen wir in `server.js` einige spezifische Logik für die Produktion hin
 
 - Anstatt die Stammdatei `index.html` zu lesen, verwende die Datei `dist/client/index.html` als Vorlage, da sie die richtigen Asset-Links zum Client-Build enthält.
 
-- Statt `await vite.ssrLoadModule('/src/entry-server.js')`, verwende `import('./dist/server/entry-server.js')` (diese Datei ist das Ergebnis des SSR-Builds).
+- Statt `await vite.ssrLoadModule('/src/entry-server.js')` verwende `import('./dist/server/entry-server.js')` (diese Datei ist das Ergebnis des SSR-Builds).
 
 - Verschiebe die Erstellung und alle Verwendungen des `vite`-Entwicklungsservers hinter bedingte Verzweigungen, die nur für die Entwicklung gelten, und füge statische Dateiserver-Middleware hinzu, um Dateien aus `dist/client` zu servieren.
 

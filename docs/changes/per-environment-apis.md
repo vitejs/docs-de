@@ -9,7 +9,7 @@ Mehrere APIs von `ViteDevServer` bezogen auf den Modulgraph und Modultransformat
 Betroffener Bereich: `Vite Plugin-Authoren`
 
 ::: warning Zukünftige Veraltungen
-Die `Environment`-Instanz wurde in `v6.0` eingeführt. Die Veraltung von `server.moduleGraph` und anderen Methoden, die sich jetzt in Umgebungen befinden, sind für eine zukünftige Hauptversion geplant. Wir empfehlen, vorerst bei den Server-Methoden zu bleiben. Um die Nutzung in deinen Projekten zu identifizieren, setze diese Optionen in deiner Vite-Konfiguration.
+Die `Environment`-Instanz wurde in `v6.0` eingeführt. Die Veraltung von `server.moduleGraph` und anderen Methoden, die sich jetzt in Umgebungen befinden, ist für eine zukünftige Hauptversion geplant. Wir empfehlen, vorerst bei den Server-Methoden zu bleiben. Um die Nutzung in deinen Projekten zu identifizieren, setze diese Optionen in deiner Vite-Konfiguration.
 
 ```ts
 future: {

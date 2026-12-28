@@ -1,5 +1,5 @@
 <!--
-  LIES FOLGENDEN ABSCHNITT, WENN DU EINE NEUE DEPLOYMENT-PLATFORM HINZUFÜGEN WILLST.
+  LIES FOLGENDEN ABSCHNITT, WENN DU EINE NEUE DEPLOYMENT-PLATTFORM HINZUFÜGEN WILLST.
 
   Es steht dir frei, einen PR einzureichen, der einen neuen Abschnitt mit einem Link zu deiner Plattform hinzufügt.
   Ein Deployment-Guide deiner Plattform wird hinzugefügt, wenn er diese Kriterien erfüllt:
@@ -82,7 +82,7 @@ Jetzt startet der `preview`-Befehl den Server unter `http://localhost:8080`.
 
 2. **GitHub Pages aktivieren**
 
-   Geh in deinem Repository zu **Settings → Pages**. Unter **Build and deployment**, öffne das **Source**-Dropdown und wähle **GitHub Actions**.
+   Geh in deinem Repository zu **Settings → Pages**. Öffne unter **Build and deployment** das **Source**-Dropdown und wähle **GitHub Actions**.
 
    GitHub stellt deine Seite nun mit Hilfe eines [Workflows](https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows) von GitHub Actions bereit. Dies ist notwendig, da Vite einen Build-Schritt vor dem Deployment benötigt.
 
@@ -96,7 +96,7 @@ Jetzt startet der `preview`-Befehl den Server unter `http://localhost:8080`.
 
 ## GitLab Pages und GitLab CI
 
-1. Leg den richtigen `base` in `vite.config.js` fest.
+1. Leg die richtige `base` in `vite.config.js` fest.
 
    Wenn du auf `https://<BENUTZERNAME oder GRUPPE>.gitlab.io/` bereitstellst, kannst du `base` weglassen, da es standardmäßig auf `'/'` eingestellt ist.
 

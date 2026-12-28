@@ -2,7 +2,7 @@
 
 Vite kann mithilfe von Plugins erweitert werden, die auf der gut durchdachten Plugin-Schnittstelle von Rollup basieren und einige zusätzliche Vite-spezifische Optionen bieten. Dies bedeutet, dass Vite-Benutzer auf das etablierte Ökosystem von Rollup-Plugins zurückgreifen können, während sie gleichzeitig den Dev-Server und die SSR-Funktionalität nach Bedarf erweitern können.
 
-<ScrimbaLink href="https://scrimba.com/intro-to-vite-c03p6pbbdq/~0y4g?via=vite" title="Plugins in Vite benutzen">Sieh dir eine interaktive Lektion in Scrimba an</ScrimbaLink>
+<ScrimbaLink href="https://scrimba.com/intro-to-vite-c03p6pbbdq/~0y4g?via=vite" title="Plugins in Vite benutzen">Sieh dir eine interaktive Lektion auf Scrimba an</ScrimbaLink>
 
 ## Hinzufügen eines Plugins
 
@@ -35,7 +35,7 @@ Falsche Plugins werden ignoriert, was dazu verwendet werden kann, Plugins einfac
 Vite zielt darauf ab, Out-of-the-Box-Unterstützung für gängige Webentwicklungsmuster bereitzustellen. Bevor du nach einem Vite- oder kompatiblen Rollup-Plugin suchst, wirf einen Blick in den [Feature-Guide](../guide/features.md). Viele der Fälle, in denen ein Plugin in einem Rollup-Projekt benötigt wird, sind bereits in Vite abgedeckt.
 :::
 
-In der [Plugins-Sektion](../plugins/) findest du Informationen über offizielle Plugins. Community-Plugins, welche auf NPM veröffentlich wurden, sind in der [Vite Plugin Registry](https://registry.vite.dev/plugins) aufgeführt.
+In der [Plugins-Sektion](../plugins/) findest du Informationen über offizielle Plugins. Community-Plugins, welche auf NPM veröffentlicht wurden, sind in der [Vite Plugin Registry](https://registry.vite.dev/plugins) aufgeführt.
 
 ## Erzwingen der Plugin-Reihenfolge
 

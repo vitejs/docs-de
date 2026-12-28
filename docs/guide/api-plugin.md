@@ -159,7 +159,7 @@ Die folgenden Hooks werden bei jeder eingehenden Modulanforderung aufgerufen:
 - [`load`](https://rolldown.rs/reference/Interface.Plugin#load)
 - [`transform`](https://rolldown.rs/reference/Interface.Plugin#transform)
 
-Diese Hooks haben auch eine erweiterte `options`-Parameter mit zusätzlichen Vite-spezifischen Eigenschaften. Weitere Informationen findest du in der [SSR-Dokumentation](/guide/ssr#ssr-specific-plugin-logic).
+Diese Hooks haben auch einen erweiterten `options`-Parameter mit zusätzlichen Vite-spezifischen Eigenschaften. Weitere Informationen findest du in der [SSR-Dokumentation](/guide/ssr#ssr-specific-plugin-logic).
 
 Einige `resolveId`-Aufrufe können `importer` als absoluten Pfad für eine generische `index.html` im Stamm haben, da es nicht immer möglich ist, den tatsächlichen Importeur aufgrund des unbündelten Dev-Server-Musters von Vite abzuleiten. Für Imports, die innerhalb der Vite-Auflösungspipeline verarbeitet werden, kann der Importeur während der Importanalyse verfolgt werden, um den korrekten `importer`-Wert bereitzustellen.
 
@@ -850,7 +850,7 @@ export default defineConfig({
 Intern leitet Vite den Typ einer Payload vom `CustomEventMap`-Interface ab. Es ist möglich benutzerdefinierte Events durch eine Erweiterung des Interfaces zu typisieren:
 
 :::tip Anmerkung
-Stell sicher, dass du bei der Angabe von TypeScript-Deklarationsdateien die Erweiterung `.d.ts` einbeziehen. Andernfalls weiß TypeScript möglicherweise nicht, welche Datei das Modul versucht zu erweitern.
+Stell sicher, dass du bei der Angabe von TypeScript-Deklarationsdateien die Erweiterung `.d.ts` einbeziehst. Andernfalls weiß TypeScript möglicherweise nicht, welche Datei das Modul versucht zu erweitern.
 :::
 
 ```ts [events.d.ts]

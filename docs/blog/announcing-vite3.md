@@ -135,7 +135,7 @@ In Vite 2.9 wurden sowohl der Scanner als auch der Optimierer im Hintergrund aus
 
 ### import.meta.glob
 
-Die Unterstützung für `import.meta.glob` wurde neu geschrieben. Lies mehr über die neuen Funktionen in der [Glob Import Guide](/guide/features.html#glob-import):
+Die Unterstützung für `import.meta.glob` wurde neu geschrieben. Lies mehr über die neuen Funktionen im [Glob Import Guide](/guide/features.html#glob-import):
 
 [Mehrere Muster](/guide/features.html#multiple-patterns) können als Array übergeben werden
 
@@ -195,7 +195,7 @@ Vite 3 unterstützt jetzt eine relative Basis (mit `base: ''`) ordnungsgemäß, 
 
 ### Feinere Steuerung der Build-Asset-Pfade (experimentell)
 
-Es gibt andere Bereitstellungsszenarien, in denen dies nicht ausreicht. Wenn beispielsweise die generierten gehashten Assets auf einen anderen CDN als die öffentlichen Dateien bereitgestellt werden müssen, ist eine feinere Steuerung der Pfadgenerierung zur Build-Zeit erforderlich. Vite 3 bietet eine experimentelle API zur Modifizierung der erstellten Dateipfade. Weitere Informationen findest du unter [Erweiterte Basiseinstellungen erstellen](/guide/build.html#advanced-base-options).
+Es gibt andere Bereitstellungsszenarien, in denen dies nicht ausreicht. Wenn beispielsweise die generierten gehashten Assets auf ein anderes CDN als die öffentlichen Dateien bereitgestellt werden müssen, ist eine feinere Steuerung der Pfadgenerierung zur Build-Zeit erforderlich. Vite 3 bietet eine experimentelle API zur Modifizierung der erstellten Dateipfade. Weitere Informationen findest du unter [Erweiterte Basiseinstellungen erstellen](/guide/build.html#advanced-base-options).
 
 ### Esbuild-Abhängigkeitsoptimierung zur Build-Zeit (experimentell)
 

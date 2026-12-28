@@ -32,7 +32,7 @@ import { createServer } from 'vite'
 ```
 
 :::tip HINWEIS
-Wenn du `createServer` und `build` im selben Node.js-Prozess verwenden, sind beide Funktionen auf `process.env.NODE_ENV` angewiesen, um ordnungsgemäß zu funktionieren, was auch von der `mode`-Konfigurationsoption abhängt. Um widersprüchliches Verhalten zu verhindern, setze entweder `process.env.NODE_ENV` oder die `mode` der beiden APIs auf `development`. Andernfalls kannst du einen Kindprozess erstellen, um die APIs getrennt auszuführen.
+Wenn du `createServer` und `build` im selben Node.js-Prozess verwendest, sind beide Funktionen auf `process.env.NODE_ENV` angewiesen, um ordnungsgemäß zu funktionieren, was auch von der `mode`-Konfigurationsoption abhängt. Um widersprüchliches Verhalten zu verhindern, setze entweder `process.env.NODE_ENV` oder die `mode` der beiden APIs auf `development`. Andernfalls kannst du einen Kindprozess erstellen, um die APIs getrennt auszuführen.
 :::
 
 ::: tip HINWEIS

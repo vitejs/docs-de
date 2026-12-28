@@ -122,7 +122,7 @@ export default defineConfig({
 
 ### JavaScript-Minifizierung durch Oxc
 
-Für die JavaScript-Minifizierung wird nun der Oxc-Minimierer anstelle von esbuild verwendet. Du kannst die veraltete Option [`build.minify: ‚esbuild‘`](/config/build-options#build-minify) verwenden, um wieder zu esbuild zurückzukehren. Diese Konfigurationsoption wird in Zukunft entfernt, und du musst `esbuild` als `devDependency` installieren, da Vite nicht mehr direkt auf esbuild angewiesen ist.
+Für die JavaScript-Minifizierung wird nun der Oxc-Minimierer anstelle von esbuild verwendet. Du kannst die veraltete Option [`build.minify: 'esbuild'`](/config/build-options#build-minify) verwenden, um wieder zu esbuild zurückzukehren. Diese Konfigurationsoption wird in Zukunft entfernt, und du musst `esbuild` als `devDependency` installieren, da Vite nicht mehr direkt auf esbuild angewiesen ist.
 
 Wenn du bisher die `esbuild.minify*`-Optionen zur Steuerung des Minifizierungsverhaltens verwendet hast, kannst du nun stattdessen `build.rolldownOptions.output.minify` verwenden. Wenn du die Option `esbuild.drop` verwendet hast, kannst du nun die [`build.rolldownOptions.output.minify.compress.drop*`-Optionen](https://oxc.rs/docs/guide/usage/minifier/dead-code-elimination) verwenden.
 
@@ -170,7 +170,7 @@ Weitere Informationen findest du in Rolldowns Dokumentation zu diesem Problem: [
 
 ### Aufhebung der Modulauflösung mittels Format-Sniffing
 
-Wenn sowohl das Feld `browser` als auch das Feld `module` in `package.json` vorhanden waren, hat Vite das Feld früher anhand des Dateiinhalts aufgelöst und es hat versucht die ESM-Datei für Browser auszuwählen. Dies wurde eingeführt, weil einige Pakete das Feld `module` verwendeten, um auf ESM-Dateien für Node.js zu verweisen, während andere Pakete das Feld `browser` nutzten, um auf UMD-Dateien für Browser zu verweisen. Da das moderne `exports`-Feld dieses Problem gelöst hat und mittlerweile von vielen Paketen verwendet wird, nutzt Vite diese Heuristik nicht mehr und beachtet stets die Reihenfolge der Option [`resolve.mainFields`](/config/shared-options#resolve-mainfields). Falls du dich auf dieses Verhalten verlassen hast, kannst du die Option [`resolve.alias`](/config/shared-options#resolve-alias) verwenden, um das Feld der gewünschten Datei zuzuordnen, oder einen Patch mit deinem Paketmanager anwenden (z. B. `patch-package`, `pnpm patch`).
+Wenn sowohl das Feld `browser` als auch das Feld `module` in `package.json` vorhanden waren, hat Vite das Feld früher anhand des Dateiinhalts aufgelöst und es hat versucht, die ESM-Datei für Browser auszuwählen. Dies wurde eingeführt, weil einige Pakete das Feld `module` verwendeten, um auf ESM-Dateien für Node.js zu verweisen, während andere Pakete das Feld `browser` nutzten, um auf UMD-Dateien für Browser zu verweisen. Da das moderne `exports`-Feld dieses Problem gelöst hat und mittlerweile von vielen Paketen verwendet wird, nutzt Vite diese Heuristik nicht mehr und beachtet stets die Reihenfolge der Option [`resolve.mainFields`](/config/shared-options#resolve-mainfields). Falls du dich auf dieses Verhalten verlassen hast, kannst du die Option [`resolve.alias`](/config/shared-options#resolve-alias) verwenden, um das Feld der gewünschten Datei zuzuordnen, oder einen Patch mit deinem Paketmanager anwenden (z. B. `patch-package`, `pnpm patch`).
 
 ### `require`-Aufrufe für externalisierte Module
 

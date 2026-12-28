@@ -189,9 +189,7 @@ Dies ist derzeit ein Leerlauf und dient der Abwärtskompatibilität. Dies könnt
 
 ## `hot.invalidate(message?: string)`
 
-Ein Modul, das Hot-Updates annimmt, kann während der Laufzeit feststellen, dass es ein HMR-Update nicht verarbeiten kann. Das Update muss also zwangsweise an die Importierenden weitergegeben werden
-
-. Durch den Aufruf von `import.meta.hot.invalidate()` wird der HMR-Server die Importierenden des Aufrufers ungültig machen, als ob der Aufrufer sich nicht selbst annehmen würde. Dies wird sowohl in der Browser-Konsole als auch in der Konsole protokolliert. Du kannst eine Nachricht übergeben, um den Kontext für die Ungültigmachung anzugeben.
+Ein Modul, das Hot-Updates annimmt, kann während der Laufzeit feststellen, dass es ein HMR-Update nicht verarbeiten kann. Das Update muss also zwangsweise an die Importierenden weitergegeben werden. Durch den Aufruf von `import.meta.hot.invalidate()` wird der HMR-Server die Importierenden des Aufrufers ungültig machen, als ob der Aufrufer sich nicht selbst annehmen würde. Dies wird sowohl in der Browser-Konsole als auch in der Konsole protokolliert. Du kannst eine Nachricht übergeben, um den Kontext für die Ungültigmachung anzugeben.
 
 Beachte, dass du `import.meta.hot.accept` immer aufrufen solltest, auch wenn du planst, sofort danach `invalidate` aufzurufen, da der HMR-Client sonst nicht auf zukünftige Änderungen am selbst annehmenden Modul hört. Um deine Absicht klar zu kommunizieren, empfehlen wir, `invalidate` innerhalb des `accept`-Callbacks wie folgt aufzurufen:
 

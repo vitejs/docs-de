@@ -423,7 +423,7 @@ await createServer({
 
 :::
 
-Stell sicher, dass du die Ereignisse `vite:client:connect` und `vite:client:disconnect` in den Methoden `on` und `off` implementieren, sofern diese Methoden vorhanden sind. Das Ereignis `vite:client:connect` sollte ausgelöst werden, wenn die Verbindung hergestellt wird, und das Ereignis `vite:client:disconnect` sollte ausgelöst werden, wenn die Verbindung geschlossen wird. Das an den Ereignis-Handler übergebene `HotChannelClient`-Objekt muss für dieselbe Verbindung dieselbe Referenz haben.
+Stell sicher, dass du die Ereignisse `vite:client:connect` und `vite:client:disconnect` in den Methoden `on` und `off` implementierst, sofern diese Methoden vorhanden sind. Das Ereignis `vite:client:connect` sollte ausgelöst werden, wenn die Verbindung hergestellt wird, und das Ereignis `vite:client:disconnect` sollte ausgelöst werden, wenn die Verbindung geschlossen wird. Das an den Ereignis-Handler übergebene `HotChannelClient`-Objekt muss für dieselbe Verbindung dieselbe Referenz haben.
 
 Ein anderes Beispiels, bei dem HTTP-Anfragen verwendet werden, um zwischen dem Runner und dem Server zu kommunizieren: 
 

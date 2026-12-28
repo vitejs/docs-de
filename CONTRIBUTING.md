@@ -90,9 +90,7 @@ Jeder Integrationstest kann im Dev-Server-Modus oder im Build-Modus ausgeführt 
 
 - `pnpm run test-build` führt Tests nur im Build-Modus aus.
 
-- Du kannst auch `pnpm run test-serve [match]` oder `pnpm run test-build [match]` verwenden, um Tests in einem bestimmten Playground-Paket auszuführen, z. B. `pnpm run test-serve asset` führt Tests für sowohl `playground/asset` als auch `vite/src/node/__tests__/asset` im Server
-
--Modus aus und `vite/src/node/__tests__/**/*` führt nur im Server-Modus aus.
+- Du kannst auch `pnpm run test-serve [match]` oder `pnpm run test-build [match]` verwenden, um Tests in einem bestimmten Playground-Paket auszuführen, z. B. `pnpm run test-serve asset` führt Tests für sowohl `playground/asset` als auch `vite/src/node/__tests__/asset` im Server-Modus aus und `vite/src/node/__tests__/**/*` führt nur im Server-Modus aus.
 
 Beachte, dass das Paket-Matching für das Skript `pnpm test` nicht verfügbar ist, das immer alle Tests ausführt.
 
@@ -208,7 +206,7 @@ Wir haben bereits viele Konfigurationsoptionen, und wir sollten Probleme nicht d
 
 ## Wartungsrichtlinien
 
-> Der folgende Abschnitt richtet sich hauptsächlich an Maintainer, die Zugriff auf das Repository haben, aber es ist hilfreich, sich durchzulesen, wenn du nicht triviale Beiträge zum Code leisten möchtest.
+> Der folgende Abschnitt richtet sich hauptsächlich an Maintainer, die Zugriff auf das Repository haben, aber es ist hilfreich, ihn zu lesen, wenn du nicht triviale Beiträge zum Code leisten möchtest.
 
 ### Issue-Triage-Workflow
 
