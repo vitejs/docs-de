@@ -212,8 +212,6 @@ Für die JavaScript-Minifizierung wird nun der Oxc-Minimierer anstelle von esbui
 
 Wenn Sie bisher die `esbuild.minify*`-Optionen zur Steuerung des Minifizierungsverhaltens verwendet haben, können Sie nun stattdessen `build.rolldownOptions.output.minify` verwenden. Wenn Sie die Option `esbuild.drop` verwendet haben, können Sie nun die [`build.rolldownOptions.output.minify.compress.drop*`-Optionen](https://oxc.rs/docs/guide/usage/minifier/dead-code-elimination) verwenden.
 
-Das Verzerrung von Eigenschaften und die damit verbundenen Optionen ([`mangleProps`, `reserveProps`, `mangleQuoted`, `mangleCache`](https://esbuild.github.io/api/#mangle-props)) werden von Oxc nicht unterstützt. Wenn Sie diese Optionen benötigen, lesen Sie bitte [oxc-project/oxc#15375](https://github.com/oxc-project/oxc/issues/15375).
-
 esbuild und der Oxc-Minimierer gehen von leicht unterschiedlichen Annahmen bezüglich des Quellcodes aus. Falls Sie vermuten, dass der Minimierer Fehler in Ihrem Code verursacht, können Sie diese Annahmen hier vergleichen:
 
 - [Annahmen von esbuild bei der Minimierung](https://esbuild.github.io/api/#minify-considerations)
@@ -368,7 +366,6 @@ Diese grundlegenden Änderungen werden voraussichtlich nur einen kleine Anzahl v
   - `shouldTransformCachedModule`-Hook ([rolldown#4389](https://github.com/rolldown/rolldown/issues/4389))
   - `resolveImportMeta`-Hook ([rolldown#1010](https://github.com/rolldown/rolldown/issues/1010))
   - `renderDynamicImport`-Hook ([rolldown#4532](https://github.com/rolldown/rolldown/issues/4532))
-  - `resolveFileUrl`-Hook
 - Die Funktionen `parseAst` / `parseAstAsync` sind nun veraltet und werden durch die Funktionen `parse` / `parseAsync` ersetzt, die mehr Funktionen haben
 - Kommentare werden vor dem `renderChunk`-Hook entfernt statt danach
 - Kommentare, die nicht [hier](https://rolldown.rs/reference/OutputOptions.comments) aufgeführt sind, werden verschoben, während Rollup Kommentare nur entfernt, wenn der angrenzende Code entfernt wird
