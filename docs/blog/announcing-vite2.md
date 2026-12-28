@@ -21,7 +21,7 @@ head:
 
 # Ankündigung von Vite 2.0
 
-_16. Februar 2021_ - Lesen Sie die [Ankündigung von Vite 3.0](./announcing-vite3.md)
+_16. Februar 2021_ - Lies die [Ankündigung von Vite 3.0](./announcing-vite3.md)
 
 <p style="text-align:center">
   <img src="/logo.svg" style="height:200px">
@@ -29,11 +29,11 @@ _16. Februar 2021_ - Lesen Sie die [Ankündigung von Vite 3.0](./announcing-vite
 
 Wir freuen uns, heute die offizielle Veröffentlichung von Vite 2.0 bekannt geben zu können!
 
-Vite (französisches Wort für "schnell", ausgesprochen `/vit/`) ist eine neue Art von Build-Tool für die Frontend-Webentwicklung. Denken Sie an eine vorkonfigurierte Dev-Server + Bundler-Kombination, aber schlanker und schneller. Es nutzt die Unterstützung des Browsers [native ES-Module](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules) und Werkzeuge, die in nativen Sprachen wie [esbuild](https://esbuild.github.io/) geschrieben sind, um eine schnelle und moderne Entwicklungserfahrung zu bieten.
+Vite (französisches Wort für "schnell", ausgesprochen `/vit/`) ist eine neue Art von Build-Tool für die Frontend-Webentwicklung. Stell dir eine vorkonfigurierte Dev-Server + Bundler-Kombination vor, nur schlanker und schneller. Es nutzt die Unterstützung des Browsers [native ES-Module](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules) und Werkzeuge, die in nativen Sprachen wie [esbuild](https://esbuild.github.io/) geschrieben sind, um eine schnelle und moderne Entwicklungserfahrung zu bieten.
 
-Um ein Gefühl dafür zu bekommen, wie schnell Vite ist, sehen Sie sich [dieses Vergleichsvideo](https://twitter.com/amasad/status/1355379680275128321) an, in dem das Hochfahren einer React-Anwendung auf Repl.it mit Vite im Vergleich zu `create-react-app` (CRA) gezeigt wird.
+Um ein Gefühl dafür zu bekommen, wie schnell Vite ist, sieh dir [dieses Vergleichsvideo](https://twitter.com/amasad/status/1355379680275128321) an, in dem das Hochfahren einer React-Anwendung auf Repl.it mit Vite im Vergleich zu `create-react-app` (CRA) gezeigt wird.
 
-Wenn Sie noch nie von Vite gehört haben und gerne mehr darüber erfahren möchten, lesen Sie [die Gründe für das Projekt](https://vite.dev/guide/why.html). Wenn Sie sich dafür interessieren, wie sich Vite von anderen ähnlichen Tools unterscheidet, sehen Sie sich die [Vergleiche](https://v5.vite.dev/guide/comparisons.html) an.
+Wenn du noch nie von Vite gehört hast und gerne mehr darüber erfahren möchtest, lies [die Gründe für das Projekt](https://vite.dev/guide/why.html). Wenn du dich dafür interessierst, wie sich Vite von anderen ähnlichen Tools unterscheidet, sieh dir die [Vergleiche](https://v5.vite.dev/guide/comparisons.html) an.
 
 ## Was ist neu in 2.0
 
@@ -53,7 +53,7 @@ Die [programmatische API](https://vite.dev/guide/api-javascript.html) wurde eben
 
 ### esbuild-angetriebene Vorbündelung von Abhängigkeiten
 
-Da Vite ein nativer ESM-Entwicklungsserver ist, werden Abhängigkeiten vorgebündelt, um die Anzahl der Browseranfragen zu reduzieren und die Konvertierung von CommonJS in ESM zu bewältigen. Früher tat Vite dies mit Rollup, und in 2.0 verwendet es nun `esbuild`, was zu einer 10-100x schnelleren Vorbündelung von Abhängigkeiten führt. Als Referenz: Der Kaltstart einer Testanwendung mit starken Abhängigkeiten wie React Material UI dauerte früher 28 Sekunden auf einem MacBook Pro mit M1-Power und dauert jetzt nur noch ~1,5 Sekunden. Erwarten Sie ähnliche Verbesserungen, wenn Sie von einem traditionellen Bundler-basierten Setup wechseln.
+Da Vite ein nativer ESM-Entwicklungsserver ist, werden Abhängigkeiten vorgebündelt, um die Anzahl der Browseranfragen zu reduzieren und die Konvertierung von CommonJS in ESM zu bewältigen. Früher tat Vite dies mit Rollup, und in 2.0 verwendet es nun `esbuild`, was zu einer 10-100x schnelleren Vorbündelung von Abhängigkeiten führt. Als Referenz: Der Kaltstart einer Testanwendung mit starken Abhängigkeiten wie React Material UI dauerte früher 28 Sekunden auf einem MacBook Pro mit M1-Power und dauert jetzt nur noch ~1,5 Sekunden. Du kannst ähnliche Verbesserungen erwarten, wenn du von einem traditionellen Bundler-basierten Setup wechselst.
 
 ### Erstklassige CSS-Unterstützung
 
@@ -71,14 +71,14 @@ Vite SSR wird als Low-Level-Feature bereitgestellt und wir erwarten, dass Framew
 
 ### Opt-in-Unterstützung für ältere Browser
 
-Vite zielt standardmäßig auf moderne Browser mit nativer ESM-Unterstützung ab, aber Sie können sich auch für die Unterstützung von Legacy-Browsern über das offizielle [@vitejs/plugin-legacy](https://github.com/vitejs/vite/tree/main/packages/plugin-legacy) entscheiden. Das Plugin generiert automatisch duale Modern/Legacy-Bundles und liefert das richtige Bundle basierend auf der Erkennung von Browser-Funktionen, um effizienteren Code in modernen Browsern, die diese unterstützen, zu gewährleisten.
+Vite zielt standardmäßig auf moderne Browser mit nativer ESM-Unterstützung ab, aber du kannst dich auch für die Unterstützung von Legacy-Browsern über das offizielle [@vitejs/plugin-legacy](https://github.com/vitejs/vite/tree/main/packages/plugin-legacy) entscheiden. Das Plugin generiert automatisch duale Modern/Legacy-Bundles und liefert das richtige Bundle basierend auf der Erkennung von Browser-Funktionen, um effizienteren Code in modernen Browsern, die diese unterstützen, zu gewährleisten.
 
-## Probieren Sie es aus!
+## Probier es aus! {#give-it-a-try}
 
-Das war eine Menge an Funktionen, aber der Einstieg in Vite ist einfach! Sie können eine mit Vite betriebene App buchstäblich in einer Minute aufsetzen, indem Sie mit dem folgenden Befehl beginnen (stellen Sie sicher, dass Sie Node.js >=12 haben):
+Das war eine Menge an Funktionen, aber der Einstieg in Vite ist einfach! Du kannst eine mit Vite betriebene App buchstäblich in einer Minute aufsetzen, indem du mit dem folgenden Befehl beginnst (stell sicher, dass du Node.js >=12 hast):
 
 ```bash
 npm init @vitejs/app
 ```
 
-Schauen Sie sich dann [die Anleitung](https://vite.dev/guide/) an, um zu sehen, was Vite alles bietet. Du kannst dir auch den Quellcode auf [GitHub](https://github.com/vitejs/vite) ansehen, Updates auf [Twitter](https://twitter.com/vite_js) verfolgen oder an Diskussionen mit anderen Vite-Benutzern auf unserem [Discord-Chat-Server](https://chat.vite.dev) teilnehmen.
+Schau dir dann [die Anleitung](https://vite.dev/guide/) an, um zu sehen, was Vite alles bietet. Du kannst dir auch den Quellcode auf [GitHub](https://github.com/vitejs/vite) ansehen, Updates auf [Twitter](https://twitter.com/vite_js) verfolgen oder an Diskussionen mit anderen Vite-Benutzern auf unserem [Discord-Chat-Server](https://chat.vite.dev) teilnehmen.

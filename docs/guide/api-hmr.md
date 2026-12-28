@@ -1,9 +1,9 @@
 # HMR API
 
 :::tip HINWEIS
-Dies ist die HMR API des Clients. Informationen zur Handhabung von HMR-Updates in Plugins finden Sie unter [handleHotUpdate](./api-plugin#handlehotupdate).
+Dies ist die HMR API des Clients. Informationen zur Handhabung von HMR-Updates in Plugins findest du unter [handleHotUpdate](./api-plugin#handlehotupdate).
 
-Die manuelle HMR API ist hauptsächlich für Framework- und Tool-Autoren gedacht. Als Endbenutzer wird HMR wahrscheinlich bereits für Sie in den Framework-spezifischen Startervorlagen behandelt.
+Die manuelle HMR API ist hauptsächlich für Framework- und Tool-Autoren gedacht. Als Endbenutzer wird HMR wahrscheinlich bereits für dich in den Framework-spezifischen Startervorlagen behandelt.
 :::
 
 Vite stellt seine manuelle HMR API über das spezielle `import.meta.hot` Objekt zur Verfügung:
@@ -52,7 +52,7 @@ interface ViteHotContext {
 
 ## Erforderliche bedingte Absicherung
 
-Stellen Sie zunächst sicher, dass Sie alle Verwendungen der HMR API mit einem bedingten Block absichern, damit der Code in der Produktion getree-shaked werden kann:
+Stell zunächst sicher, dass du alle Verwendungen der HMR API mit einem bedingten Block absicherst, damit der Code in der Produktion getree-shaked werden kann:
 
 ```js
 if (import.meta.hot) {
@@ -62,7 +62,7 @@ if (import.meta.hot) {
 
 ## IntelliSense für TypeScript
 
-Vite stellt Typdefinitionen für `import.meta.hot` in [`vite/client.d.ts`](https://github.com/vitejs/vite/blob/main/packages/vite/client.d.ts) bereit. Sie können eine `vite-env.d.ts` im `src`-Verzeichnis erstellen, damit TypeScript die Typdefinitionen erkennt:
+Vite stellt Typdefinitionen für `import.meta.hot` in [`vite/client.d.ts`](https://github.com/vitejs/vite/blob/main/packages/vite/client.d.ts) bereit. Du kannst eine `vite-env.d.ts` im `src`-Verzeichnis erstellen, damit TypeScript die Typdefinitionen erkennt:
 
 ```ts [vite-env.d.ts]
 /// <reference types="vite/client" />
@@ -70,7 +70,7 @@ Vite stellt Typdefinitionen für `import.meta.hot` in [`vite/client.d.ts`](https
 
 ## `hot.accept(cb)`
 
-Um ein Modul zur Selbstannahme zu bringen, verwenden Sie `import.meta.hot.accept` mit einem Callback, der das aktualisierte Modul empfängt:
+Um ein Modul zur Selbstannahme zu bringen, verwende `import.meta.hot.accept` mit einem Callback, der das aktualisierte Modul empfängt:
 
 ```js
 export const count = 1
@@ -153,7 +153,7 @@ if (import.meta.hot) {
 
 ## `hot.prune(cb)`
 
-Registrieren Sie einen Callback, der aufgerufen wird, wenn das Modul nicht mehr auf der Seite importiert wird. Im Vergleich zu `hot.dispose` kann dies verwendet werden, wenn der Quellcode selbst auf Updates hin Seiten Effekte bereinigt und Sie nur bereinigen müssen, wenn er von der Seite entfernt wird. Vite verwendet dies derzeit für `.css`-Importe.
+Registriere einen Callback, der aufgerufen wird, wenn das Modul nicht mehr auf der Seite importiert wird. Im Vergleich zu `hot.dispose` kann dies verwendet werden, wenn der Quellcode selbst auf Updates hin Seiten Effekte bereinigt und du nur bereinigen musst, wenn er von der Seite entfernt wird. Vite verwendet dies derzeit für `.css`-Importe.
 
 ```js
 function setupOrReuseSideEffect() {}
@@ -185,19 +185,17 @@ import.meta.hot.data = { someValue: 'hello' }
 
 ## `hot.decline()`
 
-Dies ist derzeit ein Leerlauf und dient der Abwärtskompatibilität. Dies könnte sich in der Zukunft ändern, wenn es eine neue Verwendung dafür gibt. Um anzuzeigen, dass das Modul nicht für Hot-Updates geeignet ist, verwenden Sie `hot.invalidate()`.
+Dies ist derzeit ein Leerlauf und dient der Abwärtskompatibilität. Dies könnte sich in der Zukunft ändern, wenn es eine neue Verwendung dafür gibt. Um anzuzeigen, dass das Modul nicht für Hot-Updates geeignet ist, verwende `hot.invalidate()`.
 
 ## `hot.invalidate(message?: string)`
 
-Ein Modul, das Hot-Updates annimmt, kann während der Laufzeit feststellen, dass es ein HMR-Update nicht verarbeiten kann. Das Update muss also zwangsweise an die Importierenden weitergegeben werden
+Ein Modul, das Hot-Updates annimmt, kann während der Laufzeit feststellen, dass es ein HMR-Update nicht verarbeiten kann. Das Update muss also zwangsweise an die Importierenden weitergegeben werden. Durch den Aufruf von `import.meta.hot.invalidate()` wird der HMR-Server die Importierenden des Aufrufers ungültig machen, als ob der Aufrufer sich nicht selbst annehmen würde. Dies wird sowohl in der Browser-Konsole als auch in der Konsole protokolliert. Du kannst eine Nachricht übergeben, um den Kontext für die Ungültigmachung anzugeben.
 
-. Durch den Aufruf von `import.meta.hot.invalidate()` wird der HMR-Server die Importierenden des Aufrufers ungültig machen, als ob der Aufrufer sich nicht selbst annehmen würde. Dies wird sowohl in der Browser-Konsole als auch in der Konsole protokolliert. Sie können eine Nachricht übergeben, um den Kontext für die Ungültigmachung anzugeben.
-
-Beachten Sie, dass Sie `import.meta.hot.accept` immer aufrufen sollten, auch wenn Sie planen, sofort danach `invalidate` aufzurufen, da der HMR-Client sonst nicht auf zukünftige Änderungen am selbst annehmenden Modul hört. Um Ihre Absicht klar zu kommunizieren, empfehlen wir, `invalidate` innerhalb des `accept`-Callbacks wie folgt aufzurufen:
+Beachte, dass du `import.meta.hot.accept` immer aufrufen solltest, auch wenn du planst, sofort danach `invalidate` aufzurufen, da der HMR-Client sonst nicht auf zukünftige Änderungen am selbst annehmenden Modul hört. Um deine Absicht klar zu kommunizieren, empfehlen wir, `invalidate` innerhalb des `accept`-Callbacks wie folgt aufzurufen:
 
 ```js
 import.meta.hot.accept((module) => {
-  // Sie können die neue Modulinstanz verwenden, um zu entscheiden, ob Sie ungültig machen möchten.
+  // Du kannst die neue Modulinstanz verwenden, um zu entscheiden, ob du ungültig machen möchtest.
   if (cannotHandleUpdate(module)) {
     import.meta.hot.invalidate()
   }
@@ -206,7 +204,7 @@ import.meta.hot.accept((module) => {
 
 ## `hot.on(event, cb)`
 
-Lauschen Sie einem HMR-Ereignis.
+Lausche einem HMR-Ereignis.
 
 Folgende HMR-Ereignisse werden automatisch von Vite ausgelöst:
 
@@ -219,7 +217,7 @@ Folgende HMR-Ereignisse werden automatisch von Vite ausgelöst:
 - `'vite:ws:disconnect'` wenn die WebSocket-Verbindung verloren geht
 - `'vite:ws:connect'` wenn die WebSocket-Verbindung (wieder-)hergestellt wird
 
-Benutzerdefinierte HMR-Ereignisse können auch von Plugins gesendet werden. Weitere Informationen finden Sie unter [handleHotUpdate](./api-plugin#handlehotupdate).
+Benutzerdefinierte HMR-Ereignisse können auch von Plugins gesendet werden. Weitere Informationen findest du unter [handleHotUpdate](./api-plugin#handlehotupdate).
 
 ## `hot.off(event, cb)`
 
@@ -227,14 +225,14 @@ Remove callback from the event listeners.
 
 ## `hot.send(event, data)`
 
-Senden Sie benutzerdefinierte Ereignisse zurück an den Vite-Entwicklungsserver.
+Sende benutzerdefinierte Ereignisse zurück an den Vite-Entwicklungsserver.
 
 Wenn dies vor der Verbindung aufgerufen wird, wird die Daten zwischengespeichert und gesendet, sobald die Verbindung hergestellt ist.
 
-Weitere Informationen finden Sie unter [Kommunikation zwischen Client und Server](/guide/api-plugin.html#client-server-communication) inklusive eines Abschnitts für das [Typisieren von benutzerdefinierten Events](/guide/api-plugin.html#typescript-for-custom-events).
+Weitere Informationen findest du unter [Kommunikation zwischen Client und Server](/guide/api-plugin.html#client-server-communication) inklusive eines Abschnitts für das [Typisieren von benutzerdefinierten Events](/guide/api-plugin.html#typescript-for-custom-events).
 
 ## Weiteres wissenswertes
 
-Wenn Sie mehr über die Verwendung der HMR-API und ihre Funktionsweise erfahren möchten, finden Sie hier weitere Informationen. Sehen Sie sich diese Ressourcen an:
+Wenn du mehr über die Verwendung der HMR-API und ihre Funktionsweise erfahren möchtest, findest du hier weitere Informationen. Sieh dir diese Ressourcen an:
 
 - [Hot Module Replacement ist einfach](https://bjornlu.com/blog/hot-module-replacement-is-easy)

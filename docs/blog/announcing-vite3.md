@@ -27,7 +27,7 @@ head:
 
 # Vite 3.0 ist da!
 
-_23. Juli 2022_ - Schauen Sie sich die [Ankündigung von Vite 4.0](./announcing-vite4.md) an.
+_23. Juli 2022_ - Schau dir die [Ankündigung von Vite 4.0](./announcing-vite4.md) an.
 
 Im Februar letzten Jahres veröffentlichte [Evan You](https://twitter.com/youyuxi) Vite 2. Seitdem hat seine Verbreitung stetig zugenommen und erreicht mehr als 1 Million npm-Downloads pro Woche. Nach der Veröffentlichung bildete sich schnell ein weitläufiges Ökosystem. Vite treibt ein erneuertes Rennen um Innovationen in Web-Frameworks an. [Nuxt 3](https://v3.nuxtjs.org/) verwendet standardmäßig Vite. [SvelteKit](https://kit.svelte.dev/), [Astro](https://astro.build/), [Hydrogen](https://hydrogen.shopify.dev/) und [SolidStart](https://docs.solidjs.com/quick-start) wurden alle mit Vite erstellt. [Laravel hat sich nun entschieden, standardmäßig Vite zu verwenden](https://laravel.com/docs/9.x/vite). [Vite Ruby](https://vite-ruby.netlify.app/) zeigt, wie Vite die Entwicklererfahrung von Rails verbessern kann. [Vitest](https://vitest.dev) macht als Vite-native Alternative zu Jest Fortschritte. Vite steht hinter den neuen Komponententestfunktionen von [Cypress](https://docs.cypress.io/guides/component-testing/writing-your-first-component-test) und [Playwright](https://playwright.dev/docs/test-components), Storybook hat [Vite als offiziellen Builder](https://github.com/storybookjs/builder-vite). Und [die Liste geht weiter](https://patak.cat/vite/ecosystem.html). Die Betreuer dieser Projekte waren an der Verbesserung des Vite-Kerns beteiligt und arbeiteten eng mit dem Vite [Team](https://vite.dev/team) und anderen Beitragenden zusammen.
 
@@ -41,17 +41,17 @@ Schnellzugriffe:
 - [Migrationsleitfaden](https://v3.vite.dev/guide/migration.html)
 - [Änderungsprotokoll](https://github.com/vitejs/vite/blob/main/packages/vite/CHANGELOG.md#300-2022-07-13)
 
-Wenn Sie neu bei Vite sind, empfehlen wir Ihnen, den [Leitfaden "Warum Vite"](https://vite.dev/guide/why.html) zu lesen. Werfen Sie dann einen Blick auf den [Einstieg](https://vite.dev/guide/) und den [Funktionsleitfaden](https://vite.dev/guide/features), um zu sehen, was Vite von Anfang an bietet. Beiträge sind wie immer auf [GitHub](https://github.com/vitejs/vite) willkommen. Bisher haben mehr als [600 Mitwirkende](https://github.com/vitejs/vite/graphs/contributors) dazu beigetragen, Vite zu verbessern. Folgen Sie den Updates auf [Twitter](https://twitter.com/vite_js) oder nehmen Sie an Diskussionen mit anderen Vite-Nutzern auf unserem [Discord-Chat-Server](https://chat.vite.dev) teil.
+Wenn du neu bei Vite bist, empfehlen wir dir, den [Leitfaden "Warum Vite"](https://vite.dev/guide/why.html) zu lesen. Wirf dann einen Blick auf den [Einstieg](https://vite.dev/guide/) und den [Funktionsleitfaden](https://vite.dev/guide/features), um zu sehen, was Vite von Anfang an bietet. Beiträge sind wie immer auf [GitHub](https://github.com/vitejs/vite) willkommen. Bisher haben mehr als [600 Mitwirkende](https://github.com/vitejs/vite/graphs/contributors) dazu beigetragen, Vite zu verbessern. Folge den Updates auf [Twitter](https://twitter.com/vite_js) oder nimm an Diskussionen mit anderen Vite-Nutzern auf unserem [Discord-Chat-Server](https://chat.vite.dev) teil.
 
 ## Neue Dokumentation
 
-Gehen Sie zu [vite.dev](https://vite.dev), um die neuen V3-Dokumente zu genießen. Vite verwendet jetzt das neue Standardthema von [VitePress](https://vitepress.vuejs.org) mit einem atemberaubenden Dark Mode und anderen Funktionen.
+Geh zu [vite.dev](https://vite.dev), um die neuen V3-Dokumente zu genießen. Vite verwendet jetzt das neue Standardthema von [VitePress](https://vitepress.vuejs.org) mit einem atemberaubenden Dark Mode und anderen Funktionen.
 
 [![Titelseite der Vite-Dokumentation](../images/v3-docs.webp)](https://vite.dev)
 
 Mehrere Projekte im Ökosystem sind bereits auf sie umgestiegen (siehe [Vitest](https://vitest.dev), [vite-plugin-pwa](https://vite-plugin-pwa.netlify.app/) und [VitePress](https://vitepress.vuejs.org/) selbst).
 
-Wenn Sie auf die Vite-2-Dokumentation zugreifen müssen, bleibt sie unter [v2.vite.dev](https://v2.vite.dev) online verfügbar. Es gibt auch eine neue Unterdomäne [main.vite.dev](https://main.vite.dev), auf der jeder Commit im Hauptzweig von Vite automatisch bereitgestellt wird. Dies ist nützlich, wenn Sie Beta-Versionen testen oder zur Entwicklung des Kerns beitragen.
+Wenn du auf die Vite-2-Dokumentation zugreifen musst, bleibt sie unter [v2.vite.dev](https://v2.vite.dev) online verfügbar. Es gibt auch eine neue Unterdomäne [main.vite.dev](https://main.vite.dev), auf der jeder Commit im Hauptzweig von Vite automatisch bereitgestellt wird. Dies ist nützlich, wenn du Beta-Versionen testest oder zur Entwicklung des Kerns beiträgst.
 
 Es gibt jetzt auch eine offizielle spanische Übersetzung, die zu den bisherigen chinesischen und japanischen Übersetzungen hinzugefügt wurde:
 
@@ -61,7 +61,7 @@ Es gibt jetzt auch eine offizielle spanische Übersetzung, die zu den bisherigen
 
 ## Erstellung von Vite Startervorlagen
 
-Die [create-vite](/guide/#trying-vite-online)-Vorlagen sind ein großartiges Werkzeug, um Vite schnell mit Ihrem Lieblingsframework zu testen. In Vite 3 haben alle Vorlagen ein neues Thema im Einklang mit den neuen Dokumenten erhalten. Öffnen Sie sie online und beginnen Sie jetzt mit Vite 3 zu experimentieren:
+Die [create-vite](/guide/#trying-vite-online)-Vorlagen sind ein großartiges Werkzeug, um Vite schnell mit deinem Lieblingsframework zu testen. In Vite 3 haben alle Vorlagen ein neues Thema im Einklang mit den neuen Dokumenten erhalten. Öffne sie online und fang jetzt an, mit Vite 3 zu experimentieren:
 
 <div class="stackblitz-links">
 <a target="_blank" href="https://vite.new"><img width="75" height="75" src="../images/vite.svg" alt="Vite logo"></a>
@@ -114,7 +114,7 @@ Das Thema wird nun von allen Vorlagen gemeinsam genutzt. Dies sollte helfen, den
   <span style="color:green"><b>➜</b></span>  <span style="color:gray"><b>Network</b>: use --host to expose</span>
 </pre>
 
-Neben den ästhetischen Verbesserungen der CLI werden Sie feststellen, dass der Standardentwicklungsserverport jetzt 5173 und der Vorschau-Serverport 4173 ist. Diese Änderung stellt sicher, dass Vite keine Konflikte mit anderen Tools verursacht.
+Neben den ästhetischen Verbesserungen der CLI wirst du feststellen, dass der Standardentwicklungsserverport jetzt 5173 und der Vorschau-Serverport 4173 ist. Diese Änderung stellt sicher, dass Vite keine Konflikte mit anderen Tools verursacht.
 
 ### Verbesserte WebSocket-Verbindungstrategie
 
@@ -135,7 +135,7 @@ In Vite 2.9 wurden sowohl der Scanner als auch der Optimierer im Hintergrund aus
 
 ### import.meta.glob
 
-Die Unterstützung für `import.meta.glob` wurde neu geschrieben. Lesen Sie mehr über die neuen Funktionen in der [Glob Import Guide](/guide/features.html#glob-import):
+Die Unterstützung für `import.meta.glob` wurde neu geschrieben. Lies mehr über die neuen Funktionen im [Glob Import Guide](/guide/features.html#glob-import):
 
 [Mehrere Muster](/guide/features.html#multiple-patterns) können als Array übergeben werden
 
@@ -179,7 +179,7 @@ init().then((instance) => {
 })
 ```
 
-Erfahren Sie mehr im [WebAssembly-Guide](/guide/features.html#webassembly)
+Erfahre mehr im [WebAssembly-Guide](/guide/features.html#webassembly)
 
 ## Verbesserungen beim Erstellen
 
@@ -195,7 +195,7 @@ Vite 3 unterstützt jetzt eine relative Basis (mit `base: ''`) ordnungsgemäß, 
 
 ### Feinere Steuerung der Build-Asset-Pfade (experimentell)
 
-Es gibt andere Bereitstellungsszenarien, in denen dies nicht ausreicht. Wenn beispielsweise die generierten gehashten Assets auf einen anderen CDN als die öffentlichen Dateien bereitgestellt werden müssen, ist eine feinere Steuerung der Pfadgenerierung zur Build-Zeit erforderlich. Vite 3 bietet eine experimentelle API zur Modifizierung der erstellten Dateipfade. Weitere Informationen finden Sie unter [Erweiterte Basiseinstellungen erstellen](/guide/build.html#advanced-base-options).
+Es gibt andere Bereitstellungsszenarien, in denen dies nicht ausreicht. Wenn beispielsweise die generierten gehashten Assets auf ein anderes CDN als die öffentlichen Dateien bereitgestellt werden müssen, ist eine feinere Steuerung der Pfadgenerierung zur Build-Zeit erforderlich. Vite 3 bietet eine experimentelle API zur Modifizierung der erstellten Dateipfade. Weitere Informationen findest du unter [Erweiterte Basiseinstellungen erstellen](/guide/build.html#advanced-base-options).
 
 ### Esbuild-Abhängigkeitsoptimierung zur Build-Zeit (experimentell)
 
@@ -205,7 +205,7 @@ Da Rollup v3 in den nächsten Monaten veröffentlicht wird und wir einen weitere
 
 ### HMR Partial Accept (experimentell)
 
-Es gibt die Möglichkeit zur Aktivierung der [teilweisen HMR-Akzeptanz (HMR Partial Accept)](https://github.com/vitejs/vite/pull/7324). Diese Funktion könnte eine feinere HMR für Framework-Komponenten ermöglichen, die mehrere Bindungen im selben Modul exportieren. Weitere Informationen finden Sie in [der Diskussion zu diesem Vorschlag](https://github.com/vitejs/vite/discussions/7309).
+Es gibt die Möglichkeit zur Aktivierung der [teilweisen HMR-Akzeptanz (HMR Partial Accept)](https://github.com/vitejs/vite/pull/7324). Diese Funktion könnte eine feinere HMR für Framework-Komponenten ermöglichen, die mehrere Bindungen im selben Modul exportieren. Weitere Informationen findest du in [der Diskussion zu diesem Vorschlag](https://github.com/vitejs/vite/discussions/7309).
 
 ## Reduzierung der Bundle-Größe
 
@@ -217,7 +217,7 @@ Vite legt Wert auf den Veröffentlichungs- und Installations-Fußabdruck; eine s
 | Vite 3.0.0  |    3.05MB    |    17.8MB    |
 | Reduction   |     -30%     |     -7%      |
 
-Ein Teil dieser Reduzierung wurde durch die Möglichkeit erreicht, einige Abhängigkeiten, die die meisten Benutzer nicht benötigten, optional zu machen. Erstens wird [Terser](https://github.com/terser/terser) nicht mehr standardmäßig installiert. Diese Abhängigkeit war nicht mehr erforderlich, da wir bereits in Vite 2 esbuild als den Standard-Minifizierer für JS und CSS verwendet haben. Wenn Sie `build.minify: 'terser'` verwenden, müssen Sie es jetzt manuell installieren (`npm add -D terser`). Außerdem haben wir [node-forge](https://github.com/digitalbazaar/forge) aus dem Monorepo entfernt und Unterstützung für die automatische Generierung von HTTPS-Zertifikaten als neues Plugin hinzugefügt: [`@vitejs/plugin-basic-ssl`](https://v3.vite.dev/guide/migration.html#automatic-https-certificate-generation). Da diese Funktion nur nicht vertrauenswürdige Zertifikate erstellt, die nicht im lokalen Speicher abgelegt werden, rechtfertigte sie nicht die zusätzliche Größe.
+Ein Teil dieser Reduzierung wurde durch die Möglichkeit erreicht, einige Abhängigkeiten, die die meisten Benutzer nicht benötigten, optional zu machen. Erstens wird [Terser](https://github.com/terser/terser) nicht mehr standardmäßig installiert. Diese Abhängigkeit war nicht mehr erforderlich, da wir bereits in Vite 2 esbuild als den Standard-Minifizierer für JS und CSS verwendet haben. Wenn du `build.minify: 'terser'` verwendest, musst du es jetzt manuell installieren (`npm add -D terser`). Außerdem haben wir [node-forge](https://github.com/digitalbazaar/forge) aus dem Monorepo entfernt und Unterstützung für die automatische Generierung von HTTPS-Zertifikaten als neues Plugin hinzugefügt: [`@vitejs/plugin-basic-ssl`](https://v3.vite.dev/guide/migration.html#automatic-https-certificate-generation). Da diese Funktion nur nicht vertrauenswürdige Zertifikate erstellt, die nicht im lokalen Speicher abgelegt werden, rechtfertigte sie nicht die zusätzliche Größe.
 
 ## Fehlerbehebung
 
@@ -234,7 +234,7 @@ Eine Triagierungsmarathon wurde von [@bluwyoo](https://twitter.com/bluwyoo), [@s
 - Die Baseline für moderne Browser zielt jetzt auf Browser ab, die die [native ES-Module](https://caniuse.com/es6-module), [nativen ESM-Dynamic Import](https://caniuse.com/es6-module-dynamic-import) und [`import.meta`](https://caniuse.com/mdn-javascript_operators_import_meta)-Funktionen unterstützen.
 - Die Dateierweiterungen für JS in SSR (Server-Side Rendering) und Bibliotheksmodus verwenden jetzt eine gültige Erweiterung (`js`, `mjs` oder `cjs`) für Ausgabe-JS-Einträge und -Chunks basierend auf ihrem Format und dem Pakettyp.
 
-Erfahren Sie mehr im [Migrationsleitfaden](https://v3.vite.dev/guide/migration.html).
+Erfahre mehr im [Migrationsleitfaden](https://v3.vite.dev/guide/migration.html).
 
 ## Upgrades für Vite Core
 
@@ -273,4 +273,4 @@ In den kommenden Monaten werden wir sicherstellen, dass der Übergang für alle 
 
 Das Rollup-Team [arbeitet an seiner nächsten Hauptversion](https://twitter.com/lukastaegert/status/1544186847399743488), die in den kommenden Monaten veröffentlicht wird. Sobald das Rollup-Plugin-Ökosystem Zeit für Aktualisierungen hatte, werden wir mit einem neuen Vite-Hauptrelease nachziehen. Dies wird uns eine weitere Gelegenheit bieten, in diesem Jahr weitere bedeutende Änderungen einzuführen, mit denen wir einige der experimentellen Funktionen stabilisieren können, die in dieser Version eingeführt wurden.
 
-Wenn Sie daran interessiert sind, Vite zu verbessern, ist der beste Weg, sich zu beteiligen, die Unterstützung bei der Problemanalyse. Treten Sie unserem [Discord](https://chat.vite.dev) bei und suchen Sie den Kanal `#contributing`. Oder beteiligen Sie sich an unseren `#docs`, helfen Sie in `#help` anderen oder erstellen Sie Plugins. Wir stehen erst am Anfang. Es gibt viele offene Ideen, um die Entwicklererfahrung (DX) von Vite weiter zu verbessern.
+Wenn du daran interessiert bist, Vite zu verbessern, ist der beste Weg, sich zu beteiligen, die Unterstützung bei der Problemanalyse. Tritt unserem [Discord](https://chat.vite.dev) bei und such den Kanal `#contributing`. Oder beteilige dich an unseren `#docs`, hilf anderen in `#help` oder erstelle Plugins. Wir stehen erst am Anfang. Es gibt viele offene Ideen, um die Entwicklererfahrung (DX) von Vite weiter zu verbessern.

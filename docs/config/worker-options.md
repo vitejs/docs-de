@@ -13,7 +13,7 @@ Ausgabeformat für Worker-Bundle.
 
 - **Typ:** [`() => (Plugin | Plugin[])[]`](./shared-options#plugins)
 
-Vite-Plugins, die für die Worker-Bundles gelten. Beachten Sie, dass [config.plugins](./shared-options#plugins) nur für Worker in dev gilt, es sollte stattdessen hier für build konfiguriert werden.
+Vite-Plugins, die für die Worker-Bundles gelten. Beachte, dass [config.plugins](./shared-options#plugins) nur für Worker in dev gilt, es sollte stattdessen hier für build konfiguriert werden.
 Die Funktion sollte neue Plugin-Instanzen zurückgeben, wie sie in parallelen Rolldown-Worker-Builds verwendet werden. Daher wird die Änderung der `config.worker`-Optionen im `config`-Hook ignoriert.
 
 ## worker.rolldownOptions
@@ -27,4 +27,4 @@ Rolldown-Optionen für die Erstellung des Worker-Bundles.
 - **Typ:** `RolldownOptions`
 - **Veraltet**
 
-Diese Option ist ein Alias der `worker.rolldownOptions`-Option. Nutzen Sie stattdessen `worker.rolldownOptions`.
+Diese Option ist ein Alias der `worker.rolldownOptions`-Option. Nutze stattdessen `worker.rolldownOptions`.

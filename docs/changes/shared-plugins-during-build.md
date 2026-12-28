@@ -1,7 +1,7 @@
 # Gemeinsam genutzte Plugins während der Erstellung
 
 ::: tip Feedback
-Geben Sie uns Rückmeldungen in der ["Environment API Feedback"-Diskussion](https://github.com/vitejs/vite/discussions/16358)
+Gib uns Rückmeldungen in der ["Environment API Feedback"-Diskussion](https://github.com/vitejs/vite/discussions/16358)
 :::
 
 Siehe [Gemeinsam genutzte Plugins während der Erstellung](/guide/api-environment-plugins.md#shared-plugins-during-build).
@@ -9,7 +9,7 @@ Siehe [Gemeinsam genutzte Plugins während der Erstellung](/guide/api-environmen
 Betroffener Bereich: `Vite Plugin-Authoren`
 
 ::: warning Zukünftige Standardanpassungen
-`builder.sharedConfigBuild` wurde eingeführt in `v6.0`. Sie können den Wert auf `true` setzen, um zu prüfen wie Ihre Plugins mit einer gemeinsamen Konfiguration funktionieren. Wir suchen Feedback zur Änderung der Standardeinstellung in einer zukünftigen Hauptversion, sobald das Plugin-Ökosystem bereit ist.
+`builder.sharedConfigBuild` wurde eingeführt in `v6.0`. Du kannst den Wert auf `true` setzen, um zu prüfen, wie deine Plugins mit einer gemeinsamen Konfiguration funktionieren. Wir suchen Feedback zur Änderung der Standardeinstellung in einer zukünftigen Hauptversion, sobald das Plugin-Ökosystem bereit ist.
 :::
 
 ## Motivation

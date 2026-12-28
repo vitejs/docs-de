@@ -1,7 +1,7 @@
 # Environment API für Frameworks
 
 :::info Release-Kandidat
-Die Environment API ist allgemein in der Phase für einen Release-Kandidaten. Wir werden für Stabilität in den APIs zwischen den Hauptversionen sorgen, damit das Ökosystem damit experimentieren und darauf aufbauen kann. Beachten Sie trotzdessen, dass [einige spezifische APIs](/changes/#considering) weiterhin als experimentell betrachtet werden.
+Die Environment API ist allgemein in der Phase für einen Release-Kandidaten. Wir werden für Stabilität in den APIs zwischen den Hauptversionen sorgen, damit das Ökosystem damit experimentieren und darauf aufbauen kann. Beachte trotzdem, dass [einige spezifische APIs](/changes/#considering) weiterhin als experimentell betrachtet werden.
 
 Wir planen, diese neueren APIs (mit möglichen grundlegenden Änderungen) in einer zukünftigen Hauptversion zu stabilisieren, sobald nachgelagerte Projekte Zeit hatten, mit den neuen Funktionen zu experimentieren und sie zu validieren.
 
@@ -10,7 +10,7 @@ Ressourcen:
 - [Feedback-Diskussion](https://github.com/vitejs/vite/discussions/16358), wo wir Feedback zu den neuen APIs sammeln.
 - [Environment API PR](https://github.com/vitejs/vite/pull/16471), wo die neuen APIs implementiert und überprüft wurden.
 
-Bitte teilen Sie uns Ihr Feedback mit.
+Bitte teile uns dein Feedback mit.
 :::
 
 ## DevEnvironment Kommunikationsebenen
@@ -19,9 +19,9 @@ Da Umgebungen in verschiedenen Laufzeiten ausgeführt werden können, kann die K
 
 ### `RunnableDevEnvironment`
 
-`RunnableDevEnvironment` ist eine Umgebung, die beliebige JavaScript-Werte mit Ihrem Anwendungscode austauschen kann. Beim Importieren eines Moduls erhalten Sie dessen echte, lebendige Exporte (Funktionen, Klasseninstanzen und alle anderen Werte), sodass Frameworks ihre Server-Einstiegspunkte direkt ausführen können. Die implizite `ssr`-Umgebung und andere Nicht-Client-Umgebungen verwenden während der Entwicklung standardmäßig ein `RunnableDevEnvironment`. Den Zugriff auf den Runner können Sie mit der Funktion `isRunnableDevEnvironment` absichern.
+`RunnableDevEnvironment` ist eine Umgebung, die beliebige JavaScript-Werte mit deinem Anwendungscode austauschen kann. Beim Importieren eines Moduls erhältst du dessen echte, lebendige Exporte (Funktionen, Klasseninstanzen und alle anderen Werte), sodass Frameworks ihre Server-Einstiegspunkte direkt ausführen können. Die implizite `ssr`-Umgebung und andere Nicht-Client-Umgebungen verwenden während der Entwicklung standardmäßig ein `RunnableDevEnvironment`. Den Zugriff auf den Runner kannst du mit der Funktion `isRunnableDevEnvironment` absichern.
 
-Sein `runner` ist ein `ModuleRunner`. Über `runner.import(url)` importieren Sie Module: Damit wird ein Modul aus dem Vite-Modulgraphen abgerufen, transformiert und ausgewertet (die `url` akzeptiert einen Dateipfad, einen Serverpfad oder eine ID relativ zum Root), und Sie erhalten das instanziierte Modul mit voller HMR-Unterstützung zurück. Es ist der moderne Ersatz für `server.ssrLoadModule`, sodass Frameworks darauf migrieren können, um HMR für ihre SSR-Entwicklung zu aktivieren.
+Sein `runner` ist ein `ModuleRunner`. Über `runner.import(url)` importierst du Module: Damit wird ein Modul aus dem Vite-Modulgraphen abgerufen, transformiert und ausgewertet (die `url` akzeptiert einen Dateipfad, einen Serverpfad oder eine ID relativ zum Root), und du erhältst das instanziierte Modul mit voller HMR-Unterstützung zurück. Es ist der moderne Ersatz für `server.ssrLoadModule`, sodass Frameworks darauf migrieren können, um HMR für ihre SSR-Entwicklung zu aktivieren.
 
 :::info Warum beliebige Werte ausgetauscht werden können
 Ein `RunnableDevEnvironment` wertet Module in derselben Laufzeitumgebung wie der Vite-Server aus, sodass Werte prozessintern übergeben werden, statt serialisiert zu werden. Das unterscheidet es vom [`FetchableDevEnvironment`](#fetchabledevenvironment), das nur über serialisierte `Request`-/`Response`-Objekte per Fetch API kommunizieren kann. Daher setzt die Verwendung eines `RunnableDevEnvironment` voraus, dass die Laufzeitumgebung des Runners dieselbe ist wie die des Vite-Servers.
@@ -50,10 +50,10 @@ if (isRunnableDevEnvironment(server.environments.ssr)) {
 ```
 
 :::warning
-Der `Runner` wird faul ausgewertet, wenn das erste Mal auf ihn zugegriffen wird. Achten Sie darauf, dass Vite die Source-Map-Unterstützung aktiviert, wenn der `Runner` erstellt wird, indem Sie `process.setSourceMapsEnabled` aufrufen oder `Error.prepareStackTrace` überschreiben, wenn es nicht verfügbar ist.
+Der `Runner` wird faul ausgewertet, wenn das erste Mal auf ihn zugegriffen wird. Achte darauf, dass Vite die Source-Map-Unterstützung aktiviert, wenn der `Runner` erstellt wird, indem du `process.setSourceMapsEnabled` aufrufst oder `Error.prepareStackTrace` überschreibst, wenn es nicht verfügbar ist.
 :::
 
-Ausgehend von einem Vite-Server, der im Middleware-Modus konfiguriert ist, wie in der [SSR-Einrichtungsanleitung] (/guide/ssr#setting-up-the-dev-server) beschrieben, implementieren wir die SSR-Middleware mithilfe der Umgebungs-API. Beachten Sie, dass der Name nicht `ssr` lauten muss, weshalb wir den Namen `server` für dieses Beispiel gewählt haben. Die Fehlerbehandlung wird weggelassen.
+Ausgehend von einem Vite-Server, der im Middleware-Modus konfiguriert ist, wie in der [SSR-Einrichtungsanleitung](/guide/ssr#setting-up-the-dev-server) beschrieben, implementieren wir die SSR-Middleware mithilfe der Umgebungs-API. Beachte, dass der Name nicht `ssr` lauten muss, weshalb wir den Namen `server` für dieses Beispiel gewählt haben. Die Fehlerbehandlung wird weggelassen.
 
 ```js
 import fs from 'node:fs'
@@ -106,7 +106,7 @@ app.use('*', async (req, res, next) => {
 })
 ```
 
-Bei Verwendung von Umgebungen, die HMR unterstützen (wie z. B. `RunnableDevEnvironment`), sollten Sie für ein optimales Verhalten `import.meta.hot.accept()` in Ihre Server-Eingabedatei einfügen. Ohne diese Angabe führen Änderungen an Serverdateien dazu, dass der gesamte Servermodulgraph ungültig wird:
+Bei Verwendung von Umgebungen, die HMR unterstützen (wie z. B. `RunnableDevEnvironment`), solltest du für ein optimales Verhalten `import.meta.hot.accept()` in deine Server-Eingabedatei einfügen. Ohne diese Angabe führen Änderungen an Serverdateien dazu, dass der gesamte Servermodulgraph ungültig wird:
 
 ```js
 // src/entry-server.js
@@ -167,14 +167,14 @@ if (isFetchableDevEnvironment(server.environments.custom)) {
 :::warning
 Vite validiert die Eingabe und Ausgabe der `dispatchFetch`-Methode. Die Anfrage muss eine Instanz der globalen `Request`-Klasse sein und die Antwort muss eine Instanz der globalen `Response`-Klasse sein. Vite wirft einen Fehler vom Typ `TypeError`, wenn dies nicht der Fall ist.
 
-Beachten Sie, dass auch wenn `FetchableDevEnvironment` als Klasse implementiert ist, wird es vom Vite-Team als Implementationsdetail betrachtet und könnte sich jederzeit ändern.
+Beachte, dass `FetchableDevEnvironment` zwar als Klasse implementiert ist, aber vom Vite-Team als Implementationsdetail betrachtet wird und sich jederzeit ändern könnte.
 :::
 
 ### Rohes `DevEnvironment`
 
-Wenn die Umgebung keine `RunnableDevEnvironment`- oder `FetchableDevEnvironment`-Schnittstellen implementiert, dann müssen Sie die Kommunikation manuell anlegen.
+Wenn die Umgebung keine `RunnableDevEnvironment`- oder `FetchableDevEnvironment`-Schnittstellen implementiert, dann musst du die Kommunikation manuell anlegen.
 
-Wenn Ihr Code in der gleichen Laufzeit wie die Benutzermodule ausgeführt werden kann (d.h. er ist nicht auf Node.js-spezifische APIs angewiesen), können Sie ein virtuelles Modul verwenden. Bei diesem Ansatz entfällt die Notwendigkeit, auf den Wert vom Code aus über die APIs von Vite zuzugreifen.
+Wenn dein Code in der gleichen Laufzeit wie die Benutzermodule ausgeführt werden kann (d.h. er ist nicht auf Node.js-spezifische APIs angewiesen), kannst du ein virtuelles Modul verwenden. Bei diesem Ansatz entfällt die Notwendigkeit, auf den Wert vom Code aus über die APIs von Vite zuzugreifen.
 
 ```ts
 // code using the Vite's APIs
@@ -246,7 +246,7 @@ function vitePluginVirtualIndexHtml(): Plugin {
 }
 ```
 
-Wenn Ihr Code Node.js-APIs benötigt, können Sie `hot.send` verwenden, um mit dem Code zu kommunizieren, der die APIs von Vite aus den Benutzermodulen verwendet. Beachten Sie jedoch, dass dieser Ansatz nach dem Build-Prozess möglicherweise nicht mehr auf die gleiche Weise funktioniert.
+Wenn dein Code Node.js-APIs benötigt, kannst du `hot.send` verwenden, um mit dem Code zu kommunizieren, der die APIs von Vite aus den Benutzermodulen verwendet. Beachte jedoch, dass dieser Ansatz nach dem Build-Prozess möglicherweise nicht mehr auf die gleiche Weise funktioniert.
 
 ```ts
 // code using the Vite's APIs
@@ -367,7 +367,7 @@ export default defineConfig({
 
 ### Programmatisch bauen mit `createBuilder`
 
-Um einen App-Build aus Ihrem eigenen Code auszulösen, verwenden Sie `createBuilder` statt der eigenständigen Funktion `build`. `createBuilder` ist das Build-Zeit-Gegenstück zu `createServer`: Es löst die Konfiguration auf und gibt einen `ViteBuilder` zurück, dessen Methode `buildApp` jede konfigurierte Umgebung baut. Mit `builder.build(environment)` können Sie auch eine einzelne Umgebung bauen.
+Um einen App-Build aus deinem eigenen Code auszulösen, verwende `createBuilder` statt der eigenständigen Funktion `build`. `createBuilder` ist das Build-Zeit-Gegenstück zu `createServer`: Es löst die Konfiguration auf und gibt einen `ViteBuilder` zurück, dessen Methode `buildApp` jede konfigurierte Umgebung baut. Mit `builder.build(environment)` kannst du auch eine einzelne Umgebung bauen.
 
 ```js [build.js]
 import { createBuilder } from 'vite'

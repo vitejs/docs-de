@@ -32,7 +32,7 @@ import { createServer } from 'vite'
 ```
 
 :::tip HINWEIS
-Wenn Sie `createServer` und `build` im selben Node.js-Prozess verwenden, sind beide Funktionen auf `process.env.NODE_ENV` angewiesen, um ordnungsgemäß zu funktionieren, was auch von der `mode`-Konfigurationsoption abhängt. Um konflikte Verhalten zu verhindern, setzen Sie entweder `process.env.NODE_ENV` oder die `mode` der beiden APIs auf `development`. Andernfalls können Sie einen Kindprozess erstellen, um die APIs getrennt auszuführen.
+Wenn du `createServer` und `build` im selben Node.js-Prozess verwendest, sind beide Funktionen auf `process.env.NODE_ENV` angewiesen, um ordnungsgemäß zu funktionieren, was auch von der `mode`-Konfigurationsoption abhängt. Um widersprüchliches Verhalten zu verhindern, setze entweder `process.env.NODE_ENV` oder die `mode` der beiden APIs auf `development`. Andernfalls kannst du einen Kindprozess erstellen, um die APIs getrennt auszuführen.
 :::
 
 ::: tip HINWEIS
@@ -74,7 +74,7 @@ parentServer.use(vite.middlewares)
 
 Die Schnittstelle `InlineConfig` erweitert `UserConfig` um zusätzliche Eigenschaften:
 
-- `configFile`: legen Sie die zu verwendende Konfigurationsdatei fest. Wenn nicht gesetzt, versucht Vite, automatisch eine aus dem Projektstamm zu ermitteln. Setzen Sie dies auf `false`, um die automatische Auflösung zu deaktivieren.
+- `configFile`: lege die zu verwendende Konfigurationsdatei fest. Wenn nicht gesetzt, versucht Vite, automatisch eine aus dem Projektstamm zu ermitteln. Setze dies auf `false`, um die automatische Auflösung zu deaktivieren.
 
 ## `ResolvedConfig`
 
@@ -154,7 +154,7 @@ interface ViteDevServer {
    */
   ssrFixStacktrace(e: Error): void
   /**
-   * Löst HMR für ein Modul im Modulgraphen aus. Sie können die `server.moduleGraph`-API verwenden, um das neu zu ladende Modul abzurufen. Wenn `hmr` false ist, handelt es sich um einen No-Op.
+   * Löst HMR für ein Modul im Modulgraphen aus. Du kannst die `server.moduleGraph`-API verwenden, um das neu zu ladende Modul abzurufen. Wenn `hmr` false ist, handelt es sich um einen No-Op.
    */
   reloadModule(module: ModuleNode): Promise<void>
   /**
@@ -310,15 +310,15 @@ function mergeConfig(
 ): Record<string, any>
 ```
 
-Vereinigt tief zwei Vite-Konfigurationen. `isRoot` repräsentiert die Ebene innerhalb der Vite-Konfiguration, die zusammengeführt wird. Legen Sie es beispielsweise auf `false`, wenn Sie zwei `build`-Optionen zusammenführen.
+Vereinigt tief zwei Vite-Konfigurationen. `isRoot` repräsentiert die Ebene innerhalb der Vite-Konfiguration, die zusammengeführt wird. Setze es beispielsweise auf `false`, wenn du zwei `build`-Optionen zusammenführst.
 
-Beachten Sie, dass `null`- und `undefined`-Werte in `overrides` übersprungen und nicht zusammengeführt werden. Wenn Sie einen Wert aus `defaults` explizit entfernen müssen, ändern Sie das Ergebnis von `mergeConfig` direkt.
+Beachte, dass `null`- und `undefined`-Werte in `overrides` übersprungen und nicht zusammengeführt werden. Wenn du einen Wert aus `defaults` explizit entfernen musst, ändere das Ergebnis von `mergeConfig` direkt.
 
 
 :::tip HINWEIS
-`mergeConfig` akzeptiert nur Konfigurationen in Objektform. Wenn Sie eine Konfiguration in Rückrufform haben, sollten Sie sie aufrufen, bevor Sie sie an `mergeConfig` übergeben.
+`mergeConfig` akzeptiert nur Konfigurationen in Objektform. Wenn du eine Konfiguration in Rückrufform hast, solltest du sie aufrufen, bevor du sie an `mergeConfig` übergibst.
 
-Sie können den `defineConfig`-Helfer verwenden, um eine Konfiguration in Rückrufform mit einer anderen Konfiguration zu vereinigen:
+Du kannst den `defineConfig`-Helfer verwenden, um eine Konfiguration in Rückrufform mit einer anderen Konfiguration zu vereinigen:
 
 ```ts
 export default defineConfig((configEnv) =>
@@ -389,7 +389,7 @@ async function transformWithOxc(
 ): Promise<Omit<OxcTransformResult, 'errors'> & { warnings: string[] }>
 ```
 
-Transformieren Sie JavaScript oder TypeScript mit [Oxc Transformer](https://oxc.rs/docs/guide/usage/transformer). Nützlich für Plugins, die eine Anpassung an die interne Oxc-Transformation von Vite bevorzugen.
+Transformiere JavaScript oder TypeScript mit [Oxc Transformer](https://oxc.rs/docs/guide/usage/transformer). Nützlich für Plugins, die eine Anpassung an die interne Oxc-Transformation von Vite bevorzugen.
 
 ## `transformWithEsbuild`
 
@@ -406,7 +406,7 @@ async function transformWithEsbuild(
 
 Transformiert JavaScript oder TypeScript mit Esbuild. Nützlich für Plugins, die die interne Esbuild-Transformation von Vite bevorzugen.
 
-**Veraltet:** Nitzen Sie `transformWithOxc` stattdessen.
+**Veraltet:** Nutze stattdessen `transformWithOxc`.
 
 ## `loadConfigFromFile`
 
@@ -453,7 +453,7 @@ Verarbeitet `.css`, `.scss`, `.sass`, `.less`, `.styl` und `.stylus` Dateien zu 
 
 Der verwendete Präprozessor wird aus der Erweiterung „Dateiname“ abgeleitet. Wenn der `Dateiname` mit `.module.{ext}` endet, wird er als [CSS-Modul](https://github.com/css-modules/css-modules) abgeleitet und das zurückgegebene Ergebnis enthält ein `modules`-Objekt, das die ursprünglichen Klassennamen auf die transformierten abbildet.
 
-Beachten Sie, dass die Vorverarbeitung keine URLs in `url()` oder `image-set()` auflöst.
+Beachte, dass die Vorverarbeitung keine URLs in `url()` oder `image-set()` auflöst.
 
 ## `version`
 

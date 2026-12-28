@@ -4,7 +4,7 @@ Mit der wachsenden Größe und Komplexität von Webanwendungen konnten die Tools
 
 Vite wurde geschaffen, um genau das zu lösen. Statt bestehende Ansätze schrittweise zu verbessern, hat Vite neu gedacht, wie Code während der Entwicklung ausgeliefert werden sollte. Seitdem hat sich Vite über mehrere Major-Versionen weiterentwickelt und sich jedes Mal an neue Möglichkeiten im Ökosystem angepasst: von der Nutzung nativer ES-Module im Browser bis hin zu einer vollständig in Rust geschriebenen Toolchain.
 
-Heute bildet Vite die Grundlage vieler Frameworks und Tools. Die Architektur ist darauf ausgelegt, sich mit der Webplattform weiterzuentwickeln, statt sich auf einen einzelnen Ansatz festzulegen. So ist Vite ein Fundament, auf das Sie langfristig bauen können.
+Heute bildet Vite die Grundlage vieler Frameworks und Tools. Die Architektur ist darauf ausgelegt, sich mit der Webplattform weiterzuentwickeln, statt sich auf einen einzelnen Ansatz festzulegen. So ist Vite ein Fundament, auf das du langfristig bauen kannst.
 
 ## Die Ursprünge
 
@@ -13,7 +13,7 @@ Als Vite entstand, hatten Browser gerade breite Unterstützung für [ES-Module](
 Vite wählte einen anderen Ansatz und teilte die Arbeit in zwei Teile:
 
 - **Abhängigkeiten** (Bibliotheken, die sich selten ändern) werden einmalig mit schnellen nativen Tools [vorgebündelt](./dep-pre-bundling.md) und stehen so sofort bereit.
-- **Quellcode** (Ihr Anwendungscode, der sich häufig ändert) wird bei Bedarf über natives ESM ausgeliefert. Der Browser lädt nur, was er für die aktuelle Seite braucht, und Vite transformiert jede Datei erst, wenn sie angefordert wird.
+- **Quellcode** (dein Anwendungscode, der sich häufig ändert) wird bei Bedarf über natives ESM ausgeliefert. Der Browser lädt nur, was er für die aktuelle Seite braucht, und Vite transformiert jede Datei erst, wenn sie angefordert wird.
 
 Dadurch startete der Entwicklungsserver nahezu sofort – unabhängig von der Größe der Anwendung. Wurde eine Datei bearbeitet, aktualisierte Vite per [Hot Module Replacement](./features.md#hot-module-replacement) (HMR) über natives ESM genau dieses Modul im Browser, ohne die Seite komplett neu zu laden oder auf einen Rebuild zu warten.
 

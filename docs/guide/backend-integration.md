@@ -1,12 +1,12 @@
 # Backend-Integration
 
 ::: tip HINWEIS
-Wenn Sie die HTML-Dateien mit einem traditionellen Backend (z. B. Rails, Laravel) bereitstellen und gleichzeitig Vite zur Bereitstellung von Assets verwenden möchten, überprüfen Sie vorhandene Integrationen in [Awesome Vite](https://github.com/vitejs/awesome-vite#integrations-with-backends).
+Wenn du die HTML-Dateien mit einem traditionellen Backend (z. B. Rails, Laravel) bereitstellen und gleichzeitig Vite zur Bereitstellung von Assets verwenden möchtest, überprüfe vorhandene Integrationen in [Awesome Vite](https://github.com/vitejs/awesome-vite#integrations-with-backends).
 
-Wenn Sie eine benutzerdefinierte Integration benötigen, können Sie den Schritten in dieser Anleitung folgen, um sie manuell zu konfigurieren.
+Wenn du eine benutzerdefinierte Integration benötigst, kannst du den Schritten in dieser Anleitung folgen, um sie manuell zu konfigurieren.
 :::
 
-1. In Ihrer Vite-Konfiguration konfigurieren Sie den Einstiegspunkt und aktivieren das Build-Manifest:
+1. Konfiguriere in deiner Vite-Konfiguration den Einstiegspunkt und aktiviere das Build-Manifest:
 
    ```js twoslash [vite.config.js]
    import { defineConfig } from 'vite'
@@ -16,7 +16,7 @@ Wenn Sie eine benutzerdefinierte Integration benötigen, können Sie den Schritt
       input: '/path/to/main.js',
       server: {
         cors: {
-          // der Ursprung, auf welchen Sie mit dem Browser zugreifen
+          // der Ursprung, auf welchen du mit dem Browser zugreifst
           origin: 'http://my-backend.example.com',
         },
       },
@@ -27,14 +27,14 @@ Wenn Sie eine benutzerdefinierte Integration benötigen, können Sie den Schritt
    })
    ```
 
-   Wenn Sie das [Module-Preload-Polyfill](/config/build-options.md#build-modulepreload) nicht deaktiviert haben, müssen Sie auch das Polyfill in Ihrem Einstiegspunkt importieren:
+   Wenn du das [Module-Preload-Polyfill](/config/build-options.md#build-modulepreload) nicht deaktiviert hast, musst du auch das Polyfill in deinem Einstiegspunkt importieren:
 
    ```js
-   // am Anfang Ihres Anwendungseinstiegspunkts
+   // am Anfang deines Anwendungseinstiegspunkts
    import 'vite/modulepreload-polyfill'
    ```
 
-2. Für die Entwicklung fügen Sie Folgendes in das HTML-Template Ihres Servers ein (ersetzen Sie `http://localhost:5173` durch die lokale URL, unter der Vite ausgeführt wird):
+2. Füge für die Entwicklung Folgendes in das HTML-Template deines Servers ein (ersetze `http://localhost:5173` durch die lokale URL, unter der Vite ausgeführt wird):
 
    ```html
    <!-- wenn Entwicklung -->
@@ -42,13 +42,13 @@ Wenn Sie eine benutzerdefinierte Integration benötigen, können Sie den Schritt
    <script type="module" src="http://localhost:5173/main.js"></script>
    ```
 
-   Um Assets ordnungsgemäß bereitzustellen, haben Sie zwei Optionen:
-   - Stellen Sie sicher, dass der Server so konfiguriert ist, dass er Anfragen nach statischen Assets an den Vite-Server weiterleitet.
-   - Legen Sie [`server.origin`](/config/server-options.md#server-origin) fest, damit generierte Asset-URLs mithilfe der URL des Backend-Servers anstelle eines relativen Pfads aufgelöst werden.
+   Um Assets ordnungsgemäß bereitzustellen, hast du zwei Optionen:
+   - Stell sicher, dass der Server so konfiguriert ist, dass er Anfragen nach statischen Assets an den Vite-Server weiterleitet.
+   - Leg [`server.origin`](/config/server-options.md#server-origin) fest, damit generierte Asset-URLs mithilfe der URL des Backend-Servers anstelle eines relativen Pfads aufgelöst werden.
 
    Dies ist erforderlich, damit Assets wie Bilder ordnungsgemäß geladen werden.
 
-   Beachten Sie, dass Sie, wenn Sie React mit `@vitejs/plugin-react` verwenden, dies auch vor den oben genannten Skripten hinzufügen müssen, da das Plugin nicht in der Lage ist, den von Ihnen bereitgestellten HTML-Code zu ändern (ersetzen Sie `http://localhost:5173` durch die lokale URL, unter der Vite ausgeführt wird):
+   Beachte, dass du, wenn du React mit `@vitejs/plugin-react` verwendest, dies auch vor den oben genannten Skripten hinzufügen musst, da das Plugin nicht in der Lage ist, den von dir bereitgestellten HTML-Code zu ändern (ersetze `http://localhost:5173` durch die lokale URL, unter der Vite ausgeführt wird):
 
    ```html
    <script type="module">
@@ -102,7 +102,7 @@ Wenn Sie eine benutzerdefinierte Integration benötigen, können Sie den Schritt
   }
   ```
 
-  Das Manifest verknüpft Quelldateien zu Ihren jeweiligen Build-Ausgaben und Abhängigkeiten:
+  Das Manifest verknüpft Quelldateien zu ihren jeweiligen Build-Ausgaben und Abhängigkeiten:
 
   ```dot
   digraph manifest {
@@ -195,10 +195,10 @@ Wenn Sie eine benutzerdefinierte Integration benötigen, können Sie den Schritt
 
    JS-Chunks (Chunks die keine Assets oder CSS sind) werden Informationen über ihre statischen und dynamischen Importe enthalten (beides sind Schlüssel die den entsprechenden Chunk im Manifest abbilden). Chunks listen zudem ihre entsprechenden CSS und Assets auf, sofern vorhanden.
 
-4. Sie können diese Datei zum Rendern von Links oder zum Vorladen von Direktiven mit gehashten Dateinamen verwenden.
+4. Du kannst diese Datei zum Rendern von Links oder zum Vorladen von Direktiven mit gehashten Dateinamen verwenden.
 
    Hier ist ein Beispiel für eine HTML-Vorlage, die die richtigen Links wiedergibt. Die Syntax hier dient nur zur
-   Erläuterung, ersetzen Sie sie durch Ihre Server-Vorlagensprache. Die Funktion `importedChunks` dient der Veranschaulichung und wird nicht von Vite selbst bereitgestellt.
+   Erläuterung, ersetze sie durch deine Server-Vorlagensprache. Die Funktion `importedChunks` dient der Veranschaulichung und wird nicht von Vite selbst bereitgestellt.
 
    ```html
    <!-- if production -->
@@ -217,7 +217,7 @@ Wenn Sie eine benutzerdefinierte Integration benötigen, können Sie den Schritt
    ```
 
 Insbesondere sollte ein Backend, das HTML generiert, die folgenden Tags enthalten, wenn eine Manifestdatei
-und ein Einstiegspunkt vorhanden sind. Beachten Sie, dass das Befolgen dieser Reihenfolge für beste Performanz empfohlen ist:
+und ein Einstiegspunkt vorhanden sind. Beachte, dass das Befolgen dieser Reihenfolge für beste Performanz empfohlen ist:
 1. Ein `<link rel="stylesheet">`-Tag für jede Datei in der `css`-Liste des Einstiegspunkt-Chunks (falls vorhanden)
 2. Rekursives Verfolgen aller Blöcke in der `imports`-Liste des Einstiegspunkts und Einfügen eines
   `<link rel="stylesheet">`-Tags für jede CSS-Datei der `css`-Liste jedes importierten Blocks (falls vorhanden).
@@ -247,7 +247,7 @@ Während für den Einstiegspunkt `views/bar.js` Folgendes enthalten sein sollte:
 
 ::: details Pseudo-Implementierung von `importedChunks`
 Ein Beispiel für eine Pseudo-Implementierung von `importedChunks` in TypeScript (dies muss
-an Ihre Programmier- und Templatesprache angepasst werden):
+an deine Programmier- und Templatesprache angepasst werden):
 
 ```ts
 import type { Manifest, ManifestChunk } from 'vite'
@@ -282,7 +282,7 @@ export default function importedChunks(
 
    :::info Unterstützung für Chunk-Import-Maps (experimentell)
 
-   Wenn Sie die experimentelle Option [`build.chunkImportMap`](/config/build-options#build-chunkimportmap) verwenden, müssen Sie außerdem die Import Map in das HTML einfügen.
+   Wenn du die experimentelle Option [`build.chunkImportMap`](/config/build-options#build-chunkimportmap) verwendest, musst du außerdem die Import Map in das HTML einfügen.
 
-   Die Import Map wird als `importmap.json` im Ausgabeverzeichnis ausgegeben. Stellen Sie sicher, dass das Tag `<script type="importmap">` vor allen `<script type="module">`-Tags oder `<link rel="modulepreload">`-Tags eingefügt wird.
+   Die Import Map wird als `importmap.json` im Ausgabeverzeichnis ausgegeben. Stell sicher, dass das Tag `<script type="importmap">` vor allen `<script type="module">`-Tags oder `<link rel="modulepreload">`-Tags eingefügt wird.
    :::

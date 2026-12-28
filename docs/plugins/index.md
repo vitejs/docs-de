@@ -1,10 +1,10 @@
 # Plugins
 
 :::tip HINWEIS
-Vite zielt darauf ab, Out-of-the-Box-Unterstützung für gängige Webentwicklungsmuster zu bieten. Bevor Sie nach einem Vite- oder kompatiblen Rollup-Plugin suchen, sollten Sie sich die [Anleitung der Funktionen](../guide/features.md) ansehen. Viele der Fälle, in denen ein Plugin für ein Rollup-Projekt benötigt wird, sind bereits in Vite abgedeckt.
+Vite zielt darauf ab, Out-of-the-Box-Unterstützung für gängige Webentwicklungsmuster zu bieten. Bevor du nach einem Vite- oder kompatiblen Rollup-Plugin suchst, solltest du dir die [Anleitung der Funktionen](../guide/features.md) ansehen. Viele der Fälle, in denen ein Plugin für ein Rollup-Projekt benötigt wird, sind bereits in Vite abgedeckt.
 :::
 
-Unter [Plugins verwenden](../guide/using-plugins) finden Sie Informationen über die Verwendung von Plugins.
+Unter [Plugins verwenden](../guide/using-plugins) findest du Informationen über die Verwendung von Plugins.
 
 ## Offizielle Plugins
 
@@ -30,13 +30,13 @@ Ersetzt Oxc während der Entwicklung durch [SWC](https://swc.rs/), um SWC-Plugin
 
 ### [@vitejs/plugin-rsc](https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-rsc)
 
-Vite unterstützt [React Server Components (RSC)](https://react.dev/reference/rsc/server-components) durch das Plugin. Es nutzt die [Environment API](/guide/api-environment), um low-level Primitive bereitzustellen, die React Frameworks zur Integration von RSC-Funktionen nutzen können. Sie können eine minimale, alleinstehende RSC-Anwendung mit folgendem Code ausprobieren:
+Vite unterstützt [React Server Components (RSC)](https://react.dev/reference/rsc/server-components) durch das Plugin. Es nutzt die [Environment API](/guide/api-environment), um low-level Primitive bereitzustellen, die React Frameworks zur Integration von RSC-Funktionen nutzen können. Du kannst eine minimale, alleinstehende RSC-Anwendung mit folgendem Code ausprobieren:
 
 ```bash
 npm create vite@latest -- --template rsc
 ```
 
-Lesen Sie die [Plugindokumentation](https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-rsc), um mehr zu erfahren.
+Lies die [Plugindokumentation](https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-rsc), um mehr zu erfahren.
 
 ### [@vitejs/plugin-legacy](https://github.com/vitejs/vite/tree/main/packages/plugin-legacy)
 
@@ -44,14 +44,14 @@ Bietet Unterstützung für Legacy-Browser für den produktiven Build.
 
 ## Plugins der Community
 
-Schauen Sie sich die [Vite Plugin Registry](https://registry.vite.dev/plugins) an, um eine Liste von Plugins zu erhalten, die auf NPM veröffentlicht wurden.
+Schau dir die [Vite Plugin Registry](https://registry.vite.dev/plugins) an, um eine Liste von Plugins zu erhalten, die auf NPM veröffentlicht wurden.
 
 ## Eingebaute Rolldown-Plugins
 
 Vite nutzt intern [Rolldown](https://rolldown.rs/) und es stellt einige eingebaute Plugins für gängige Anwendungsfälle bereit.
 
-Lesen Sie den [Abschnitt für eingebaute Rolldown-Plugins](https://rolldown.rs/builtin-plugins/) für mehr Informationen.
+Lies den [Abschnitt für eingebaute Rolldown-Plugins](https://rolldown.rs/builtin-plugins/) für mehr Informationen.
 
 ## Rolldown / Rollup Plugins
 
-[Vite-Plugins](../guide/api-plugin) sind eine Erweiterung der Plugin-Schnittstelle von Rollup. Weitere Informationen finden Sie im Abschnitt [Rollup-Plugin-Kompatibilität](../guide/api-plugin#rolldown-plugin-compatibility).
+[Vite-Plugins](../guide/api-plugin) sind eine Erweiterung der Plugin-Schnittstelle von Rollup. Weitere Informationen findest du im Abschnitt [Rollup-Plugin-Kompatibilität](../guide/api-plugin#rolldown-plugin-compatibility).

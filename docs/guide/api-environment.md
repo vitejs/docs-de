@@ -1,7 +1,7 @@
 # Environment API
 
 :::info Release-Kandidat
-Die Environment API ist allgemein in der Phase für einen Release-Kandidaten. Wir werden für Stabilität in den APIs zwischen den Hauptversionen sorgen, damit das Ökosystem damit experimentieren und darauf aufbauen kann. Beachten Sie trotzdessen, dass [einige spezifische APIs](/changes/#considering) weiterhin als experimentell betrachtet werden.
+Die Environment API ist allgemein in der Phase für einen Release-Kandidaten. Wir werden für Stabilität in den APIs zwischen den Hauptversionen sorgen, damit das Ökosystem damit experimentieren und darauf aufbauen kann. Beachte trotzdem, dass [einige spezifische APIs](/changes/#considering) weiterhin als experimentell betrachtet werden.
 
 Wir planen, diese neueren APIs (mit möglichen grundlegenden Änderungen) in einer zukünftigen Hauptversion zu stabilisieren, sobald nachgelagerte Projekte Zeit hatten, mit den neuen Funktionen zu experimentieren und sie zu validieren.
 
@@ -10,7 +10,7 @@ Ressourcen:
 - [Feedback-Diskussion](https://github.com/vitejs/vite/discussions/16358), in der wir Feedback zu den neuen APIs sammeln.
 - [Umgebungs-API PR](https://github.com/vitejs/vite/pull/16471), wo die neue API implementiert und überprüft wurde.
 
-Bitte teilen Sie uns Ihr Feedback mit.
+Bitte teile uns dein Feedback mit.
 :::
 
 ## Formalisierung von Umgebungen
@@ -94,7 +94,7 @@ interface UserConfig extends EnvironmentOptions {
 }
 ```
 
-Beachten Sie, dass die Top-Level-Eigenschaft `ssr` veraltet sein wird, sobald die Environment-API stabil ist. Diese Option hat dieselbe Funktion wie `environments`, gilt jedoch für die Standardumgebung `ssr` und erlaubt nur die Konfiguration einer kleinen Auswahl an Optionen.
+Beachte, dass die Top-Level-Eigenschaft `ssr` veraltet sein wird, sobald die Environment-API stabil ist. Diese Option hat dieselbe Funktion wie `environments`, gilt jedoch für die Standardumgebung `ssr` und erlaubt nur die Konfiguration einer kleinen Auswahl an Optionen.
 
 ## Benutzerdefinierte Umgebungsinstanzen
 
@@ -125,7 +125,7 @@ Die aktuelle Vite-Server-API ist noch nicht veraltet und abwärtskompatibel mit 
 
 Die `server.moduleGraph` gibt eine gemischte Ansicht der Client- und SSR-Modulgraphen zurück. Abwärtskompatible gemischte Modulknoten werden von allen ihren Methoden zurückgegeben. Das gleiche Schema wird für die Modulknoten verwendet, die an `handleHotUpdate` übergeben werden.
 
-Wir empfehlen noch nicht, zur Environment-API zu wechseln. Wir streben an, dass ein Großteil der Nutzerbasis Vite 6 übernimmt, damit Plugins nicht zwei Versionen pflegen müssen. Informationen zu zukünftigen Veraltungen und Upgrade-Pfaden finden Sie im Abschnitt „Zukünftige grundlegende Änderungen“:
+Wir empfehlen noch nicht, zur Environment-API zu wechseln. Wir streben an, dass ein Großteil der Nutzerbasis Vite 6 übernimmt, damit Plugins nicht zwei Versionen pflegen müssen. Informationen zu zukünftigen Veraltungen und Upgrade-Pfaden findest du im Abschnitt „Zukünftige grundlegende Änderungen“:
 
 - [`this.environment` in Hooks](/changes/this-environment-in-hooks)
 - [HMR `hotUpdate`-Plugin-Hook](/changes/hotupdate-hook)
@@ -137,8 +137,8 @@ Wir empfehlen noch nicht, zur Environment-API zu wechseln. Wir streben an, dass 
 
 Dieser Leitfaden vermittelt Endbenutzern grundlegende Konzepte zu Umgebungen.
 
-Plugin-Autoren steht eine konsistentere API zur Verfügung, um mit der aktuellen Umgebungskonfiguration zu interagieren. Wenn Sie auf Vite aufbauen, beschreibt der Leitfaden [Environment API Plugins Guide](./api-environment-plugins.md) die Art und Weise, wie erweiterte Plugin-APIs zur Unterstützung mehrerer benutzerdefinierter Umgebungen verfügbar sind.
+Plugin-Autoren steht eine konsistentere API zur Verfügung, um mit der aktuellen Umgebungskonfiguration zu interagieren. Wenn du auf Vite aufbaust, beschreibt der Leitfaden [Environment API Plugins Guide](./api-environment-plugins.md) die Art und Weise, wie erweiterte Plugin-APIs zur Unterstützung mehrerer benutzerdefinierter Umgebungen verfügbar sind.
 
-Frameworks können entscheiden, Umgebungen auf verschiedenen Ebenen offenzulegen. Wenn Sie Framework-Autor sind, lesen Sie weiter im [Leitfaden zu Environment-API-Frameworks](./api-environment-frameworks), um mehr über die programmatische Seite der Environment-API zu erfahren.
+Frameworks können entscheiden, Umgebungen auf verschiedenen Ebenen offenzulegen. Wenn du Framework-Autor bist, lies weiter im [Leitfaden zu Environment-API-Frameworks](./api-environment-frameworks), um mehr über die programmatische Seite der Environment-API zu erfahren.
 
 Für Laufzeitanbieter erklärt der [Leitfaden zu Environment-API-Laufzeiten](./api-environment-runtimes.md), wie benutzerdefinierte Umgebungen angeboten werden können, die von Frameworks und Benutzern genutzt werden können.

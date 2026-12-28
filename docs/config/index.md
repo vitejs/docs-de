@@ -4,7 +4,7 @@ title: Vite konfigurieren
 
 # Vite konfigurieren
 
-Wenn Sie `vite` von der Kommandozeile aus starten, wird Vite automatisch versuchen, eine Konfigurationsdatei namens `vite.config.js` im [Projektstamm](/guide/#index-html-and-project-root) aufzulösen (andere JS- und TS-Erweiterungen werden ebenfalls unterstützt).
+Wenn du `vite` von der Kommandozeile aus startest, wird Vite automatisch versuchen, eine Konfigurationsdatei namens `vite.config.js` im [Projektstamm](/guide/#index-html-and-project-root) aufzulösen (andere JS- und TS-Erweiterungen werden ebenfalls unterstützt).
 
 Die einfachste Konfigurationsdatei sieht wie folgt aus:
 
@@ -16,21 +16,21 @@ export default {
 
 Anmerkung: Um die ES-Module-Syntax in der Konfigurationsdatei zu verwenden, muss sie sich in einer Datei befinden, die Node.js als ESM erkennt, z. B. `.mjs` oder `.js` mit `"type": "module"` in der nächstgelegenen `package.json`.
 
-Sie können auch explizit eine Konfigurationsdatei angeben, die mit der CLI-Option `--config` verwendet wird (aufgelöst relativ zu `cwd`):
+Du kannst auch explizit eine Konfigurationsdatei angeben, die mit der CLI-Option `--config` verwendet wird (aufgelöst relativ zu `cwd`):
 
 ```bash
 vite --config my-config.js
 ```
 
-<ScrimbaLink href="https://scrimba.com/intro-to-vite-c03p6pbbdq/~05jg?via=vite" title="Vite konfigurieren">Sehen Sie sich eine interaktive Lektion auf Scrimba an</ScrimbaLink>
+<ScrimbaLink href="https://scrimba.com/intro-to-vite-c03p6pbbdq/~05jg?via=vite" title="Vite konfigurieren">Sieh dir eine interaktive Lektion auf Scrimba an</ScrimbaLink>
 
 ::: tip Laden der Konfiguration
-Standardmäßig nutzt Vite [Rolldown](https://rolldown.rs/), um die Konfiguration in einer temporären Datei zu bündeln und zu laden. Wenn Sie eine Umgebung mit TypeScript-Support nutzen (z. B. Node 22.18+) oder nur schlichtes JavaScript verwenden, können Sie die Option `--configLoader native` angeben, um die native Laufzeitumgebung zum Laden der Konfiguration zu verwenden. `configLoader: 'native'` soll in einer zukünftigen Major-Version zum Standard werden.
+Standardmäßig nutzt Vite [Rolldown](https://rolldown.rs/), um die Konfiguration in einer temporären Datei zu bündeln und zu laden. Wenn du eine Umgebung mit TypeScript-Support nutzt (z. B. Node 22.18+) oder nur schlichtes JavaScript verwendest, kannst du die Option `--configLoader native` angeben, um die native Laufzeitumgebung zum Laden der Konfiguration zu verwenden. `configLoader: 'native'` soll in einer zukünftigen Major-Version zum Standard werden.
 :::
 
 ## Intellisense-Konfiguration
 
-Da Vite mit TypeScript-Typisierungen ausgeliefert wird, können Sie die Intellisense Ihrer IDE mit JSDoc-Typ-Hinweisen nutzen:
+Da Vite mit TypeScript-Typisierungen ausgeliefert wird, kannst du die Intellisense deiner IDE mit JSDoc-Typ-Hinweisen nutzen:
 
 ```js
 /** @type {import('vite').UserConfig} */
@@ -39,7 +39,7 @@ export default {
 }
 ```
 
-Alternativ können Sie die Hilfe `defineConfig` verwenden, die Intellisense ohne die Notwendigkeit von JSDoc-Annotationen bieten sollte:
+Alternativ kannst du die Hilfe `defineConfig` verwenden, die Intellisense ohne die Notwendigkeit von JSDoc-Annotationen bieten sollte:
 
 ```js
 import { defineConfig } from 'vite'
@@ -49,7 +49,7 @@ export default defineConfig({
 })
 ```
 
-Vite unterstützt auch TypeScript-Konfigurationsdateien. Sie können `vite.config.ts` mit der obigen Hilfsfunktion `defineConfig` oder mit dem Operator `satisfies` verwenden:
+Vite unterstützt auch TypeScript-Konfigurationsdateien. Du kannst `vite.config.ts` mit der obigen Hilfsfunktion `defineConfig` oder mit dem Operator `satisfies` verwenden:
 
 ```ts
 import type { UserConfig } from 'vite'
@@ -99,9 +99,9 @@ export default defineConfig(async ({ command, mode }) => {
 
 Während der Auswertung der Konfiguration selbst stehen nur diejenigen Umgebungsvariablen zur Verfügung, die bereits in der aktuellen Prozessumgebung (`process.env`) vorhanden sind. Vite verschiebt das Laden von `.env*`-Dateien bewusst auf einen Zeitpunkt _nach_ der Auflösung der Benutzerkonfiguration, da die zu ladenden Dateien von Konfigurationsoptionen wie [`root`](/guide/#index-html-and-project-root) und [`envDir`](/config/shared-options.md#envdir) sowie vom endgültigen `mode` abhängen.
 
-Das bedeutet, während Ihre `vite.config.*` ausgeführt wird, werden Variablen definiert in `.env`, `.env.local`, `.env.[mode]`, or `.env.[mode].local` **nicht** automatisch in `process.env` injiziert. Sie _werden_ später automatisch geladen und via `import.meta.env` (mit dem standardmäßigen `VITE_`-Präfixfilter) wie dokumentiert in [Umgebungsvariablen und Modi](/guide/env-and-mode.html) für den Anwendungscode bereitgestellt. Wenn Sie also nur Werte aus `.env*`-Dateien für die App bereitstellen müssen, brauchen Sie nichts in der Konfiguration aufrufen.
+Das bedeutet, während deine `vite.config.*` ausgeführt wird, werden Variablen definiert in `.env`, `.env.local`, `.env.[mode]`, or `.env.[mode].local` **nicht** automatisch in `process.env` injiziert. Sie _werden_ später automatisch geladen und via `import.meta.env` (mit dem standardmäßigen `VITE_`-Präfixfilter) wie dokumentiert in [Umgebungsvariablen und Modi](/guide/env-and-mode.html) für den Anwendungscode bereitgestellt. Wenn du also nur Werte aus `.env*`-Dateien für die App bereitstellen musst, brauchst du nichts in der Konfiguration aufzurufen.
 
-Beachten Sie, dass Vite die `.env`-Dateien nicht standardmäßig lädt, da die zu ladenden Dateien nur nach Auswertung der Vite-Konfiguration bestimmt werden können, zum Beispiel beeinflussen die Optionen `root` und `envDir` das Ladeverhalten. Sie können jedoch die exportierte `loadEnv`-Hilfe verwenden, um die spezifische `.env`-Datei zu laden, falls erforderlich.
+Beachte, dass Vite die `.env`-Dateien nicht standardmäßig lädt, da die zu ladenden Dateien nur nach Auswertung der Vite-Konfiguration bestimmt werden können, zum Beispiel beeinflussen die Optionen `root` und `envDir` das Ladeverhalten. Du kannst jedoch die exportierte `loadEnv`-Hilfe verwenden, um die spezifische `.env`-Datei zu laden, falls erforderlich.
 
 ```js
 import { defineConfig, loadEnv } from 'vite'
@@ -113,7 +113,7 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
   return {
     define: {
-      // Stellen Sie eine explizite Konstante auf App-Ebene bereit, die aus einer Umgebungsvariablen abgeleitet wird.
+      // Stelle eine explizite Konstante auf App-Ebene bereit, die aus einer Umgebungsvariablen abgeleitet wird.
       __APP_ENV__: JSON.stringify(env.APP_ENV),
     },
     // Beispiel: Verwendung einer Umgebungsvariable, um den Port des Dev-Servers bedingt zu setzen
@@ -123,15 +123,15 @@ export default defineConfig(({ mode }) => {
 
 ## Debugging der Konfigurationsdatei in VS Code
 
-Die zuverlässigste Debugging-Erfahrung erhalten Sie, wenn Sie Vite mit dem nativen Config-Loader starten:
+Die zuverlässigste Debugging-Erfahrung erhältst du, wenn du Vite mit dem nativen Config-Loader startest:
 
 ```bash
 vite --configLoader native
 ```
 
-Der native Loader führt die ursprüngliche Konfigurationsdatei direkt aus, sodass Haltepunkte in der Konfigurationsdatei und in Plugin-Hooks wie `transform` auf den ursprünglichen Quellcode abgebildet werden. Er erfordert eine Laufzeitumgebung, die die in Ihrer Konfigurationsdatei verwendete Syntax unterstützt, etwa Node.js 22.18+ für TypeScript-Dateien.
+Der native Loader führt die ursprüngliche Konfigurationsdatei direkt aus, sodass Haltepunkte in der Konfigurationsdatei und in Plugin-Hooks wie `transform` auf den ursprünglichen Quellcode abgebildet werden. Er erfordert eine Laufzeitumgebung, die die in deiner Konfigurationsdatei verwendete Syntax unterstützt, etwa Node.js 22.18+ für TypeScript-Dateien.
 
-Bei Verwendung von `--configLoader bundle` (derzeit der Standard, wobei `native` in einer zukünftigen Major-Version zum Standard werden soll) erzeugt Vite eine Inline-Sourcemap und schreibt die gebündelte Konfiguration vor dem Laden nach `node_modules/.vite-temp`. Wenn Sie den Bundle-Loader verwenden müssen, fügen Sie das temporäre Verzeichnis für das JavaScript Debug Terminal in `.vscode/settings.json` hinzu:
+Bei Verwendung von `--configLoader bundle` (derzeit der Standard, wobei `native` in einer zukünftigen Major-Version zum Standard werden soll) erzeugt Vite eine Inline-Sourcemap und schreibt die gebündelte Konfiguration vor dem Laden nach `node_modules/.vite-temp`. Wenn du den Bundle-Loader verwenden musst, füge das temporäre Verzeichnis für das JavaScript Debug Terminal in `.vscode/settings.json` hinzu:
 
 ```json
 {
@@ -145,7 +145,7 @@ Bei Verwendung von `--configLoader bundle` (derzeit der Standard, wobei `native`
 }
 ```
 
-Diese Einstellung gilt nur für das JavaScript Debug Terminal und wirkt sich nicht auf Startkonfigurationen aus, die über die Ansicht „Ausführen und Debuggen“ gestartet werden. Um dies auch für die Ansicht „Ausführen und Debuggen“ zu unterstützen, fügen Sie das temporäre Verzeichnis in `.vscode/launch.json` hinzu:
+Diese Einstellung gilt nur für das JavaScript Debug Terminal und wirkt sich nicht auf Startkonfigurationen aus, die über die Ansicht „Ausführen und Debuggen“ gestartet werden. Um dies auch für die Ansicht „Ausführen und Debuggen“ zu unterstützen, füge das temporäre Verzeichnis in `.vscode/launch.json` hinzu:
 
 ```json
 {

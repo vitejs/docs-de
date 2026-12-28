@@ -41,7 +41,7 @@ import RiveAnimation from '@components/shared/RiveAnimation.vue'
       <div class="p-5 sm:p-10 flex flex-col gap-3">
         <h5 class="text-white">Blitzschnelles HMR</h5>
         <p class="max-w-[26rem] text-pretty">
-          Änderungen werden sofort beim Speichern übernommen, ganz gleich, wie groß Ihre App ist.
+          Änderungen werden sofort beim Speichern übernommen, ganz gleich, wie groß deine App ist.
         </p>
       </div>
       <div class="flex justify-end">

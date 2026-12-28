@@ -7,11 +7,11 @@ declare const __VITE_VERSION__: string
 // Constants
 const supportedVersionMessage = {
   color: 'var(--vp-c-brand-1)',
-  text: 'supported',
+  text: 'unterstützt',
 }
 const notSupportedVersionMessage = {
   color: 'var(--vp-c-danger-1)',
-  text: 'not supported',
+  text: 'nicht unterstützt',
 }
 const previousMajorLatestMinors: Record<string, string> = {
   '2': '2.9',
@@ -116,13 +116,13 @@ function isValidViteVersion(version: string) {
       </li>
     </ul>
     <p>
-      Wenn Sie Vite benutzen
+      Wenn du Vite
       <input
         class="checked-input"
         type="text"
         v-model="checkedVersion"
         placeholder="0.0.0"
-      />, it is
+      /> verwendest, ist diese Version
       <strong :style="{ color: checkedResult.color }">{{
         checkedResult.text
       }}</strong

@@ -12,10 +12,10 @@
         Vite: The Documentary – erneute Premiere
       </p>
       <p class="text-white/70 md:text-lg max-w-[35rem] text-pretty">
-        Feiern Sie am 19. März um 15 Uhr UTC mit dem Ökosystem und erinnern Sie
-        sich an die Geschichte, die wir gemeinsam geschrieben haben. Und
-        diskutieren Sie auf der Live-Bühne über unsere Vergangenheit, Gegenwart
-        und Zukunft. Wir freuen uns auf Sie!
+        Feiere am 19. März um 15 Uhr UTC mit dem Ökosystem und erinnere dich
+        an die Geschichte, die wir gemeinsam geschrieben haben. Und
+        diskutiere auf der Live-Bühne über unsere Vergangenheit, Gegenwart
+        und Zukunft. Wir freuen uns auf dich!
       </p>
       <div class="flex items-start justify-between w-full gap-5 mt-8">
         <div class="flex items-center gap-5">

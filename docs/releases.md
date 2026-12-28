@@ -4,9 +4,9 @@ import SupportedVersions from './.vitepress/theme/components/SupportedVersions.v
 
 # Veröffentlichungen
 
-Vite-Veröffentlichungen folgen dem [Semantischen Versionierungsprinzip (Semantic Versioning)](https://semver.org/). Sie können die neueste stabile Version von Vite auf der [Vite npm-Paketseite](https://www.npmjs.com/package/vite) sehen.
+Vite-Veröffentlichungen folgen dem [Semantischen Versionierungsprinzip (Semantic Versioning)](https://semver.org/). Du kannst die neueste stabile Version von Vite auf der [Vite npm-Paketseite](https://www.npmjs.com/package/vite) sehen.
 
-Ein vollständiges Änderungsprotokoll vergangener Veröffentlichungen finden Sie [auf GitHub](https://github.com/vitejs/vite/blob/main/packages/vite/CHANGELOG.md).
+Ein vollständiges Änderungsprotokoll vergangener Veröffentlichungen findest du [auf GitHub](https://github.com/vitejs/vite/blob/main/packages/vite/CHANGELOG.md).
 
 ## Veröffentlichungszyklus
 
@@ -31,7 +31,7 @@ Die unterstützten Versionsspannen werden automatisch ermittelt durch:
 - **Vorletztes Major** (nur für das letzte Minor) und **Vorletztes Minor** erhält Sicherheitspatches.
 - Alle Versionen davor werden nicht mehr unterstützt.
 
-Wir empfehlen, Vite regelmäßig zu aktualisieren. Schauen Sie sich die [Migration Guides](https://vite.dev/guide/migration.html) an, wenn Sie auf ein neues Major aktualisieren. Das Vite-Team arbeitet eng mit den wichtigsten Projekten im Ökosystem zusammen, um die Qualität neuer Versionen zu gewährleisten. Wir testen neue Vite-Versionen, bevor wir sie über das [vite-ecosystem-ci project](https://github.com/vitejs/vite-ecosystem-ci) freigeben. Die meisten Projekte, die Vite verwenden, sollten in der Lage sein, schnell Unterstützung anzubieten oder auf neue Versionen zu migrieren, sobald diese veröffentlicht werden.
+Wir empfehlen, Vite regelmäßig zu aktualisieren. Schau dir die [Migration Guides](https://vite.dev/guide/migration.html) an, wenn du auf ein neues Major aktualisierst. Das Vite-Team arbeitet eng mit den wichtigsten Projekten im Ökosystem zusammen, um die Qualität neuer Versionen zu gewährleisten. Wir testen neue Vite-Versionen, bevor wir sie über das [vite-ecosystem-ci project](https://github.com/vitejs/vite-ecosystem-ci) freigeben. Die meisten Projekte, die Vite verwenden, sollten in der Lage sein, schnell Unterstützung anzubieten oder auf neue Versionen zu migrieren, sobald diese veröffentlicht werden.
 
 ## Randfälle der Semantischen Versionierung
 
@@ -41,7 +41,7 @@ Zwischen Minor-Versionen können wir inkompatible Änderungen an TypeScript-Defi
 
 - Manchmal bringt TypeScript selbst inkompatible Änderungen zwischen Minor-Versionen heraus, und wir müssen die Typen anpassen, um neuere Versionen von TypeScript zu unterstützen.
 - Gelegentlich müssen wir Funktionen übernehmen, die nur in einer neueren Version von TypeScript verfügbar sind, was die Mindestanforderung an die TypeScript-Version erhöht.
-- Wenn Sie TypeScript verwenden, können Sie einen Semver-Bereich verwenden, der die aktuelle Minor-Version sperrt, und manuell aktualisieren, wenn eine neue Minor-Version von Vite veröffentlicht wird.
+- Wenn du TypeScript verwendest, kannst du einen Semver-Bereich verwenden, der die aktuelle Minor-Version sperrt, und manuell aktualisieren, wenn eine neue Minor-Version von Vite veröffentlicht wird.
 
 ### Node.js nicht-LTS-Versionen
 
@@ -51,7 +51,7 @@ Nicht-LTS-Versionen von Node.js (ungerade Versionen) werden nicht als Teil der C
 
 Minor-Veröffentlichungen durchlaufen in der Regel eine nicht festgelegte Anzahl von Beta-Veröffentlichungen. Major-Veröffentlichungen durchlaufen eine Alpha-Phase und eine Beta-Phase.
 
-Vorabveröffentlichungen ermöglichen es Early Adopters und Maintainern aus dem Ökosystem, Integrationstests und Stabilitätstests durchzuführen und Feedback zu geben. Verwenden Sie Vorabveröffentlichungen nicht in der Produktion. Alle Vorabveröffentlichungen gelten als instabil und können zwischenzeitlich breaking changes enthalten. Verwenden Sie immer genaue Versionen, wenn Sie Vorabveröffentlichungen verwenden.
+Vorabveröffentlichungen ermöglichen es Early Adopters und Maintainern aus dem Ökosystem, Integrationstests und Stabilitätstests durchzuführen und Feedback zu geben. Verwende Vorabveröffentlichungen nicht in der Produktion. Alle Vorabveröffentlichungen gelten als instabil und können zwischenzeitlich breaking changes enthalten. Verwende immer genaue Versionen, wenn du Vorabveröffentlichungen verwendest.
 
 ## Veraltungen
 
