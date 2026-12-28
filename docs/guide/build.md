@@ -299,7 +299,37 @@ Für fortgeschrittene Anwendungsfälle können die bereitgestellten Assets und �
 - Die generierten gehashten Assets (JS, CSS und andere Dateitypen wie Bilder)
 - Die kopierten [öffentlichen Dateien](assets.md#the-public-directory)
 
-A single static [base](#public-base-path) isn't enough in these scenarios. Vite provides experimental support for advanced base options during build, using `experimental.renderBuiltUrl`.
+Eine einzige statische [Basis](#public-base-path) reicht in diesen Szenarien nicht aus. Der experimentelle Plugin-Hook `renderBuiltUrl` kann gebaute URLs während des Builds ändern.
+
+```ts
+import type { Plugin } from 'vite'
+
+const publicCdn: Plugin = {
+  name: 'public-cdn',
+  renderBuiltUrl: {
+    filter: { type: ['public'] },
+    handler(specifier) {
+      if (specifier.type === 'url') {
+        return {
+          type: 'url',
+          value: {
+            ...specifier.value,
+            protocol: 'https:',
+            hostname: 'cdn.example.com',
+          },
+        }
+      }
+      return specifier
+    },
+  },
+}
+```
+
+Jeder passende Hook erhält das Ergebnis des vorherigen Hooks. Der Hook-Kontext stellt die aktuelle Build-Umgebung als `this.environment` bereit. URL-Pfadnamen und -Fragmente liegen in ihrer URL-kodierten Form vor. Verwenden Sie `searchParams`, um Query-Parameter zu lesen und zu ändern.
+
+Verwenden Sie `static-import`, um nach Imports und Re-Exports zwischen erzeugten Chunks zu filtern, und `dynamic-import` für literale dynamische Imports zwischen erzeugten Chunks. Vite übernimmt die umgeschriebenen Specifier auch in Module-Preloads und die generierte Chunk-Import-Map. In JavaScript ist `hostId` der Dateiname des Ausgabe-Chunks und kann noch Hash-Platzhalter enthalten.
+
+Vite unterstützt außerdem die Konfigurationsoption `experimental.renderBuiltUrl`. Ist sie gesetzt, hat sie Vorrang vor dem Plugin-Hook.
 
 ```ts twoslash
 import type { UserConfig } from 'vite'

@@ -62,7 +62,7 @@ const config = {
 }
 ```
 
-Die aufgelösten Abhängigkeitspfade können weiter mithilfe von [`experimental.renderBuiltUrl`](../guide/build.md#advanced-base-options) modifiziert werden.
+Die aufgelösten Abhängigkeitspfade können weiter mithilfe des [Plugin-Hooks `renderBuiltUrl` oder der Konfigurationsoption `experimental.renderBuiltUrl`](../guide/build.md#advanced-base-options) modifiziert werden.
 
 ## build.polyfillModulePreload
 
