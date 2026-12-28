@@ -2,18 +2,18 @@
 
 Siehe [Rollup-Fehlerbehebungshandbuch](https://rollupjs.org/troubleshooting/) für weitere Informationen.
 
-Wenn die hier vorgeschlagenen Lösungen nicht funktionieren, versuchen Sie, Ihre Fragen in [GitHub-Diskussionen](https://github.com/vitejs/vite/discussions) zu posten oder im `#help`-Kanal von [Vite Land Discord](https://chat.vite.dev) zu stellen.
+Wenn die hier vorgeschlagenen Lösungen nicht funktionieren, versuche, deine Fragen in [GitHub-Diskussionen](https://github.com/vitejs/vite/discussions) zu posten oder im `#help`-Kanal von [Vite Land Discord](https://chat.vite.dev) zu stellen.
 
 ## Befehlszeilenschnittstelle (CLI)
 
 ### `Fehler: Modul 'C:\foo\bar&baz\vite\bin\vite.js' nicht gefunden`
 
-Der Pfad zu Ihrem Projektverzeichnis kann ein `&` enthalten, was unter Windows nicht mit `npm` funktioniert ([npm/cmd-shim#45](https://github.com/npm/cmd-shim/issues/45)).
+Der Pfad zu deinem Projektverzeichnis kann ein `&` enthalten, was unter Windows nicht mit `npm` funktioniert ([npm/cmd-shim#45](https://github.com/npm/cmd-shim/issues/45)).
 
-Sie müssen entweder:
+Du musst entweder:
 
 - Zu einem anderen Paketmanager wechseln (z.B. `pnpm`, `yarn`)
-- Entfernen Sie das `&` aus dem Pfad zu Ihrem Projekt
+- das `&` aus dem Pfad zu deinem Projekt entfernen
 
 ## Konfiguration
 
@@ -21,14 +21,14 @@ Sie müssen entweder:
 
 Beim Importieren eines ESM-Pakets nur über `require` tritt der folgende Fehler auf:
 
-> Fehlgeschlagen, um "foo" aufzulösen. Dieses Paket ist nur für ESM geeignet, wurde jedoch versucht, über `require` geladen zu werden.
+> Failed to resolve "foo". This package is ESM only but it was tried to load by `require`.
 
-> Fehler [ERR_REQUIRE_ESM]: require() des ES-Moduls /path/to/dependency.js aus /path/to/vite.config.js wird nicht unterstützt.
-> Ändern Sie stattdessen das require von index.js in /path/to/vite.config.js in einen dynamischen import(), der in allen CommonJS-Modulen verfügbar ist.
+> Error [ERR_REQUIRE_ESM]: require() of ES Module /path/to/dependency.js from /path/to/vite.config.js not supported.
+> Instead change the require of index.js in /path/to/vite.config.js to a dynamic import() which is available in all CommonJS modules.
 
 In Node.js <=22 können ESM-Dateien standardmäßig nicht mit [`require`](https://nodejs.org/docs/latest-v22.x/api/esm.html#require) geladen werden.
 
-Obwohl dies mit [`--experimental-require-module`](https://nodejs.org/docs/latest-v22.x/api/modules.html#loading-ecmascript-modules-using-require) oder Node.js >22 oder in anderen Laufzeitumgebungen funktionieren kann, empfehlen wir dennoch, Ihre Konfiguration entweder durch:
+Obwohl dies mit [`--experimental-require-module`](https://nodejs.org/docs/latest-v22.x/api/modules.html#loading-ecmascript-modules-using-require) oder Node.js >22 oder in anderen Laufzeitumgebungen funktionieren kann, empfehlen wir dennoch, deine Konfiguration entweder durch:
 
 - `"type": "module"` zum nächsten `package.json` hinzufügen
 - `vite.config.js`/`vite.config.ts` in `vite.config.mjs`/`vite.config.mts` umbenennen
@@ -37,21 +37,21 @@ Obwohl dies mit [`--experimental-require-module`](https://nodejs.org/docs/latest
 
 ### Anfragen sind dauerhaft blockiert
 
-Wenn Sie Linux verwenden, können Begrenzungen für Dateideskriptoren und Inotify-Begrenzungen das Problem verursachen. Da Vite die meisten Dateien nicht bündelt, können Browser viele Dateien anfordern, die viele Dateideskriptoren erfordern und die Grenze überschreiten.
+Wenn du Linux verwendest, können Begrenzungen für Dateideskriptoren und Inotify-Begrenzungen das Problem verursachen. Da Vite die meisten Dateien nicht bündelt, können Browser viele Dateien anfordern, die viele Dateideskriptoren erfordern und die Grenze überschreiten.
 
 Um dies zu lösen:
 
-- Erhöhen Sie die Begrenzung für Dateideskriptoren mit `ulimit`
+- Erhöhe die Begrenzung für Dateideskriptoren mit `ulimit`
 
   ```shell
   # Aktuelle Begrenzung überprüfen
   $ ulimit -Sn
   # Begrenzung ändern (vorübergehend)
-  $ ulimit -Sn 10000 # Möglicherweise müssen Sie die harte Begrenzung ebenfalls ändern
-  # Starten Sie Ihren Browser neu
+  $ ulimit -Sn 10000 # Möglicherweise musst du die harte Begrenzung ebenfalls ändern
+  # Starte deinen Browser neu
   ```
 
-- Erhöhen Sie die folgenden Inotify-bezogenen Begrenzungen mit `sysctl`
+- Erhöhe die folgenden Inotify-bezogenen Begrenzungen mit `sysctl`
 
   ```shell
   # Aktuelle Begrenzungen überprüfen
@@ -62,26 +62,26 @@ Um dies zu lösen:
   $ sudo sysctl fs.inotify.max_user_watches=524288
   ```
 
-Wenn die oben genannten Schritte nicht funktionieren, können Sie `DefaultLimitNOFILE=65536` als auskommentierte Konfiguration in den folgenden Dateien hinzufügen:
+Wenn die oben genannten Schritte nicht funktionieren, kannst du `DefaultLimitNOFILE=65536` als auskommentierte Konfiguration in den folgenden Dateien hinzufügen:
 
 - /etc/systemd/system.conf
 - /etc/systemd/user.conf
 
-Für Ubuntu Linux müssen Sie möglicherweise die Zeile `* - nofile 65536` anstelle der Aktualisierung der systemd-Konfigurationsdateien in die Datei `/etc/security/limits.conf` hinzufügen.
+Für Ubuntu Linux musst du möglicherweise die Zeile `* - nofile 65536` anstelle der Aktualisierung der systemd-Konfigurationsdateien in die Datei `/etc/security/limits.conf` hinzufügen.
 
-Beachten Sie, dass diese Einstellungen bestehen bleiben, aber ein **Neustart erforderlich ist**.
+Beachte, dass diese Einstellungen bestehen bleiben, aber ein **Neustart erforderlich ist**.
 
-Wenn der Server in einem VS Code-Entwicklungscontainer ausgeführt wird, kann es vorkommen, dass die Anfrage scheinbar zum Stillstand gekommen ist. Um dieses Problem zu beheben, lesen Sie [Entwicklungscontainer / VS Code-Portweiterleitung](#dev-containers-vs-code-port-forwarding).
+Wenn der Server in einem VS Code-Entwicklungscontainer ausgeführt wird, kann es vorkommen, dass die Anfrage scheinbar zum Stillstand gekommen ist. Um dieses Problem zu beheben, lies [Entwicklungscontainer / VS Code-Portweiterleitung](#dev-containers-vs-code-port-forwarding).
 
 ### Vite stürzt ab und erzeugt ENOSPC-Fehler
 
-Wenn Sie einen solchen Fehler unter Linux sehen:
+Wenn du einen solchen Fehler unter Linux siehst:
 
 > Error: ENOSPC: System limit for number of file watchers reached
 
-Das passiert, wenn Sie zu viele Dateien in Ihrem Projektverzeichnis haben (z. B. viele Bilder oder Assets) und das Limit des Systemprogramms zum Beobachten von Dateiänderungen überschritten wurde. Linux hat ein standardmäßiges Limit von 8.192 bis 10.000 Dateibeobachtern.
+Das passiert, wenn du zu viele Dateien in deinem Projektverzeichnis hast (z. B. viele Bilder oder Assets) und das Limit des Systemprogramms zum Beobachten von Dateiänderungen überschritten wurde. Linux hat ein standardmäßiges Limit von 8.192 bis 10.000 Dateibeobachtern.
 
-Zur Lösung des Problems können Sie folgendes tun:
+Zur Lösung des Problems kannst du Folgendes tun:
 
 - Erhöhen des Limits für Dateibeobachter:
 
@@ -96,25 +96,25 @@ Zur Lösung des Problems können Sie folgendes tun:
   ```
 
 - Verzeichnisse mit vielen Dateien ignorieren mit Hilfe von [`server.watch.ignored`](/config/server-options#server-watch)
-- Verwenden Sie mit [`server.watch.usePolling`](/config/server-options#server-watch) Polling anstelle von Dateisystemereignissen. Beachten Sie, dass Polling mehr CPU-Ressourcen beansprucht.
+- Verwende mit [`server.watch.usePolling`](/config/server-options#server-watch) Polling anstelle von Dateisystemereignissen. Beachte, dass Polling mehr CPU-Ressourcen beansprucht.
 
 ### Netzwerkanfragen werden nicht geladen
 
-Wenn Sie ein selbstsigniertes SSL-Zertifikat verwenden, ignoriert Chrome alle Cache-Anweisungen und lädt den Inhalt neu. Vite ist auf diese Cache-Anweisungen angewiesen.
+Wenn du ein selbstsigniertes SSL-Zertifikat verwendest, ignoriert Chrome alle Cache-Anweisungen und lädt den Inhalt neu. Vite ist auf diese Cache-Anweisungen angewiesen.
 
-Um das Problem zu lösen, verwenden Sie ein vertrauenswürdiges SSL-Zertifikat.
+Um das Problem zu lösen, verwende ein vertrauenswürdiges SSL-Zertifikat.
 
 Siehe: [Chrome-Fehler](https://bugs.chromium.org/p/chromium/issues/detail?id=110649#c8)
 
 #### macOS
 
-Sie können ein vertrauenswürdiges Zertifikat über die Befehlszeile mit diesem Befehl installieren:
+Du kannst ein vertrauenswürdiges Zertifikat über die Befehlszeile mit diesem Befehl installieren:
 
 ```
 security add-trusted-cert -d -r trustRoot -k ~/Library/Keychains/login.keychain-db your-cert.cer
 ```
 
-Oder Sie importieren es in die Keychain Access-App und aktualisieren das Vertrauen in Ihr Zertifikat auf "Immer vertrauen".
+Oder du importierst es in die Keychain Access-App und aktualisierst das Vertrauen in dein Zertifikat auf "Immer vertrauen".
 
 ### 431 Request Header Fields Too Large
 
@@ -124,11 +124,11 @@ Wenn der Server / WebSocket-Server einen großen HTTP-Header erhält, wird die A
 
 Dies liegt daran, dass Node.js die Größe des Anforderungshauptkopfs begrenzt, um [CVE-2018-12121](https://www.cve.org/CVERecord?id=CVE-2018-12121) zu verhindern.
 
-Um dies zu vermeiden, versuchen Sie, die Größe des Anforderungshauptkopfs zu reduzieren. Wenn beispielsweise der Cookie lang ist, löschen Sie ihn. Oder Sie können [`--max-http-header-size`](https://nodejs.org/api/cli.html#--max-http-header-sizesize) verwenden, um die maximale Headergröße zu ändern.
+Um dies zu vermeiden, versuche, die Größe des Anforderungshauptkopfs zu reduzieren. Wenn beispielsweise der Cookie lang ist, lösche ihn. Oder du kannst [`--max-http-header-size`](https://nodejs.org/api/cli.html#--max-http-header-sizesize) verwenden, um die maximale Headergröße zu ändern.
 
 ### Dev Containers / VS Code Port Forwarding
 
-Wenn Sie einen Dev-Container oder die Portweiterleitung in VS Code benutzen, kann es sein, dass sie die [`server.host`](/config/server-options.md#server-host) Option mit `127.0.0.1` in der Konfiguration setzen müssen.
+Wenn du einen Dev-Container oder die Portweiterleitung in VS Code benutzt, kann es sein, dass du die [`server.host`](/config/server-options.md#server-host) Option mit `127.0.0.1` in der Konfiguration setzen musst.
 
 Der Grund dafür ist, dass [die Portweiterleitung in VS Code kein IPv6 unterstützt](https://github.com/microsoft/vscode-remote-release/issues/7029).
 
@@ -146,13 +146,13 @@ Error: EISDIR: illegal operation on a directory, watch 'C:/Users/me/project/vite
 
 Dies kann zum Beispiel bei einem freigegebenen Ordner in VirtualBox passieren.
 
-Um dies zu beheben, können Sie [`server.watch.usePolling`](/config/server-options#server-watch) aktivieren. Beachten Sie, dass [`usePolling` zu einer hohen CPU-Auslastung führt](https://github.com/paulmillr/chokidar/tree/3.6.0#performance).
+Um dies zu beheben, kannst du [`server.watch.usePolling`](/config/server-options#server-watch) aktivieren. Beachte, dass [`usePolling` zu einer hohen CPU-Auslastung führt](https://github.com/paulmillr/chokidar/tree/3.6.0#performance).
 
 ## HMR (Hot Module Replacement)
 
 ### Vite erkennt eine Dateiänderung, aber das HMR funktioniert nicht
 
-Es kann sein, dass Sie eine Datei mit einer anderen Groß-/Kleinschreibung importieren. Zum Beispiel existiert `src/foo.js` und `src/bar.js
+Es kann sein, dass du eine Datei mit einer anderen Groß-/Kleinschreibung importierst. Zum Beispiel existiert `src/foo.js` und `src/bar.js
 
 ` enthält:
 
@@ -164,13 +164,13 @@ Verwandtes Problem: [#964](https://github.com/vitejs/vite/issues/964)
 
 ### Vite erkennt keine Dateiänderung
 
-Wenn Sie Vite mit WSL2 ausführen, kann Vite in bestimmten Situationen keine Dateiänderungen überwachen. Siehe [`server.watch`-Option](/config/server-options.md#server-watch).
+Wenn du Vite mit WSL2 ausführst, kann Vite in bestimmten Situationen keine Dateiänderungen überwachen. Siehe [`server.watch`-Option](/config/server-options.md#server-watch).
 
 ### Es erfolgt eine vollständige Aktualisierung anstelle von HMR
 
 Wenn HMR nicht von Vite oder einem Plugin behandelt wird, erfolgt eine vollständige Seitenaktualisierung, da dies die einzige Möglichkeit ist, den Status zu aktualisieren.
 
-Wenn HMR bedient wird, aber in einer zirkulären Abhängigkeit steht, wird ebenfalls eine vollständige Seitenaktualisierung durchgeführt, um die Ausführungsreihenfolge wiederherzustellen. Um dieses Problem zu lösen, versuchen Sie, die Schleife zu unterbrechen. Sie können `vite --debug hmr` ausführen, um den Pfad der zirkulären Abhängigkeit zu protokollieren, wenn eine Dateiänderung dies ausgelöst hat.
+Wenn HMR bedient wird, aber in einer zirkulären Abhängigkeit steht, wird ebenfalls eine vollständige Seitenaktualisierung durchgeführt, um die Ausführungsreihenfolge wiederherzustellen. Um dieses Problem zu lösen, versuche, die Schleife zu unterbrechen. Du kannst `vite --debug hmr` ausführen, um den Pfad der zirkulären Abhängigkeit zu protokollieren, wenn eine Dateiänderung dies ausgelöst hat.
 
 ## Build
 
@@ -182,11 +182,11 @@ Wenn die HTML-Dateiausgabe mit dem `file`-Protokoll geöffnet wurde, werden die 
 
 > Cross-Origin-Anfrage blockiert: Die Same-Origin-Richtlinie untersagt das Lesen der entfernten Ressource unter 'file:///foo/bar.js'. (Grund: CORS-Anforderung nicht http).
 
-Sie müssen auf die Datei mit dem `http`-Protokoll zugreifen. Der einfachste Weg, dies zu erreichen, ist das Ausführen von `npx vite preview`.
+Du musst auf die Datei mit dem `http`-Protokoll zugreifen. Der einfachste Weg, dies zu erreichen, ist das Ausführen von `npx vite preview`.
 
 ### `ENOENT: no such file or directory`-Fehler Grund von Groß-/Kleinschreibung
 
-Falls Sie Fehlern wie `ENOENT: no such file or directory` oder `Module not found` begegnen, liegt es oft daran, dass Ihr Projekt auf einem System entwickelt wurde, welches nicht zwischen Groß- und Kleinschreibung unterscheidet (Windows / macOS) und anschließend auf einem System gebaut wurde, dass Groß-/Kleinschreibung berücksichtigt (Linux). Bitte stellen Sie sicher, dass die Importe die korrekte Schreibweise haben.
+Falls du Fehlern wie `ENOENT: no such file or directory` oder `Module not found` begegnest, liegt es oft daran, dass dein Projekt auf einem System entwickelt wurde, welches nicht zwischen Groß- und Kleinschreibung unterscheidet (Windows / macOS) und anschließend auf einem System gebaut wurde, das Groß-/Kleinschreibung berücksichtigt (Linux). Bitte stell sicher, dass die Importe die korrekte Schreibweise haben.
 
 ## Optimisierte Abhängigkeiten
 
@@ -202,26 +202,26 @@ Dieser Fehler tritt in mehreren Fällen auf:
 
 #### Versionsunterschiede {#version-skew}
 
-Wenn Sie eine neue Version Ihrer Anwendung bereitstellen, verweisen die HTML-Datei und die JS-Dateien weiterhin auf alte Chunk-Namen, die in der neuen Bereitstellung gelöscht wurden. Dies geschieht, wenn:
+Wenn du eine neue Version deiner Anwendung bereitstellst, verweisen die HTML-Datei und die JS-Dateien weiterhin auf alte Chunk-Namen, die in der neuen Bereitstellung gelöscht wurden. Dies geschieht, wenn:
 
-1. Benutzer eine alte Version Ihrer App in ihrem Browser zwischengespeichert haben.
-2. Sie eine neue Version mit anderen Chunk-Namen bereitstellen (aufgrund von Codeänderungen)
+1. Benutzer eine alte Version deiner App in ihrem Browser zwischengespeichert haben.
+2. Du eine neue Version mit anderen Chunk-Namen bereitstellst (aufgrund von Codeänderungen)
 3. Die zwischengespeicherte HTML-Datei versucht, Chunks zu laden, die nicht mehr existieren.
 
-Wenn Sie ein Framework verwenden, lesen Sie zunächst dessen Dokumentation, da es möglicherweise eine integrierte Lösung für dieses Problem enthält.
+Wenn du ein Framework verwendest, lies zunächst dessen Dokumentation, da es möglicherweise eine integrierte Lösung für dieses Problem enthält.
 
-Um dieses Problem zu beheben, haben Sie folgende Möglichkeiten:
+Um dieses Problem zu beheben, hast du folgende Möglichkeiten:
 
-- **Alte Chunks vorübergehend beibehalten**: Erwägen Sie, die Chunks der vorherigen Bereitstellung für einen bestimmten Zeitraum beizubehalten, um Benutzern mit zwischengespeicherten Daten einen reibungslosen Übergang zu ermöglichen.
-- **Verwenden Sie einen Service Worker**: Implementieren Sie einen Service Worker, der alle Assets vorab abruft und zwischenspeichert.
-- **Rufen Sie die dynamischen Chunks vorab ab**: Beachten Sie, dass dies nicht hilft, wenn Ihre HTML-Datei aufgrund von `Cache-Control`-Headern vom Browser zwischengespeichert wird.
-- **Implementieren Sie einen eleganten Fallback**: Implementieren Sie eine Fehlerbehandlung für dynamische Importe, um die Seite neu zu laden, wenn Chunks fehlen. Weitere Informationen finden Sie unter [Fehlerbehandlung beim Laden](./build.md#load-error-handling).
+- **Alte Chunks vorübergehend beibehalten**: Erwäge, die Chunks der vorherigen Bereitstellung für einen bestimmten Zeitraum beizubehalten, um Benutzern mit zwischengespeicherten Daten einen reibungslosen Übergang zu ermöglichen.
+- **Verwende einen Service Worker**: Implementiere einen Service Worker, der alle Assets vorab abruft und zwischenspeichert.
+- **Rufe die dynamischen Chunks vorab ab**: Beachte, dass dies nicht hilft, wenn deine HTML-Datei aufgrund von `Cache-Control`-Headern vom Browser zwischengespeichert wird.
+- **Implementiere einen eleganten Fallback**: Implementiere eine Fehlerbehandlung für dynamische Importe, um die Seite neu zu laden, wenn Chunks fehlen. Weitere Informationen findest du unter [Fehlerbehandlung beim Laden](./build.md#load-error-handling).
 
 #### Schlechte Netzwerkbedingungen
 
 Dieser Fehler kann in instabilen Netzwerkumgebungen auftreten. Beispielsweise wenn die Anfrage aufgrund von Netzwerkfehlern oder Serverausfällen fehlschlägt.
 
-Browser, die [wiederholbares Laden von Modulen](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/import#browser_compatibility) unterstützen, speichern Netzwerk- und HTTP-Fehler nicht in der Modul-Map zwischen. In diesen Browsern kann Ihre Anwendung oder Ihr Framework den ursprünglichen dynamischen Import erneut versuchen. Ältere Browser speichern den Fehler zwischen, sodass das Neuladen der Seite weiterhin der Fallback ist.
+Browser, die [wiederholbares Laden von Modulen](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/import#browser_compatibility) unterstützen, speichern Netzwerk- und HTTP-Fehler nicht in der Modul-Map zwischen. In diesen Browsern kann deine Anwendung oder dein Framework den ursprünglichen dynamischen Import erneut versuchen. Ältere Browser speichern den Fehler zwischen, sodass das Neuladen der Seite weiterhin der Fallback ist.
 
 Ein erneuter Versuch behebt außerdem keine [Versionsunterschiede](#version-skew), wenn ein Chunk durch eine Bereitstellung dauerhaft entfernt wurde.
 
@@ -229,15 +229,15 @@ Ein erneuter Versuch behebt außerdem keine [Versionsunterschiede](#version-skew
 
 Der Fehler kann auch auftreten, wenn Browser-Erweiterungen (wie Werbeblocker) diese Anfrage blockieren.
 
-Möglicherweise lässt sich das Problem umgehen, indem Sie einen anderen Chunk-Namen unter [`build.rolldownOptions.output.chunkFileNames`](../config/build-options.md#build-rolldownOptions) auswählen, da diese Erweiterungen Anfragen häufig anhand von Dateinamen blockieren (z. B. Namen, die „ad“ oder „track“ enthalten).
+Möglicherweise lässt sich das Problem umgehen, indem du einen anderen Chunk-Namen unter [`build.rolldownOptions.output.chunkFileNames`](../config/build-options.md#build-rolldownOptions) auswählst, da diese Erweiterungen Anfragen häufig anhand von Dateinamen blockieren (z. B. Namen, die „ad“ oder „track“ enthalten).
 
 ### Veraltete vorbündelte Abhängigkeiten bei Verknüpfung mit einem lokalen Paket
 
-Der Hash-Schlüssel, der zum Ungültigmachen optimierter Abhängigkeiten verwendet wird, hängt vom Inhalt der Paketsperre, den auf die Abhängigkeiten angewendeten Patches und den Optionen in der Vite-Konfigurationsdatei ab, die sich auf die Bündelung von Node-Modulen auswirken. Das bedeutet, dass Vite erkennt, wenn eine Abhängigkeit mit einer Funktion wie [npm overrides](https://docs.npmjs.com/cli/v9/configuring-npm/package-json#overrides) überschrieben wird, und Ihre Abhängigkeiten beim nächsten Serverstart neu bündelt. Vite wird die Abhängigkeiten nicht ungültig machen, wenn Sie eine Funktion wie [npm link](https://docs.npmjs.com/cli/v9/commands/npm-link) verwenden. Falls Sie eine Abhängigkeit verlinken oder aufheben, müssen Sie beim nächsten Serverstart eine erneute Optimierung erzwingen, indem Sie `vite --force` verwenden. Wir empfehlen stattdessen die Verwendung von Overrides, die mittlerweile von jedem Paketmanager unterstützt werden (siehe auch [pnpm overrides](https://pnpm.io/settings#overrides) und [yarn resolutions](https://yarnpkg.com/configuration/manifest/#resolutions)).
+Der Hash-Schlüssel, der zum Ungültigmachen optimierter Abhängigkeiten verwendet wird, hängt vom Inhalt der Paketsperre, den auf die Abhängigkeiten angewendeten Patches und den Optionen in der Vite-Konfigurationsdatei ab, die sich auf die Bündelung von Node-Modulen auswirken. Das bedeutet, dass Vite erkennt, wenn eine Abhängigkeit mit einer Funktion wie [npm overrides](https://docs.npmjs.com/cli/v9/configuring-npm/package-json#overrides) überschrieben wird, und deine Abhängigkeiten beim nächsten Serverstart neu bündelt. Vite wird die Abhängigkeiten nicht ungültig machen, wenn du eine Funktion wie [npm link](https://docs.npmjs.com/cli/v9/commands/npm-link) verwendest. Falls du eine Abhängigkeit verlinkst oder die Verlinkung aufhebst, musst du beim nächsten Serverstart eine erneute Optimierung erzwingen, indem du `vite --force` verwendest. Wir empfehlen stattdessen die Verwendung von Overrides, die mittlerweile von jedem Paketmanager unterstützt werden (siehe auch [pnpm overrides](https://pnpm.io/settings#overrides) und [yarn resolutions](https://yarnpkg.com/configuration/manifest/#resolutions)).
 
 ## Leistungsengpässe
 
-Wenn Sie unter Leistungsengpässen Ihrer Anwendung leiden, die zu langen Ladezeiten führen, können Sie den integrierten Node.js-Inspector mit Ihrem Vite-Entwicklungsserver oder beim Erstellen Ihrer Anwendung starten, um das CPU-Profil zu erstellen:
+Wenn du unter Leistungsengpässen deiner Anwendung leidest, die zu langen Ladezeiten führen, kannst du den integrierten Node.js-Inspector mit deinem Vite-Entwicklungsserver oder beim Erstellen deiner Anwendung starten, um das CPU-Profil zu erstellen:
 
 ::: code-group
 
@@ -252,36 +252,36 @@ vite build --profile
 :::
 
 ::: tip Vite Dev Server
-Sobald Ihre Anwendung im Browser geöffnet ist, warten Sie, bis sie fertig geladen ist, und kehren Sie dann zum Terminal zurück und drücken Sie die Taste `p` (um den Node.js-Inspektor zu stoppen), drücken Sie dann die Taste `q`, um den Entwicklungsserver zu stoppen.
+Sobald deine Anwendung im Browser geöffnet ist, warte, bis sie fertig geladen ist, kehre dann zum Terminal zurück und drücke die Taste `p` (um den Node.js-Inspektor zu stoppen), drücke dann die Taste `q`, um den Entwicklungsserver zu stoppen.
 :::
 
-Der Node.js-Inspektor erstellt ein CPU-Profil mit dem Namen `vite-profile.cpuprofile` im Stammverzeichnis. Mit `--profile <name>` (oder `--profile=<name>`) wird stattdessen `<name>.cpuprofile` geschrieben. Gehen Sie zu https://www.speedscope.app/ und laden Sie das CPU-Profil mit der Schaltfläche `BROWSE` hoch, um das Ergebnis zu überprüfen.
+Der Node.js-Inspektor erstellt ein CPU-Profil mit dem Namen `vite-profile.cpuprofile` im Stammverzeichnis. Mit `--profile <name>` (oder `--profile=<name>`) wird stattdessen `<name>.cpuprofile` geschrieben. Geh zu https://www.speedscope.app/ und lade das CPU-Profil mit der Schaltfläche `BROWSE` hoch, um das Ergebnis zu überprüfen.
 
-Sie können [vite-plugin-inspect](https://github.com/antfu/vite-plugin-inspect) installieren, mit dem Sie den Zwischenzustand von Vite-Plugins inspizieren und identifizieren können, welche Plugins oder Middleware in Ihren Anwendungen Engpässe darstellen. Das Plugin kann sowohl im Entwicklungs- als auch im Build-Modus verwendet werden. Weitere Details finden Sie in der Readme-Datei.
+Du kannst [vite-plugin-inspect](https://github.com/antfu/vite-plugin-inspect) installieren, mit dem du den Zwischenzustand von Vite-Plugins inspizieren und identifizieren kannst, welche Plugins oder Middleware in deinen Anwendungen Engpässe darstellen. Das Plugin kann sowohl im Entwicklungs- als auch im Build-Modus verwendet werden. Weitere Details findest du in der Readme-Datei.
 
 ## Sonstiges
 
 ### Modul für die Browserkompatibilität externalisiert
 
-Wenn Sie ein Node.js-Modul im Browser verwenden, gibt Vite die folgende Warnung aus.
+Wenn du ein Node.js-Modul im Browser verwendest, gibt Vite die folgende Warnung aus.
 
 > Das Modul "fs" wurde für die Browserkompatibilität externalisiert. Kann "fs.readFile" im Clientcode nicht verwenden.
 
 Dies liegt daran, dass Vite Node.js-Module nicht automatisch polyfällt.
 
-Wir empfehlen, Node.js-Module für Browsercode zu vermeiden, um die Bündelgröße zu reduzieren. Sie können jedoch Polyfills manuell hinzufügen. Wenn das Modul aus einer Drittanbieter-Bibliothek importiert wird (die für die Verwendung im Browser vorgesehen ist), wird empfohlen, das Problem an die entsprechende Bibliothek zu melden.
+Wir empfehlen, Node.js-Module für Browsercode zu vermeiden, um die Bündelgröße zu reduzieren. Du kannst jedoch Polyfills manuell hinzufügen. Wenn das Modul aus einer Drittanbieter-Bibliothek importiert wird (die für die Verwendung im Browser vorgesehen ist), wird empfohlen, das Problem an die entsprechende Bibliothek zu melden.
 
 ### Syntaxfehler / Typfehler tritt auf
 
 Vite kann Code, der nur im nicht-strikten Modus (sloppy mode) ausgeführt wird, nicht verarbeiten und unterstützt ihn nicht. Dies liegt daran, dass Vite ESM verwendet und innerhalb von ESM immer [im strikten Modus](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode) ausgeführt wird.
 
-Beispielsweise könnten Sie diese Fehler sehen.
+Beispielsweise könntest du diese Fehler sehen.
 
 > [ERROR] With statements cannot be used with the "esm" output format due to strict mode
 
 > TypeError: Cannot create property 'foo' on boolean 'false'
 
-Wenn diese Codes innerhalb von Abhängigkeiten verwendet werden, können Sie [`patch-package`](https://github.com/ds300/patch-package) (oder [`yarn patch`](https://yarnpkg.com/cli/patch) oder [`pnpm patch`](https://pnpm.io/cli/patch)) als Ausweg verwenden.
+Wenn diese Codes innerhalb von Abhängigkeiten verwendet werden, kannst du [`patch-package`](https://github.com/ds300/patch-package) (oder [`yarn patch`](https://yarnpkg.com/cli/patch) oder [`pnpm patch`](https://pnpm.io/cli/patch)) als Ausweg verwenden.
 
 ### Browsererweiterungen
 
@@ -289,11 +289,11 @@ Einige Browser-Erweiterungen (wie Werbeblocker) können verhindern, dass der Vit
 
 > TypeError: Failed to fetch dynamically imported module
 
-Deaktivieren Sie die Erweiterungen, wenn dieses Problem auftritt.
+Deaktiviere die Erweiterungen, wenn dieses Problem auftritt.
 
 ### Verknüpfungen zwischen verschiedenen Laufwerken in Windows
 
-Wenn es in Ihrem Projekt unter Windows Verknüpfungen zwischen verschiedenen Laufwerken gibt, funktioniert Vite möglicherweise nicht.
+Wenn es in deinem Projekt unter Windows Verknüpfungen zwischen verschiedenen Laufwerken gibt, funktioniert Vite möglicherweise nicht.
 
 Beispiele für Verknüpfungen zwischen verschiedenen Laufwerken sind:
 
@@ -304,7 +304,7 @@ Verwandtes Problem: [#10802](https://github.com/vitejs/vite/issues/10802)
 
 ### Default-Import liefert unerwartet ein Objekt
 
-Bei CJS-Modulen liefert der Default-Import das Objekt `module.exports`, während Sie möglicherweise den Wert `module.exports.default` erwarten.
+Bei CJS-Modulen liefert der Default-Import das Objekt `module.exports`, während du möglicherweise den Wert `module.exports.default` erwartest.
 
 Das kann zu Fehlern wie diesen führen:
 
@@ -312,7 +312,7 @@ Das kann zu Fehlern wie diesen führen:
 
 > foo is not a function
 
-Weitere Details zu diesem Problem finden Sie in der Rolldown-Dokumentation: [Ambiguous `default` import from CJS modules - Bundling CJS | Rolldown](https://rolldown.rs/in-depth/bundling-cjs#ambiguous-default-import-from-cjs-modules).
+Weitere Details zu diesem Problem findest du in der Rolldown-Dokumentation: [Ambiguous `default` import from CJS modules - Bundling CJS | Rolldown](https://rolldown.rs/in-depth/bundling-cjs#ambiguous-default-import-from-cjs-modules).
 
 
 <script setup lang="ts">
