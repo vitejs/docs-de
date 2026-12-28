@@ -393,6 +393,8 @@ import Worker from './worker.js?worker'
 import InlineWorker from './worker.js?worker&inline'
 ```
 
+Wenn `experimental.importAttributes` aktiviert ist, können Sie den Inhalt eines Assets außerdem mit `with { type: 'text' }` als UTF-8-String oder mit `with { type: 'bytes' }` als `Uint8Array` importieren.
+
 Weitere Einzelheiten unter [Statische Vermögensverwaltung](./assets).
 
 ## JSON
@@ -564,6 +566,19 @@ const modules = import.meta.glob('./dir/*.js', {
 })
 ```
 
+#### Import-Attribute {#import-attributes}
+
+Wenn `experimental.importAttributes` aktiviert ist, können Sie mit der Option `with` Attribute an jeden generierten Import übergeben.
+
+```js
+const loadMessages = import.meta.glob('./messages/*.txt', {
+  import: 'default',
+  with: { type: 'text' },
+})
+
+const english = await loadMessages['./messages/en.txt']()
+```
+
 #### Basispfad
 
 Sie können auch die `base`-Option nutzen, um einen Basispfad für Importe zu nutzen:
@@ -619,7 +634,7 @@ Beachten Sie dies:
 Ähnlich wie [glob-import](#glob-import), unterstützt Vite auch den dynamischen Import mit Variablen.
 
 ```ts
-const module = await import(`./dir/${file}.js`)
+const module = await import(`./dir/${file}.js`, { with: { type: 'bytes' } })
 ```
 
 Beachten Sie, dass Variablen nur Dateinamen eine Ebene tiefer darstellen. Wenn `file` `'foo/bar'` ist, würde der Import fehlschlagen. Für fortgeschrittene Anwendungen können Sie die Funktion [glob-import](#glob-import) verwenden.
@@ -629,6 +644,7 @@ Außerdem ist zu beachten, dass der dynamische Import den folgenden Regeln entsp
 - Importe müssen mit `./`, `../` oder `#` starten: ``import(`./dir/${foo}.js`)`` ist gültig, aber ``import(`${foo}.js`)`` nicht.
 - Importe müssen mit einer Dateiendung enden: ``import(`./dir/${foo}.js`)`` ist gültig, aber ``import(`./dir/${foo}`)`` nicht.
 - Importe zum eigenen Verzeichnis müssen ein Muster für Dateinamen spezifizieren: ``import(`./prefix-${foo}.js`)`` ist gültig, aber ``import(`./${foo}.js`)`` nicht.
+- Die Option `with` ist ein Objektliteral, das ausschließlich String-Literale als Werte enthält.
 
 Diese Regeln werden erzwungen, um versehentliches Importieren von Dateien zu vermeiden, die nicht gebündelt werden sollen. Beispielsweise würde `import(foo)` ohne diese Regeln alles im Dateisystem importieren.
 
