@@ -40,6 +40,8 @@ Die Ausnahme ist, wenn Sie URLs dynamisch konkatentieren müssen. In diesem Fall
 
 Für erweiterte Steuerung des Basispfads siehe [Erweiterte Basisoptionen](#erweiterte-basisoptionen).
 
+In Browser-Builds mit Formaten wie IIFE oder UMD kann Vite `document.baseURI` als Fallback-Basis verwenden, wenn relative Asset-URLs aufgelöst werden. Ein HTML-`<base href>` kann daher beeinflussen, wohin diese URLs aufgelöst werden. Stellen Sie sicher, dass die Dokumentbasis unter der Kontrolle Ihrer Anwendung bleibt.
+
 ## Anpassen des Builds
 
 Der Build kann über verschiedene [Build-Konfigurationsoptionen](/config/build-options.md) angepasst werden. Konkret können Sie die zugrunde liegenden [Rolldown-Optionen](https://rolldown.rs/reference/) direkt über `build.rolldownOptions` anpassen:
