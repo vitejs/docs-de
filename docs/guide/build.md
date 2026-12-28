@@ -60,7 +60,7 @@ Du kannst beispielsweise mehrere Rolldown-Ausgaben mit Plugins spezifizieren, di
 
 ## Chunking-Strategie
 
-Du kannst konfigurieren, wie Chunks aufgeteilt werden, indem du [`build.rolldownOptions.output.codeSplitting`](https://rolldown.rs/reference/OutputOptions.codeSplitting) verwenden (siehe [Rolldown-Dokumentation](https://rolldown.rs/in-depth/manual-code-splitting)). Wenn du ein Framework verwendest, lies dessen Dokumentation, um zu konfigurieren, wie Chunks aufgeteilt werden.
+Du kannst konfigurieren, wie Chunks aufgeteilt werden, indem du [`build.rolldownOptions.output.codeSplitting`](https://rolldown.rs/reference/OutputOptions.codeSplitting) verwendest (siehe [Rolldown-Dokumentation](https://rolldown.rs/in-depth/manual-code-splitting)). Wenn du ein Framework verwendest, lies dessen Dokumentation, um zu konfigurieren, wie Chunks aufgeteilt werden.
 
 ## Fehlerbehandlung beim Laden
 
@@ -377,5 +377,5 @@ const config: UserConfig = {
 
 Beachte, dass der übergebene `filename` eine dekodierte URL ist. Gibt die Funktion einen URL-String zurück, sollte dieser ebenfalls dekodiert sein. Vite übernimmt die Kodierung beim Rendern der URLs automatisch. Wird ein Objekt mit `runtime` zurückgegeben, musst du dich bei Bedarf selbst um die Kodierung kümmern, da der Laufzeitcode unverändert ausgegeben wird.
 
-Bei JavaScript-Preload-Abhängigkeiten können `filename` und `hostId` Hash-Platzhalter von Rolldown wie `!~{001}~` enthalten. Behalte diese Platzhalter bei, wenn du eine URL oder einen Laufzeitausdruck zurückgeben, der diese Pfade verwendet.
+Bei JavaScript-Preload-Abhängigkeiten können `filename` und `hostId` Hash-Platzhalter von Rolldown wie `!~{001}~` enthalten. Behalte diese Platzhalter bei, wenn du eine URL oder einen Laufzeitausdruck zurückgibst, der diese Pfade verwendet.
 Vite akzeptiert sowohl literale Platzhalter als auch Platzhalter mit prozentkodierten geschweiften Klammern, etwa `!~%7B001%7D~` oder `!~%7b001%7d~`, und löst beide Formen in die endgültigen Hashes auf.

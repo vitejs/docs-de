@@ -299,11 +299,11 @@ Vor Vite 2.7 wurde dies mit einem positionalen `ssr`-Parameter an Plugin-Hooks �
 
 ## SSR-Ziel
 
-Das Standardziel für den SSR-Build ist eine Node-Umgebung, aber du kannst den Server auch in einem Web Worker ausführen. Die Paket-Eintragsauflösung ist für jede Plattform unterschiedlich. Du kannst das Ziel auf Web Worker setzen, indem du `ssr.target` auf `'webworker'` setzen.
+Das Standardziel für den SSR-Build ist eine Node-Umgebung, aber du kannst den Server auch in einem Web Worker ausführen. Die Paket-Eintragsauflösung ist für jede Plattform unterschiedlich. Du kannst das Ziel auf Web Worker setzen, indem du `ssr.target` auf `'webworker'` setzt.
 
 ## SSR-Bundle
 
-In einigen Fällen, wie bei `webworker`-Laufzeiten, möchtest du deinen SSR-Build möglicherweise in eine einzige JavaScript-Datei bündeln. Dieses Verhalten kannst du aktivieren, indem du `ssr.noExternal` auf `true` setzen. Dies hat zwei Auswirkungen:
+In einigen Fällen, wie bei `webworker`-Laufzeiten, möchtest du deinen SSR-Build möglicherweise in eine einzige JavaScript-Datei bündeln. Dieses Verhalten kannst du aktivieren, indem du `ssr.noExternal` auf `true` setzt. Dies hat zwei Auswirkungen:
 
 - Alle Abhängigkeiten werden als `noExternal` behandelt.
 - Ein Fehler wird ausgelöst, wenn Node.js-Standardmodule importiert werden.

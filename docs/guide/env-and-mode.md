@@ -198,7 +198,7 @@ Und erstelle eine `.env.staging`-Datei:
 VITE_APP_TITLE=Meine App (staging)
 ```
 
-Da `vite build` standardmäßig eine Produktionsversion erstellt, kannst du dies ebenfalls ändern und eine Entwicklungsversion erstellen, indem du einen anderen Modus und eine `.env`-Dateikonfiguration verwenden:
+Da `vite build` standardmäßig eine Produktionsversion erstellt, kannst du dies ebenfalls ändern und eine Entwicklungsversion erstellen, indem du einen anderen Modus und eine `.env`-Dateikonfiguration verwendest:
 
 ```[.env.testing]
 NODE_ENV=development

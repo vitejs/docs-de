@@ -160,7 +160,7 @@ Der Hook kann Folgendes auswählen:
   }
   ```
 
-- Gib ein leeres Array zurück und führe eine vollständige benutzerdefinierte HMR-Verarbeitung durch, indem du benutzerdefinierte Ereignisse an den Client senden:
+- Gib ein leeres Array zurück und führe eine vollständige benutzerdefinierte HMR-Verarbeitung durch, indem du benutzerdefinierte Ereignisse an den Client sendest:
 
   ```js
   hotUpdate() {

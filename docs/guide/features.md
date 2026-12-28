@@ -337,7 +337,7 @@ Vite verbessert die `@import`-Auflösung für Sass und Less, so dass Vite-Aliase
 
 `@import` alias und url rebasing werden für Stylus aufgrund seiner API-Beschränkungen nicht unterstützt.
 
-Du kannst auch CSS-Module in Kombination mit Präprozessoren verwenden, indem du der Dateierweiterung `.module` voranstellen, zum Beispiel `style.module.scss`.
+Du kannst auch CSS-Module in Kombination mit Präprozessoren verwenden, indem du der Dateierweiterung `.module` voranstellst, zum Beispiel `style.module.scss`.
 
 ### Deaktivieren der CSS-Injektion in die Seite
 
@@ -356,7 +356,7 @@ Standard- und benannte Importe aus CSS-Dateien (z.B. `import style from './foo.c
 
 Vite verwendet standardmäßig [Lightning CSS](https://lightningcss.dev/), um CSS in Produktions-Builds zu minifizieren. Für die übrige CSS-Verarbeitung wird jedoch weiterhin PostCSS verwendet.
 
-Es gibt eine experimentelle Unterstützung, um die CSS-Verarbeitung vollständig mit Lightning CSS durchzuführen. Du kannst dich dafür entscheiden, indem du [`css.transformer: 'lightningcss'`](../config/shared-options.md#css-transformer) hinzufügen.
+Es gibt eine experimentelle Unterstützung, um die CSS-Verarbeitung vollständig mit Lightning CSS durchzuführen. Du kannst dich dafür entscheiden, indem du [`css.transformer: 'lightningcss'`](../config/shared-options.md#css-transformer) hinzufügst.
 
 Um dies zu konfigurieren, kannst du Lightning CSS-Optionen an die Konfigurationsoption [`css.lightningcss`](../config/shared-options.md#css-lightningcss) übergeben. Um CSS-Module zu konfigurieren, verwende [`css.lightningcss.cssModules`](https://lightningcss.dev/css-modules.html) anstelle von [`css.modules`](../config/shared-options.md#css-modules) (die die Art und Weise konfiguriert, wie PostCSS CSS-Module behandelt).
 
@@ -872,7 +872,7 @@ Um die Datei an einem anderen Pfad bereitzustellen, kann beispielsweise `{ fileN
 
 Vite extrahiert automatisch das CSS, das von Modulen in einem asynchronen Chunk verwendet wird, und erzeugt dafür eine separate Datei. Die CSS-Datei wird automatisch über einen `<link>`-Tag geladen, wenn der zugehörige asynchrone Chunk geladen wird, und der asynchrone Chunk wird garantiert erst ausgewertet, nachdem das CSS geladen wurde, um [FOUC](https://en.wikipedia.org/wiki/Flash_of_unstyled_content#:~:text=A%20flash%20of%20unstyled%20content,before%20all%20information%20is%20retrieved.) zu vermeiden.
 
-Wenn du das gesamte CSS lieber in eine einzige Datei extrahiert haben möchtest, kannst du die Aufteilung des CSS-Codes deaktivieren, indem du [`build.cssCodeSplit`](/config/build-options.md#build-csscodesplit) auf `false` setzen.
+Wenn du das gesamte CSS lieber in eine einzige Datei extrahiert haben möchtest, kannst du die Aufteilung des CSS-Codes deaktivieren, indem du [`build.cssCodeSplit`](/config/build-options.md#build-csscodesplit) auf `false` setzt.
 
 ### Generierung von Preload-Direktiven
 

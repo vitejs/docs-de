@@ -198,7 +198,7 @@ export class ModuleRunner {
 
 Der Modul-Evaluator in `ModuleRunner` ist für die Ausführung des Codes verantwortlich. Vite exportiert `ESModulesEvaluator` standardmäßig und verwendet `new AsyncFunction`, um den Code zu evaluieren. Du kannst deine eigene Implementierung bereitstellen, wenn deine JavaScript-Laufzeitumgebung keine unsichere Evaluierung unterstützt.
 
-Der Modul-Runner stellt die Methode `import` zur Verfügung. Wenn der Vite-Server das HMR-Ereignis `full-reload` auslöst, werden alle betroffenen Module erneut ausgeführt. Beachte, dass der Modul-Runner in diesem Fall das Objekt `exports` nicht aktualisiert (sondern überschreibt), sodass du `import` ausführen oder das Modul erneut aus `evaluatedModules` abrufen musst, wenn du auf das aktuelle Objekt `exports` angewiesen sind.
+Der Modul-Runner stellt die Methode `import` zur Verfügung. Wenn der Vite-Server das HMR-Ereignis `full-reload` auslöst, werden alle betroffenen Module erneut ausgeführt. Beachte, dass der Modul-Runner in diesem Fall das Objekt `exports` nicht aktualisiert (sondern überschreibt), sodass du `import` ausführen oder das Modul erneut aus `evaluatedModules` abrufen musst, wenn du auf das aktuelle Objekt `exports` angewiesen bist.
 
 **Beispielnutzung:**
 

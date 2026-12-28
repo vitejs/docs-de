@@ -50,7 +50,7 @@ if (isRunnableDevEnvironment(server.environments.ssr)) {
 ```
 
 :::warning
-Der `Runner` wird faul ausgewertet, wenn das erste Mal auf ihn zugegriffen wird. Achte darauf, dass Vite die Source-Map-Unterstützung aktiviert, wenn der `Runner` erstellt wird, indem du `process.setSourceMapsEnabled` aufrufen oder `Error.prepareStackTrace` überschreiben, wenn es nicht verfügbar ist.
+Der `Runner` wird faul ausgewertet, wenn das erste Mal auf ihn zugegriffen wird. Achte darauf, dass Vite die Source-Map-Unterstützung aktiviert, wenn der `Runner` erstellt wird, indem du `process.setSourceMapsEnabled` aufrufst oder `Error.prepareStackTrace` überschreibst, wenn es nicht verfügbar ist.
 :::
 
 Ausgehend von einem Vite-Server, der im Middleware-Modus konfiguriert ist, wie in der [SSR-Einrichtungsanleitung] (/guide/ssr#setting-up-the-dev-server) beschrieben, implementieren wir die SSR-Middleware mithilfe der Umgebungs-API. Beachte, dass der Name nicht `ssr` lauten muss, weshalb wir den Namen `server` für dieses Beispiel gewählt haben. Die Fehlerbehandlung wird weggelassen.
