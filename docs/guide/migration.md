@@ -96,111 +96,13 @@ const plugin = {
 }
 ```
 
-Derzeit unterstützt der Oxc-Transformer das Herunterkonvertieren nativer Dekoratoren nicht, da wir auf das Fortschreiten der Spezifikation warten, siehe([oxc-project/oxc#9170](https://github.com/oxc-project/oxc/issues/9170)).
+::: info Unterstützung für Standard-Dekoratoren
 
-:::: details Workaround für das Herunterkonvertieren nativer Dekoratoren
+Vor Oxc 0.164.0 / Rolldown 1.6.0 / Vite 8.4.6 wurden Standard-Dekoratoren nicht unterstützt, und diese Seite empfahl, Babel- oder SWC-Plugins zu verwenden. Inzwischen werden sie unterstützt, und Sie können diese Plugins entfernen.
 
-Sie können vorerst [Babel](https://babeljs.io/) oder [SWC](https://swc.rs/) verwenden, um native Dekoratoren herunterzukonvertieren.
-
-**Babel verwenden:**
-
-::: code-group
-
-```bash [npm]
-$ npm install -D @rolldown/plugin-babel @babel/plugin-proposal-decorators
-```
-
-```bash [Yarn]
-$ yarn add -D @rolldown/plugin-babel @babel/plugin-proposal-decorators
-```
-
-```bash [pnpm]
-$ pnpm add -D @rolldown/plugin-babel @babel/plugin-proposal-decorators
-```
-
-```bash [Bun]
-$ bun add -D @rolldown/plugin-babel @babel/plugin-proposal-decorators
-```
-
-```bash [Deno]
-$ deno add -D npm:@rolldown/plugin-babel npm:@babel/plugin-proposal-decorators
-```
+Um Standard-Dekoratoren in JS-Dateien während der Entwicklung zu transformieren, setzen Sie wie bisher [`oxc.exclude: []`](/config/shared-options#oxc).
 
 :::
-
-```ts [vite.config.ts]
-import { defineConfig } from 'vite'
-import babel from '@rolldown/plugin-babel'
-
-function decoratorPreset(options: Record<string, unknown>) {
-  return {
-    preset: () => ({
-      plugins: [['@babel/plugin-proposal-decorators', options]],
-    }),
-    rolldown: {
-      // Führe diese Transformation nur aus, wenn die Datei einen Dekorator enthält
-      filter: {
-        code: '@',
-      },
-    },
-  }
-}
-
-export default defineConfig({
-  plugins: [babel({ presets: [decoratorPreset({ version: '2023-11' })] })],
-})
-```
-
-**SWC verwenden:**
-
-::: code-group
-
-```bash [npm]
-$ npm install -D @rollup/plugin-swc @swc/core
-```
-
-```bash [Yarn]
-$ yarn add -D @rollup/plugin-swc @swc/core
-```
-
-```bash [pnpm]
-$ pnpm add -D @rollup/plugin-swc @swc/core
-```
-
-```bash [Bun]
-$ bun add -D @rollup/plugin-swc @swc/core
-```
-
-```bash [Deno]
-$ deno add -D npm:@rollup/plugin-swc npm:@swc/core
-```
-
-:::
-
-```js
-import { defineConfig, withFilter } from 'vite'
-import swc from '@rollup/plugin-swc'
-
-export default defineConfig({
-  // ...
-  plugins: [
-    withFilter(
-      swc({
-        swc: {
-          jsc: {
-            parser: { decorators: true, decoratorsBeforeExport: true },
-            transform: { decoratorVersion: '2023-11' },
-          },
-        },
-      }),
-      // Führe diese Transformation nur aus, wenn die Datei einen Dekorator enthält.
-      { transform: { code: '@' } },
-    ),
-  ],
-})
-```
-
-::::
 
 #### esbuild-Fallbacks
 
