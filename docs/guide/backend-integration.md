@@ -27,7 +27,7 @@ Wenn Sie eine benutzerdefinierte Integration benötigen, können Sie den Schritt
    })
    ```
 
-   Wenn Sie das [Module-Preload-Polyfill](/config/build-options.md#build-polyfillmodulepreload) nicht deaktiviert haben, müssen Sie auch das Polyfill in Ihrem Einstiegspunkt importieren:
+   Wenn Sie das [Module-Preload-Polyfill](/config/build-options.md#build-modulepreload) nicht deaktiviert haben, müssen Sie auch das Polyfill in Ihrem Einstiegspunkt importieren:
 
    ```js
    // am Anfang Ihres Anwendungseinstiegspunkts
