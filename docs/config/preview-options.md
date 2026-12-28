@@ -94,5 +94,6 @@ Siehe [`server.cors`](./server-options#server-cors) für mehr Details.
 ## preview.headers
 
 - **Typ:** `OutgoingHttpHeaders`
+- **Standard:** [`server.headers`](./server-options#server-headers)
 
 Legen Sie Serverantwort-Header fest.

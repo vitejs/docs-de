@@ -560,7 +560,7 @@ Während des Builds ergänzt Vite die Build-Ausgabeobjekte von Rolldown mit eine
 
 Dieses ist verfügbar durch:
 
-- `RenderedChunk` (z. B. in `renderChunk` und `augmentChunkHash`)
+- `RenderedChunk` (z. B. in `renderChunk`, `renderBundle` und `augmentChunkHash`)
 - `OutputChunk` und `OutputAsset` (z. B. in `generateBundle` und `writeBundle`)
 
 `viteMetadata` stellt Folgendes bereit:

@@ -40,6 +40,8 @@ Die Ausnahme ist, wenn Sie URLs dynamisch konkatentieren müssen. In diesem Fall
 
 Für erweiterte Steuerung des Basispfads siehe [Erweiterte Basisoptionen](#erweiterte-basisoptionen).
 
+In Browser-Builds mit Formaten wie IIFE oder UMD kann Vite `document.baseURI` als Fallback-Basis verwenden, wenn relative Asset-URLs aufgelöst werden. Ein HTML-`<base href>` kann daher beeinflussen, wohin diese URLs aufgelöst werden. Stellen Sie sicher, dass die Dokumentbasis unter der Kontrolle Ihrer Anwendung bleibt.
+
 ## Anpassen des Builds
 
 Der Build kann über verschiedene [Build-Konfigurationsoptionen](/config/build-options.md) angepasst werden. Konkret können Sie die zugrunde liegenden [Rolldown-Optionen](https://rolldown.rs/reference/) direkt über `build.rolldownOptions` anpassen:
@@ -297,7 +299,37 @@ Für fortgeschrittene Anwendungsfälle können die bereitgestellten Assets und �
 - Die generierten gehashten Assets (JS, CSS und andere Dateitypen wie Bilder)
 - Die kopierten [öffentlichen Dateien](assets.md#the-public-directory)
 
-A single static [base](#public-base-path) isn't enough in these scenarios. Vite provides experimental support for advanced base options during build, using `experimental.renderBuiltUrl`.
+Eine einzige statische [Basis](#public-base-path) reicht in diesen Szenarien nicht aus. Der experimentelle Plugin-Hook `renderBuiltUrl` kann gebaute URLs während des Builds ändern.
+
+```ts
+import type { Plugin } from 'vite'
+
+const publicCdn: Plugin = {
+  name: 'public-cdn',
+  renderBuiltUrl: {
+    filter: { type: ['public'] },
+    handler(specifier) {
+      if (specifier.type === 'url') {
+        return {
+          type: 'url',
+          value: {
+            ...specifier.value,
+            protocol: 'https:',
+            hostname: 'cdn.example.com',
+          },
+        }
+      }
+      return specifier
+    },
+  },
+}
+```
+
+Jeder passende Hook erhält das Ergebnis des vorherigen Hooks. Der Hook-Kontext stellt die aktuelle Build-Umgebung als `this.environment` bereit. URL-Pfadnamen und -Fragmente liegen in ihrer URL-kodierten Form vor. Verwenden Sie `searchParams`, um Query-Parameter zu lesen und zu ändern.
+
+Verwenden Sie `static-import`, um nach Imports und Re-Exports zwischen erzeugten Chunks zu filtern, und `dynamic-import` für literale dynamische Imports zwischen erzeugten Chunks. Vite übernimmt die umgeschriebenen Specifier auch in Module-Preloads und die generierte Chunk-Import-Map. In JavaScript ist `hostId` der Dateiname des Ausgabe-Chunks und kann noch Hash-Platzhalter enthalten.
+
+Vite unterstützt außerdem die Konfigurationsoption `experimental.renderBuiltUrl`. Ist sie gesetzt, hat sie Vorrang vor dem Plugin-Hook.
 
 ```ts twoslash
 import type { UserConfig } from 'vite'
@@ -343,4 +375,7 @@ const config: UserConfig = {
 }
 ```
 
-Note that the `filename` passed is a decoded URL, and if the function returns a URL string, it should also be decoded. Vite will handle the encoding automatically when rendering the URLs. If an object with `runtime` is returned, encoding should be handled yourself where needed as the runtime code will be rendered as is.
+Beachten Sie, dass der übergebene `filename` eine dekodierte URL ist. Gibt die Funktion einen URL-String zurück, sollte dieser ebenfalls dekodiert sein. Vite übernimmt die Kodierung beim Rendern der URLs automatisch. Wird ein Objekt mit `runtime` zurückgegeben, müssen Sie sich bei Bedarf selbst um die Kodierung kümmern, da der Laufzeitcode unverändert ausgegeben wird.
+
+Bei JavaScript-Preload-Abhängigkeiten können `filename` und `hostId` Hash-Platzhalter von Rolldown wie `!~{001}~` enthalten. Behalten Sie diese Platzhalter bei, wenn Sie eine URL oder einen Laufzeitausdruck zurückgeben, der diese Pfade verwendet.
+Vite akzeptiert sowohl literale Platzhalter als auch Platzhalter mit prozentkodierten geschweiften Klammern, etwa `!~%7B001%7D~` oder `!~%7b001%7d~`, und löst beide Formen in die endgültigen Hashes auf.

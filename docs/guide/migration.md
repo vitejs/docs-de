@@ -96,111 +96,25 @@ const plugin = {
 }
 ```
 
-Derzeit unterstützt der Oxc-Transformer das Herunterkonvertieren nativer Dekoratoren nicht, da wir auf das Fortschreiten der Spezifikation warten, siehe([oxc-project/oxc#9170](https://github.com/oxc-project/oxc/issues/9170)).
+::: info Unterstützung für Standard-Dekoratoren
 
-:::: details Workaround für das Herunterkonvertieren nativer Dekoratoren
+Vor Oxc 0.164.0 / Rolldown 1.6.0 / Vite 8.4.6 wurden Standard-Dekoratoren nicht unterstützt, und diese Seite empfahl, Babel- oder SWC-Plugins zu verwenden. Inzwischen werden sie unterstützt, und Sie können diese Plugins entfernen.
 
-Sie können vorerst [Babel](https://babeljs.io/) oder [SWC](https://swc.rs/) verwenden, um native Dekoratoren herunterzukonvertieren.
-
-**Babel verwenden:**
-
-::: code-group
-
-```bash [npm]
-$ npm install -D @rolldown/plugin-babel @babel/plugin-proposal-decorators
-```
-
-```bash [Yarn]
-$ yarn add -D @rolldown/plugin-babel @babel/plugin-proposal-decorators
-```
-
-```bash [pnpm]
-$ pnpm add -D @rolldown/plugin-babel @babel/plugin-proposal-decorators
-```
-
-```bash [Bun]
-$ bun add -D @rolldown/plugin-babel @babel/plugin-proposal-decorators
-```
-
-```bash [Deno]
-$ deno add -D npm:@rolldown/plugin-babel npm:@babel/plugin-proposal-decorators
-```
-
-:::
-
-```ts [vite.config.ts]
-import { defineConfig } from 'vite'
-import babel from '@rolldown/plugin-babel'
-
-function decoratorPreset(options: Record<string, unknown>) {
-  return {
-    preset: () => ({
-      plugins: [['@babel/plugin-proposal-decorators', options]],
-    }),
-    rolldown: {
-      // Führe diese Transformation nur aus, wenn die Datei einen Dekorator enthält
-      filter: {
-        code: '@',
-      },
-    },
-  }
-}
-
-export default defineConfig({
-  plugins: [babel({ presets: [decoratorPreset({ version: '2023-11' })] })],
-})
-```
-
-**SWC verwenden:**
-
-::: code-group
-
-```bash [npm]
-$ npm install -D @rollup/plugin-swc @swc/core
-```
-
-```bash [Yarn]
-$ yarn add -D @rollup/plugin-swc @swc/core
-```
-
-```bash [pnpm]
-$ pnpm add -D @rollup/plugin-swc @swc/core
-```
-
-```bash [Bun]
-$ bun add -D @rollup/plugin-swc @swc/core
-```
-
-```bash [Deno]
-$ deno add -D npm:@rollup/plugin-swc npm:@swc/core
-```
-
-:::
+Vite transformiert `.js`- und `.mjs`-Dateien während der Entwicklung standardmäßig nicht. Um darin Standard-Dekoratoren zu verwenden, setzen Sie [`oxc.include` und `oxc.exclude`](/config/shared-options#oxc):
 
 ```js
-import { defineConfig, withFilter } from 'vite'
-import swc from '@rollup/plugin-swc'
+import { defineConfig } from 'vite'
 
 export default defineConfig({
-  // ...
-  plugins: [
-    withFilter(
-      swc({
-        swc: {
-          jsc: {
-            parser: { decorators: true, decoratorsBeforeExport: true },
-            transform: { decoratorVersion: '2023-11' },
-          },
-        },
-      }),
-      // Führe diese Transformation nur aus, wenn die Datei einen Dekorator enthält.
-      { transform: { code: '@' } },
-    ),
-  ],
+  oxc: {
+    include: /\.m?[jt]sx?$/,
+    // .js- und .mjs-Dateien in node_modules weiterhin überspringen
+    exclude: /\/node_modules\/.*\.m?js$/,
+  },
 })
 ```
 
-::::
+:::
 
 #### esbuild-Fallbacks
 
@@ -211,8 +125,6 @@ export default defineConfig({
 Für die JavaScript-Minifizierung wird nun der Oxc-Minimierer anstelle von esbuild verwendet. Sie können die veraltete Option [`build.minify: ‚esbuild‘`](/config/build-options#build-minify) verwenden, um wieder zu esbuild zurückzukehren. Diese Konfigurationsoption wird in Zukunft entfernt, und Sie müssen `esbuild` als `devDependency` installieren, da Vite nicht mehr direkt auf esbuild angewiesen ist.
 
 Wenn Sie bisher die `esbuild.minify*`-Optionen zur Steuerung des Minifizierungsverhaltens verwendet haben, können Sie nun stattdessen `build.rolldownOptions.output.minify` verwenden. Wenn Sie die Option `esbuild.drop` verwendet haben, können Sie nun die [`build.rolldownOptions.output.minify.compress.drop*`-Optionen](https://oxc.rs/docs/guide/usage/minifier/dead-code-elimination) verwenden.
-
-Das Verzerrung von Eigenschaften und die damit verbundenen Optionen ([`mangleProps`, `reserveProps`, `mangleQuoted`, `mangleCache`](https://esbuild.github.io/api/#mangle-props)) werden von Oxc nicht unterstützt. Wenn Sie diese Optionen benötigen, lesen Sie bitte [oxc-project/oxc#15375](https://github.com/oxc-project/oxc/issues/15375).
 
 esbuild und der Oxc-Minimierer gehen von leicht unterschiedlichen Annahmen bezüglich des Quellcodes aus. Falls Sie vermuten, dass der Minimierer Fehler in Ihrem Code verursacht, können Sie diese Annahmen hier vergleichen:
 
@@ -291,6 +203,57 @@ Die Option `build.rollupOptions.watch.chokidar` wurde entfernt. Bitte wechseln S
 
 Die Option `output.manualChunks` ist veraltet. Rolldown verfügt über die flexiblere Option [`codeSplitting`](https://rolldown.rs/reference/OutputOptions.codeSplitting). Weitere Informationen zu `codeSplitting` finden Sie in der Dokumentation von Rolldown: [Manual Code Splitting - Rolldown](https://rolldown.rs/in-depth/manual-code-splitting).
 
+### Entfernte Option `build.rollupOptions.output.experimentalMinChunkSize` {#removed-build-rollupoptions-output-experimentalminchunksize-option}
+
+Die Option `build.rollupOptions.output.experimentalMinChunkSize` wird nicht mehr unterstützt, und Rolldown hat keine Option, die kleine Chunks auf dieselbe Weise zusammenführt (`codeSplitting.minSize` führt keine Chunks zusammen, sondern überspringt nur `groups`, die zu klein sind). Wenn Sie sie verwendet haben, um viele kleine Dateien zu vermeiden, können Sie stattdessen [`codeSplitting.inlineChunks`](https://rolldown.rs/in-depth/inline-chunks) (Vite 8.4.4+) verwenden. Damit werden kleine gemeinsam genutzte Chunks in die Chunks kopiert, die sie importieren.
+
+Falls Ihre Konfiguration noch `build.rollupOptions` verwendet, benennen Sie es zuerst in `build.rolldownOptions` um. Sind beide gesetzt, ignoriert Vite `rollupOptions` ohne Warnung.
+
+Für eine App mit einer einzigen HTML-Seite beginnen Sie mit dieser Konfiguration:
+
+```js
+import { defineConfig } from 'vite'
+
+export default defineConfig({
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          // Gemeinsam genutzte Chunks unter 10 KiB (vor der Minifizierung)
+          // in die Chunks kopieren, die sie importieren
+          inlineChunks: {
+            maxSize: 10 * 1024,
+            // Chunks mit Styles getrennt lassen, da das Kopieren
+            // ändern kann, welche Style-Regel greift
+            exclude:
+              /\.(css|scss|sass|less|styl|stylus|pcss|postcss|sss)(\?|$)/,
+          },
+          groups: [
+            // Den beim Start benötigten Code zusammenhalten
+            {
+              name: 'initial',
+              tags: ['$initial'],
+              includeDependenciesRecursively: false,
+            },
+          ],
+        },
+      },
+    },
+  },
+})
+```
+
+Ihr bisheriger Wert für `experimentalMinChunkSize` lässt sich nicht übertragen. Beginnen Sie daher mit 10 KiB und vergleichen Sie, wie viele Dateien Ihre Seiten laden. Die erste Seite lädt eventuell ein paar Dateien mehr, prüfen Sie also auch andere Seiten.
+
+Manche Apps benötigen eine andere Konfiguration:
+
+- **Gemeinsam genutzte Komponenten mit Styles:** `exclude` hält sie in separaten Dateien. Wenn Ihre Styles nicht [von der Reihenfolge der Regeln abhängen](https://rolldown.rs/in-depth/inline-chunks#plugins), können Sie es entfernen, damit Seiten weniger Dateien laden.
+- **Bestehende `manualChunks` oder `groups`:** `manualChunks` wird ignoriert, wenn `codeSplitting` gesetzt ist. Um eine `manualChunks`-Funktion beizubehalten, fügen Sie sie als Gruppe hinzu: `{ name: manualChunks }`. Platzieren Sie sie und alle Vendor-Gruppen vor der Gruppe `initial`, die sonst die beim Start geladenen Module übernimmt.
+- **Viele kleine Module, die mit `import()` geladen werden, etwa Icons:** `inlineChunks` führt sie nicht zusammen. Wenn es in Ordnung ist, sie alle gemeinsam zu laden, fügen Sie nach der Gruppe `initial` eine Gruppe für sie hinzu, z. B. `{ name: 'icons', test: /[\\/]icons[\\/]/, includeDependenciesRecursively: false }`.
+- **Mehrere HTML-Seiten:** Entfernen Sie die Gruppe `initial`. Mit ihr würde jede Seite den Startcode aller Seiten laden.
+- **SSR- oder Bibliotheks-Builds:** Diese Builds schlagen mit dieser Konfiguration fehl, da sie die [Voraussetzungen von `inlineChunks`](https://rolldown.rs/in-depth/inline-chunks#usage) nicht erfüllen. Setzen Sie diese Optionen bei einer App mit SSR stattdessen in `environments.client.build.rolldownOptions`. Verwenden Sie diese Konfiguration nicht für eine Bibliothek.
+- **Ein Meta-Framework wie SvelteKit oder React Router im Framework-Modus:** Diese Konfiguration kann den Build fehlschlagen lassen. Wie die Aufteilung in Chunks konfiguriert wird, entnehmen Sie der Dokumentation des Frameworks.
+
 ### `build()` wirft `BundleError`
 
 _Diese Änderung betrifft nur Nutzer:innen der JS-API._
@@ -368,7 +331,6 @@ Diese grundlegenden Änderungen werden voraussichtlich nur einen kleine Anzahl v
   - `shouldTransformCachedModule`-Hook ([rolldown#4389](https://github.com/rolldown/rolldown/issues/4389))
   - `resolveImportMeta`-Hook ([rolldown#1010](https://github.com/rolldown/rolldown/issues/1010))
   - `renderDynamicImport`-Hook ([rolldown#4532](https://github.com/rolldown/rolldown/issues/4532))
-  - `resolveFileUrl`-Hook
 - Die Funktionen `parseAst` / `parseAstAsync` sind nun veraltet und werden durch die Funktionen `parse` / `parseAsync` ersetzt, die mehr Funktionen haben
 - Kommentare werden vor dem `renderChunk`-Hook entfernt statt danach
 - Kommentare, die nicht [hier](https://rolldown.rs/reference/OutputOptions.comments) aufgeführt sind, werden verschoben, während Rollup Kommentare nur entfernt, wenn der angrenzende Code entfernt wird

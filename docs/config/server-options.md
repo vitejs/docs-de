@@ -377,7 +377,7 @@ createServer()
 - **Typ:** `boolean | 'extended'`
 - **Standard:** `true` (standardmäßig aktiviert seit Vite 2.7)
 
-Beschränken Sie das Servieren von Dateien außerhalb des Arbeitsbereichs.
+Beschränken Sie das Servieren von Dateien außerhalb von [`server.fs.allow`](#server-fs-allow), das standardmäßig das Stammverzeichnis des Arbeitsbereichs ist.
 
 Setzen Sie den Wert auf `'extended'`, um die Zugriffsprüfungen auch auf Module anzuwenden, die von Plugins per `load` geladen werden – ausgenommen IDs, die mit `\0` beginnen.
 
@@ -385,7 +385,7 @@ Setzen Sie den Wert auf `'extended'`, um die Zugriffsprüfungen auch auf Module 
 
 - **Typ:** `string[]`
 
-Beschränken Sie Dateien, die über `/@fs/` serviert werden können. Wenn `server.fs.strict` auf `true` oder `'extended'` gesetzt ist, führt der Zugriff auf Dateien außerhalb dieser Verzeichnisliste, die nicht von einer erlaubten Datei importiert werden, zu einem 403-Fehler.
+Beschränken Sie, welche Dateien der Dev-Server servieren kann, sowohl unterhalb des Projektstammverzeichnisses als auch über `/@fs/`. Wenn `server.fs.strict` auf `true` oder `'extended'` gesetzt ist, führt der Zugriff auf Dateien außerhalb dieser Verzeichnisliste, die nicht von einer erlaubten Datei importiert werden, zu einem 403-Fehler.
 
 Sowohl Verzeichnisse als auch Dateien können angegeben werden.
 
@@ -470,7 +470,7 @@ export default defineConfig({
 - **Typ:** `false | (sourcePath: string, sourcemapPath: string) => boolean`
 - **Standard:** `(sourcePath) => /(?:^|[\\/])node_modules(?:[\\/]|$)/.test(sourcePath)`
 
-Gibt an, ob Quelldateien in der Server-Sourcemap ignoriert werden sollen, die verwendet wird, um die [`x_google_ignoreList`-Source-Map-Erweiterung](https://developer.chrome.com/blog/devtools-better-angular-debugging/#the-x_google_ignorelist-source-map-extension) zu füllen.
+Gibt an, ob Quelldateien in der Server-Sourcemap ignoriert werden sollen, die verwendet wird, um das Source-Map-Feld `ignoreList` zu füllen (früher bekannt als [`x_google_ignoreList`-Source-Map-Erweiterung](https://developer.chrome.com/articles/x-google-ignore-list/)).
 
 `server.sourcemapIgnoreList` entspricht [`build.rolldownOptions.output.sourcemapIgnoreList`](https://rolldown.rs/reference/OutputOptions.sourcemapIgnoreList) für den Entwicklungsserver. Ein Unterschied zwischen den beiden Konfigurationsoptionen besteht darin, dass die Rolldown-Funktion für `sourcePath` einen relativen Pfad aufruft, während `server.sourcemapIgnoreList` mit einem absoluten Pfad aufgerufen wird. Während der Entwicklung haben die meisten Module die Karte und die Quelle im selben Verzeichnis, sodass der relative Pfad für `sourcePath` der Dateiname selbst ist. In diesen Fällen erleichtern absolute Pfade ihre Verwendung.
 

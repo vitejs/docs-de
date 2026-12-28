@@ -465,6 +465,8 @@ Konfigurieren Sie Lightning CSS. Die vollständigen Transformationsoptionen find
 
 Definiert, ob benannte Imports aus `.json`-Dateien unterstützt werden sollen.
 
+Wenn Import-Attribute aktiviert sind, stellen Imports mit `with { type: 'json' }` unabhängig von dieser Einstellung nur den Default-Export bereit.
+
 ## json.stringify
 
 - **Typ:** `boolean | 'auto'`
