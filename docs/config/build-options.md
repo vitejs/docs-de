@@ -48,6 +48,8 @@ type ResolveModulePreloadDependenciesFn = (
 
 Die Funktion `resolveDependencies` wird für jeden dynamischen Import mit einer Liste der Chunks aufgerufen, von denen er abhängt, und sie wird auch für jeden Chunk aufgerufen, der in Entry-HTML-Dateien importiert wird. Ein neues dependencies-Array kann mit diesen gefilterten oder weiteren Abhängigkeiten zurückgegeben werden, wobei deren Pfade geändert werden. Die `deps`-Pfade sind relativ zum `build.outDir`. Der Rückgabewert sollte ein relativer Pfad zu `build.outDir` sein.
 
+Bei JavaScript-Hosts wird dieser Callback ausgeführt, bevor Rolldown die Chunk-Hashes berechnet. Pfade können Platzhalter wie `!~{001}~` enthalten, auf die Dateinamenfilter passen können. Behalten Sie die Platzhalter in den zurückgegebenen Pfaden bei, damit Rolldown sie auflösen kann.
+
 ```js twoslash
 /** @type {import('vite').UserConfig} */
 const config = {

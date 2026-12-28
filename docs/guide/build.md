@@ -375,4 +375,7 @@ const config: UserConfig = {
 }
 ```
 
-Note that the `filename` passed is a decoded URL, and if the function returns a URL string, it should also be decoded. Vite will handle the encoding automatically when rendering the URLs. If an object with `runtime` is returned, encoding should be handled yourself where needed as the runtime code will be rendered as is.
+Beachten Sie, dass der übergebene `filename` eine dekodierte URL ist. Gibt die Funktion einen URL-String zurück, sollte dieser ebenfalls dekodiert sein. Vite übernimmt die Kodierung beim Rendern der URLs automatisch. Wird ein Objekt mit `runtime` zurückgegeben, müssen Sie sich bei Bedarf selbst um die Kodierung kümmern, da der Laufzeitcode unverändert ausgegeben wird.
+
+Bei JavaScript-Preload-Abhängigkeiten können `filename` und `hostId` Hash-Platzhalter von Rolldown wie `!~{001}~` enthalten. Behalten Sie diese Platzhalter bei, wenn Sie eine URL oder einen Laufzeitausdruck zurückgeben, der diese Pfade verwendet.
+Vite akzeptiert sowohl literale Platzhalter als auch Platzhalter mit prozentkodierten geschweiften Klammern, etwa `!~%7B001%7D~` oder `!~%7b001%7d~`, und löst beide Formen in die endgültigen Hashes auf.
