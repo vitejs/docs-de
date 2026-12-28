@@ -31,7 +31,7 @@ _4. Juni 2026_
 
 ![Titelbild: Cloudflare unterstützt die Mission von Vite](/og-image-cloudflare-supports-vite.webp)
 
-Heute beginnt ein neuer Abschnitt für Vite: VoidZero schließt sich Cloudflare an. Die ganze Geschichte von Evan You können Sie in der [Ankündigung von VoidZero](https://voidzero.dev/posts/voidzero-cloudflare) nachlesen. Im [Blogpost von Cloudflare](https://blog.cloudflare.com/voidzero-joins-cloudflare/) erklärt Cloudflare, warum es in den Vite-Stack investiert, der inzwischen Teil der grundlegenden Infrastruktur des Webs geworden ist. Die Governance, Mission und Philosophie des Vite-Teams ändern sich nicht:
+Heute beginnt ein neuer Abschnitt für Vite: VoidZero schließt sich Cloudflare an. Die ganze Geschichte von Evan You kannst du in der [Ankündigung von VoidZero](https://voidzero.dev/posts/voidzero-cloudflare) nachlesen. Im [Blogpost von Cloudflare](https://blog.cloudflare.com/voidzero-joins-cloudflare/) erklärt Cloudflare, warum es in den Vite-Stack investiert, der inzwischen Teil der grundlegenden Infrastruktur des Webs geworden ist. Die Governance, Mission und Philosophie des Vite-Teams ändern sich nicht:
 
 - Vite bleibt Open Source unter der MIT-Lizenz.
 - Vite bleibt herstellerunabhängig; mit Vite gebaute Anwendungen sollen überall laufen können.

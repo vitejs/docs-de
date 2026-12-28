@@ -2,7 +2,7 @@
 title: 5. Jahrestag der Gründung des Vite-Teams
 layout: home
 theme: dark
-description: "Vite: The Documentary – erneute Premiere. Feiern Sie am 19. März um 15 Uhr UTC mit dem Ökosystem und erinnern Sie sich an die Geschichte, die wir gemeinsam geschrieben haben. Und diskutieren Sie auf der Live-Bühne über unsere Vergangenheit, Gegenwart und Zukunft. Wir freuen uns auf Sie!"
+description: "Vite: The Documentary – erneute Premiere. Feiere am 19. März um 15 Uhr UTC mit dem Ökosystem und erinnere dich an die Geschichte, die wir gemeinsam geschrieben haben. Und diskutiere auf der Live-Bühne über unsere Vergangenheit, Gegenwart und Zukunft. Wir freuen uns auf dich!"
 head:
   - - meta
     - property: og:type
@@ -12,7 +12,7 @@ head:
       content: 5. Jahrestag der Gründung des Vite-Teams
   - - meta
     - property: og:description
-      content: "Vite: The Documentary – erneute Premiere. Feiern Sie am 19. März um 15 Uhr UTC mit dem Ökosystem und erinnern Sie sich an die Geschichte, die wir gemeinsam geschrieben haben. Und diskutieren Sie auf der Live-Bühne über unsere Vergangenheit, Gegenwart und Zukunft. Wir freuen uns auf Sie!"
+      content: "Vite: The Documentary – erneute Premiere. Feiere am 19. März um 15 Uhr UTC mit dem Ökosystem und erinnere dich an die Geschichte, die wir gemeinsam geschrieben haben. Und diskutiere auf der Live-Bühne über unsere Vergangenheit, Gegenwart und Zukunft. Wir freuen uns auf dich!"
   - - meta
     - property: og:type
       content: website

@@ -40,7 +40,7 @@ Schnellzugriffe:
 
 In diesem Update haben wir uns darauf konzentriert, die Leistung des Entwicklungsservers zu verbessern. Die Auflösungslogik wurde optimiert, wodurch Hot Paths verbessert und intelligenteres Caching für das Auffinden von `package.json`, TS-Konfigurationsdateien und allgemein aufgelösten URLs implementiert wurde.
 
-Eine ausführliche Übersicht über die in diesem Blogbeitrag eines Vite-Mitwirkenden durchgeführten Leistungsarbeiten finden Sie hier: [Wie wir Vite 4.3 schneller gemacht haben 🚀](https://sun0day.github.io/blog/vite/why-vite4_3-is-faster.html).
+Eine ausführliche Übersicht über die in diesem Blogbeitrag eines Vite-Mitwirkenden durchgeführten Leistungsarbeiten findest du hier: [Wie wir Vite 4.3 schneller gemacht haben 🚀](https://sun0day.github.io/blog/vite/why-vite4_3-is-faster.html).
 
 Dieser Entwicklungssprint führte zu Geschwindigkeitsverbesserungen in allen Bereichen im Vergleich zu Vite 4.2.
 
@@ -64,7 +64,7 @@ Dies sind die Leistungsverbesserungen, wie sie von [sapphi-red/performance-compa
 
 ![Vite 4.3 vs 4.2 HMR time comparison](../images/vite4-3-hmr-time.webp)
 
-Mehr Informationen zu diesem Benchmark finden Sie [hier](https://gist.github.com/sapphi-red/25be97327ee64a3c1dce793444afdf6e). Spezifikationen und Versionen für diesen Leistungstest:
+Mehr Informationen zu diesem Benchmark findest du [hier](https://gist.github.com/sapphi-red/25be97327ee64a3c1dce793444afdf6e). Spezifikationen und Versionen für diesen Leistungstest:
 
 - CPU: Ryzen 9 5900X, Speicher: DDR4-3600 32GB, SSD: WD Blue SN550 NVME SSD
 - Windows 10 Pro 21H2 19044.2846
@@ -75,16 +75,16 @@ Mehr Informationen zu diesem Benchmark finden Sie [hier](https://gist.github.com
   - Vite 4.2 (swc): Vite 4.2.1 + plugin-react-swc 3.2.0
   - Vite 4.3 (swc): Vite 4.3.0 + plugin-react-swc 3.3.0
 
-Frühzeitige Anwender haben auch berichtet, dass sie eine Verbesserung der Entwicklungsstartzeit von 1,5x-2x bei echten Apps beim Testen der Vite 4.3 Beta festgestellt haben. Wir würden gerne die Ergebnisse für Ihre Apps erfahren.
+Frühzeitige Anwender haben auch berichtet, dass sie eine Verbesserung der Entwicklungsstartzeit von 1,5x-2x bei echten Apps beim Testen der Vite 4.3 Beta festgestellt haben. Wir würden gerne die Ergebnisse für deine Apps erfahren.
 
 ## Profiling
 
 Wir werden weiterhin an der Leistung von Vite arbeiten. Wir arbeiten an einem offiziellen [Benchmark-Tool](https://github.com/vitejs/vite-benchmark) für Vite, das es uns ermöglicht, Leistungsmetriken für jeden Pull Request zu erhalten.
 
-Und [vite-plugin-inspect](https://github.com/antfu/vite-plugin-inspect) verfügt jetzt über weitere leistungsbezogene Funktionen, um Ihnen dabei zu helfen, herauszufinden, welche Plugins oder Middleware für Ihre Anwendungen den Flaschenhals darstellen.
+Und [vite-plugin-inspect](https://github.com/antfu/vite-plugin-inspect) verfügt jetzt über weitere leistungsbezogene Funktionen, um dir dabei zu helfen, herauszufinden, welche Plugins oder Middleware für deine Anwendungen den Flaschenhals darstellen.
 
-Durch Verwenden von `vite --profile` (und dann Drücken von `p`) nach dem Laden der Seite wird ein CPU-Profil des Startvorgangs des Entwicklungsservers gespeichert. Sie können sie in einer Anwendung wie [speedscope](https://www.speedscope.app/) öffnen, um Leistungsprobleme zu identifizieren. Und Sie können Ihre Erkenntnisse mit dem Vite-Team in einer [Diskussion](https://github.com/vitejs/vite/discussions) oder im [Vite-Discord](https://chat.vite.dev) teilen.
+Durch Verwenden von `vite --profile` (und dann Drücken von `p`) nach dem Laden der Seite wird ein CPU-Profil des Startvorgangs des Entwicklungsservers gespeichert. Du kannst es in einer Anwendung wie [speedscope](https://www.speedscope.app/) öffnen, um Leistungsprobleme zu identifizieren. Und du kannst deine Erkenntnisse mit dem Vite-Team in einer [Diskussion](https://github.com/vitejs/vite/discussions) oder im [Vite-Discord](https://chat.vite.dev) teilen.
 
 ## Nächste Schritte
 
-Wir haben uns entschieden, in diesem Jahr nur eine Vite-Major-Version herauszubringen, die mit dem [Ende des Lebenszyklus von Node.js 16](https://endoflife.date/nodejs) im September übereinstimmt, und die Unterstützung für Node.js 14 und 16 in dieser Version fallen zu lassen. Wenn Sie sich beteiligen möchten, haben wir eine [Diskussion zu Vite 5](https://github.com/vitejs/vite/discussions/12466) gestartet, um frühzeitiges Feedback zu sammeln.
+Wir haben uns entschieden, in diesem Jahr nur eine Vite-Major-Version herauszubringen, die mit dem [Ende des Lebenszyklus von Node.js 16](https://endoflife.date/nodejs) im September übereinstimmt, und die Unterstützung für Node.js 14 und 16 in dieser Version fallen zu lassen. Wenn du dich beteiligen möchtest, haben wir eine [Diskussion zu Vite 5](https://github.com/vitejs/vite/discussions/12466) gestartet, um frühzeitiges Feedback zu sammeln.

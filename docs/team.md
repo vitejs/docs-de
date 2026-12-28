@@ -1,6 +1,6 @@
 ---
 layout: page
-title: Lernen Sie das Team kennen
+title: Lerne das Team kennen
 description: Die Entwicklung von Vite wird von einem internationalen Team geleitet.
 ---
 
@@ -16,7 +16,7 @@ import { core, advisors, emeriti } from './_data/team'
 
 <VPTeamPage>
   <VPTeamPageTitle>
-    <template #title>Lernen Sie das Team kennen</template>
+    <template #title>Lerne das Team kennen</template>
     <template #lead>
       Die Entwicklung von Vite wird von einem internationalen Team geleitet, von dem einige sich entschieden haben, im Folgenden vorgestellt zu werden.
     </template>

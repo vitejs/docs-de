@@ -37,11 +37,11 @@ Schnellzugriff: [Dokumentation](/), [Änderungsprotokoll](https://github.com/vit
 
 Dokumentation in anderen Sprachen: [简体中文](https://cn.vite.dev/), [日本語](https://ja.vite.dev/), [Español](https://es.vite.dev/), [Português](https://pt.vite.dev/), [한국어](https://ko.vite.dev/), [Deutsch](https://de.vite.dev/)
 
-Probieren Sie Vite 5.1 online in StackBlitz aus: [vanilla](https://vite.new/vanilla-ts), [vue](https://vite.new/vue-ts), [react](https://vite.new/react-ts), [preact](https://vite.new/preact-ts), [lit](https://vite.new/lit-ts), [svelte](https://vite.new/svelte-ts), [solid](https://vite.new/solid-ts), [qwik](https://vite.new/qwik-ts).
+Probier Vite 5.1 online in StackBlitz aus: [vanilla](https://vite.new/vanilla-ts), [vue](https://vite.new/vue-ts), [react](https://vite.new/react-ts), [preact](https://vite.new/preact-ts), [lit](https://vite.new/lit-ts), [svelte](https://vite.new/svelte-ts), [solid](https://vite.new/solid-ts), [qwik](https://vite.new/qwik-ts).
 
-Wenn Sie Vite noch nicht kennen, empfehlen wir Ihnen, zunächst die Anleitungen [Erste Schritte](/guide/) und [Funktionen](/guide/features) zu lesen.
+Wenn du Vite noch nicht kennst, empfehlen wir dir, zunächst die Anleitungen [Erste Schritte](/guide/) und [Funktionen](/guide/features) zu lesen.
 
-Um auf dem Laufenden zu bleiben, folgen Sie uns auf [X](https://x.com/vite_js) oder [Mastodon](https://webtoo.ls/@vite).
+Um auf dem Laufenden zu bleiben, folge uns auf [X](https://x.com/vite_js) oder [Mastodon](https://webtoo.ls/@vite).
 
 ## Vite-Laufzeit-API
 
@@ -50,11 +50,11 @@ Vite 5.1 bietet experimentelle Unterstützung für eine neue Vite-Laufzeit-API. 
 Die neue API bietet viele Vorteile:
 
 - Unterstützung für HMR während SSR.
-- Sie ist vom Server entkoppelt, sodass es keine Begrenzung hinsichtlich der Anzahl der Clients gibt, die einen einzelnen Server nutzen können – jeder Client verfügt über einen eigenen Modul-Cache (Sie können sogar nach Belieben mit ihm kommunizieren – über einen Nachrichtenkanal/Fetch-Aufruf/direkten Funktionsaufruf/Websocket).
+- Sie ist vom Server entkoppelt, sodass es keine Begrenzung hinsichtlich der Anzahl der Clients gibt, die einen einzelnen Server nutzen können – jeder Client verfügt über einen eigenen Modul-Cache (du kannst sogar nach Belieben mit ihm kommunizieren – über einen Nachrichtenkanal/Fetch-Aufruf/direkten Funktionsaufruf/Websocket).
 - Sie ist nicht von integrierten APIs von Node/Bun/Deno abhängig, sodass sie in jeder Umgebung ausgeführt werden kann.
-- Sie lässt sich leicht in Tools integrieren, die über einen eigenen Mechanismus zum Ausführen von Code verfügen (Sie können beispielsweise einen Runner bereitstellen, der `eval` anstelle von `new AsyncFunction` verwendet).
+- Sie lässt sich leicht in Tools integrieren, die über einen eigenen Mechanismus zum Ausführen von Code verfügen (du kannst beispielsweise einen Runner bereitstellen, der `eval` anstelle von `new AsyncFunction` verwendet).
 
-Die ursprüngliche Idee [wurde von Pooya Parsa vorgeschlagen](https://github.com/nuxt/vite/pull/201) und von [Anthony Fu](https://github.com/antfu) als [vite-node](https://www.npmjs.com/package/vite-node) implementiert, um [Nuxt 3 Dev SSR](https://antfu.me/posts/dev-ssr-on-nuxt) zu unterstützen, und später auch als Grundlage für [Vitest](https://vitest.dev) verwendet. Die Grundidee von vite-node hat sich also bereits seit geraumer Zeit in der Praxis bewährt. Es handelt sich hierbei um eine neue Iteration der API von [Vladimir Sheremet](https://github.com/sheremet-va), der vite-node bereits in Vitest neu implementiert hatte und die gewonnenen Erkenntnisse nutzte, um die API noch leistungsfähiger und flexibler zu gestalten, als er sie zu Vite Core hinzufügte. Die PR war ein Jahr in der Entwicklung. Die Entwicklung und die Diskussionen mit den Betreuern des Ökosystems können Sie [hier](https://github.com/vitejs/vite/issues/12165) nachlesen.
+Die ursprüngliche Idee [wurde von Pooya Parsa vorgeschlagen](https://github.com/nuxt/vite/pull/201) und von [Anthony Fu](https://github.com/antfu) als [vite-node](https://www.npmjs.com/package/vite-node) implementiert, um [Nuxt 3 Dev SSR](https://antfu.me/posts/dev-ssr-on-nuxt) zu unterstützen, und später auch als Grundlage für [Vitest](https://vitest.dev) verwendet. Die Grundidee von vite-node hat sich also bereits seit geraumer Zeit in der Praxis bewährt. Es handelt sich hierbei um eine neue Iteration der API von [Vladimir Sheremet](https://github.com/sheremet-va), der vite-node bereits in Vitest neu implementiert hatte und die gewonnenen Erkenntnisse nutzte, um die API noch leistungsfähiger und flexibler zu gestalten, als er sie zu Vite Core hinzufügte. Die PR war ein Jahr in der Entwicklung. Die Entwicklung und die Diskussionen mit den Betreuern des Ökosystems kannst du [hier](https://github.com/vitejs/vite/issues/12165) nachlesen.
 
 ## Funktionen
 
@@ -72,7 +72,7 @@ In Vite 5.0 lösten akzeptierte Module innerhalb zirkulärer Importe immer eine 
 
 ### Unterstützung von `ssr.external: true` zur Externalisierung aller SSR-Pakete
 
-Bisher externalisiert Vite alle Pakete mit Ausnahme von verknüpften Paketen. Mit dieser neuen Option können Sie die Externalisierung aller Pakete, einschließlich verknüpfter Pakete, erzwingen. Dies ist praktisch bei Tests innerhalb von Monorepos, bei denen wir den üblichen Fall aller externalisierten Pakete emulieren möchten, oder wenn wir `ssrLoadModule` zum Laden einer beliebigen Datei verwenden und wir immer externe Pakete verwenden möchten, da uns HMR nicht interessiert. Siehe ([#10939](https://github.com/vitejs/vite/issues/10939)).
+Bisher externalisiert Vite alle Pakete mit Ausnahme von verknüpften Paketen. Mit dieser neuen Option kannst du die Externalisierung aller Pakete, einschließlich verknüpfter Pakete, erzwingen. Dies ist praktisch bei Tests innerhalb von Monorepos, bei denen wir den üblichen Fall aller externalisierten Pakete emulieren möchten, oder wenn wir `ssrLoadModule` zum Laden einer beliebigen Datei verwenden und wir immer externe Pakete verwenden möchten, da uns HMR nicht interessiert. Siehe ([#10939](https://github.com/vitejs/vite/issues/10939)).
 
 ### `close`-Methode im Preview-Server verfügbar machen
 
@@ -95,11 +95,11 @@ Die Ergebnisse dieses Benchmarks wurden mit Headless Puppeteer durchgeführt und
 
 ### CSS-Präprozessoren in Threads ausführen
 
-Vite bietet nun eine optionale Unterstützung für die Ausführung von CSS-Präprozessoren in Threads. Sie können diese Funktion mit [`css.preprocessorMaxWorkers: true`](/config/shared-options.html#css-preprocessormaxworkers) aktivieren. Bei einem Vuetify 2-Projekt konnte die Startzeit für Entwickler mit dieser Funktion um 40 % reduziert werden. Es gibt einen [Leistungsvergleich für andere Setups im PR](https://github.com/vitejs/vite/pull/13584#issuecomment-1678827918). Siehe ([#13584](https://github.com/vitejs/vite/issues/13584)). [Feedback geben](https://github.com/vitejs/vite/discussions/15835).
+Vite bietet nun eine optionale Unterstützung für die Ausführung von CSS-Präprozessoren in Threads. Du kannst diese Funktion mit [`css.preprocessorMaxWorkers: true`](/config/shared-options.html#css-preprocessormaxworkers) aktivieren. Bei einem Vuetify 2-Projekt konnte die Startzeit für Entwickler mit dieser Funktion um 40 % reduziert werden. Es gibt einen [Leistungsvergleich für andere Setups im PR](https://github.com/vitejs/vite/pull/13584#issuecomment-1678827918). Siehe ([#13584](https://github.com/vitejs/vite/issues/13584)). [Feedback geben](https://github.com/vitejs/vite/discussions/15835).
 
 ### Neue Optionen zur Verbesserung von Server-Kaltstarts
 
-Sie können `optimizeDeps.holdUntilCrawlEnd: false` einstellen, um zu einer neuen Strategie für die Deps-Optimierung zu wechseln, die bei großen Projekten hilfreich sein kann. Wir erwägen, in Zukunft standardmäßig zu dieser Strategie zu wechseln. [Feedback geben](https://github.com/vitejs/vite/discussions/15834). ([#15244](https://github.com/vitejs/vite/issues/15244))
+Du kannst `optimizeDeps.holdUntilCrawlEnd: false` einstellen, um zu einer neuen Strategie für die Deps-Optimierung zu wechseln, die bei großen Projekten hilfreich sein kann. Wir erwägen, in Zukunft standardmäßig zu dieser Strategie zu wechseln. [Feedback geben](https://github.com/vitejs/vite/discussions/15834). ([#15244](https://github.com/vitejs/vite/issues/15244))
 
 ### Schnellere Auflösung mit zwischengespeicherten Prüfungen
 
@@ -123,7 +123,7 @@ Das Vorab-Bündeln zur Build-Zeit, eine in Vite 3 hinzugefügte experimentelle F
 
 ## Mitmachen
 
-Wir sind den [900 Mitwirkenden an Vite Core](https://github.com/vitejs/vite/graphs/contributors) sowie den Betreuern von Plugins, Integrationen, Tools und Übersetzungen, die das Ökosystem vorantreiben, sehr dankbar. Wenn Ihnen Vite gefällt, laden wir Sie ein, sich zu beteiligen und uns zu helfen. Lesen Sie unseren [Beitragsleitfaden](https://github.com/vitejs/vite/blob/main/CONTRIBUTING.md) und steigen Sie ein, indem Sie [Probleme triagieren](https://github.com/vitejs/vite/issues), [PRs zu überprüfen](https://github.com/vitejs/vite/pulls), Fragen in [GitHub-Diskussionen](https://github.com/vitejs/vite/discussions) zu beantworten und anderen in der Community in [Vite Land](https://chat.vite.dev) zu helfen.
+Wir sind den [900 Mitwirkenden an Vite Core](https://github.com/vitejs/vite/graphs/contributors) sowie den Betreuern von Plugins, Integrationen, Tools und Übersetzungen, die das Ökosystem vorantreiben, sehr dankbar. Wenn dir Vite gefällt, laden wir dich ein, dich zu beteiligen und uns zu helfen. Lies unseren [Beitragsleitfaden](https://github.com/vitejs/vite/blob/main/CONTRIBUTING.md) und steig ein, indem du [Probleme triagierst](https://github.com/vitejs/vite/issues), [PRs überprüfst](https://github.com/vitejs/vite/pulls), Fragen in [GitHub-Diskussionen](https://github.com/vitejs/vite/discussions) beantwortest und anderen in der Community in [Vite Land](https://chat.vite.dev) hilfst.
 
 ## Danksagungen
 

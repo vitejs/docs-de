@@ -42,11 +42,11 @@ Schnelllinks:
 - [Migrationsleitfaden](/guide/migration)
 - [GitHub-Changelog](https://github.com/vitejs/vite/blob/main/packages/vite/CHANGELOG.md)
 
-Probieren Sie Vite 8 online auf [vite.new](https://vite.new) aus oder erstellen Sie lokal eine Vite-App mit Ihrem bevorzugten Framework, indem Sie `pnpm create vite` ausführen. Weitere Informationen finden Sie im [Leitfaden „Erste Schritte“](/guide/).
+Probier Vite 8 online auf [vite.new](https://vite.new) aus oder erstelle lokal eine Vite-App mit deinem bevorzugten Framework, indem du `pnpm create vite` ausführst. Weitere Informationen findest du im [Leitfaden „Erste Schritte“](/guide/).
 
-Wir laden Sie ein, uns dabei zu helfen, Vite zu verbessern (und sich den mehr als [1.200 Mitwirkenden am Vite-Kern](https://github.com/vitejs/vite/graphs/contributors) anzuschließen) – ebenso wie unsere Abhängigkeiten oder Plugins und Projekte im Ökosystem. Mehr dazu erfahren Sie in unserem [Leitfaden für Mitwirkende](https://github.com/vitejs/vite/blob/main/CONTRIBUTING.md). Ein guter Einstieg ist es, [Issues zu sichten](https://github.com/vitejs/vite/issues), [PRs zu reviewen](https://github.com/vitejs/vite/pulls), Test-PRs auf Basis offener Issues einzureichen und andere in den [Discussions](https://github.com/vitejs/vite/discussions) oder im [Hilfeforum](https://discord.com/channels/804011606160703521/1019670660856942652) von Vite Land zu unterstützen. Wenn Sie Fragen haben, treten Sie unserer [Discord-Community](https://chat.vite.dev) bei und sprechen Sie mit uns im [#contributing-Kanal](https://discord.com/channels/804011606160703521/804439875226173480).
+Wir laden dich ein, uns dabei zu helfen, Vite zu verbessern (und dich den mehr als [1.200 Mitwirkenden am Vite-Kern](https://github.com/vitejs/vite/graphs/contributors) anzuschließen) – ebenso wie unsere Abhängigkeiten oder Plugins und Projekte im Ökosystem. Mehr dazu erfährst du in unserem [Leitfaden für Mitwirkende](https://github.com/vitejs/vite/blob/main/CONTRIBUTING.md). Ein guter Einstieg ist es, [Issues zu sichten](https://github.com/vitejs/vite/issues), [PRs zu reviewen](https://github.com/vitejs/vite/pulls), Test-PRs auf Basis offener Issues einzureichen und andere in den [Discussions](https://github.com/vitejs/vite/discussions) oder im [Hilfeforum](https://discord.com/channels/804011606160703521/1019670660856942652) von Vite Land zu unterstützen. Wenn du Fragen hast, tritt unserer [Discord-Community](https://chat.vite.dev) bei und sprich mit uns im [#contributing-Kanal](https://discord.com/channels/804011606160703521/804439875226173480).
 
-Bleiben Sie auf dem Laufenden und vernetzen Sie sich mit anderen, die auf Vite aufbauen, indem Sie uns auf [Bluesky](https://bsky.app/profile/vite.dev), [X](https://twitter.com/vite_js) oder [Mastodon](https://webtoo.ls/@vite) folgen.
+Bleib auf dem Laufenden und vernetze dich mit anderen, die auf Vite aufbauen, indem du uns auf [Bluesky](https://bsky.app/profile/vite.dev), [X](https://twitter.com/vite_js) oder [Mastodon](https://webtoo.ls/@vite) folgst.
 
 ## Das von Rolldown angetriebene Vite
 
@@ -97,15 +97,15 @@ Vite 8 erfordert Node.js 20.19+ bzw. 22.12+, also dieselben Voraussetzungen wie 
 
 Über die Rolldown-Integration hinaus bringt Vite 8 mehrere bemerkenswerte Funktionen mit:
 
-- **Integrierte Devtools:** Vite 8 bietet die Option [`devtools`](/config/shared-options#devtools), um die [Vite Devtools](https://devtools.vite.dev/) zu aktivieren, ein Entwicklerwerkzeug für Debugging und Analyse. Die Vite Devtools geben direkt aus dem Entwicklungsserver heraus tiefere Einblicke in Ihre Vite-Projekte.
+- **Integrierte Devtools:** Vite 8 bietet die Option [`devtools`](/config/shared-options#devtools), um die [Vite Devtools](https://devtools.vite.dev/) zu aktivieren, ein Entwicklerwerkzeug für Debugging und Analyse. Die Vite Devtools geben direkt aus dem Entwicklungsserver heraus tiefere Einblicke in deine Vite-Projekte.
 
 - **Integrierte Unterstützung für tsconfig-`paths`:** Die Auflösung von TypeScript-Pfadaliasen lässt sich aktivieren, indem [`resolve.tsconfigPaths`](/config/shared-options.md#resolve-tsconfigpaths) auf `true` gesetzt wird. Das kostet etwas Leistung und ist daher standardmäßig nicht aktiviert.
 
-- **Unterstützung für `emitDecoratorMetadata`:** Vite 8 unterstützt jetzt automatisch die TypeScript-Option `emitDecoratorMetadata`, sodass keine externen Plugins mehr nötig sind. Details finden Sie auf der Seite [Funktionen](/guide/features.md#emitdecoratormetadata).
+- **Unterstützung für `emitDecoratorMetadata`:** Vite 8 unterstützt jetzt automatisch die TypeScript-Option `emitDecoratorMetadata`, sodass keine externen Plugins mehr nötig sind. Details findest du auf der Seite [Funktionen](/guide/features.md#emitdecoratormetadata).
 
 - **Wasm-Unterstützung bei SSR:** [`.wasm?init`-Importe](/guide/features#webassembly) funktionieren jetzt auch in SSR-Umgebungen, womit die WebAssembly-Funktion von Vite auf serverseitiges Rendering ausgeweitet wird.
 
-- **Weiterleitung der Browser-Konsole:** Vite 8 kann Logs und Fehler der Browser-Konsole an das Terminal des Entwicklungsservers weiterleiten. Das ist besonders hilfreich bei der Arbeit mit Coding-Agents, da Laufzeitfehler im Client so in der CLI-Ausgabe sichtbar werden. Aktivieren Sie es mit [`server.forwardConsole`](/config/server-options.md#server-forwardconsole); die Option wird automatisch aktiviert, wenn ein Coding-Agent erkannt wird.
+- **Weiterleitung der Browser-Konsole:** Vite 8 kann Logs und Fehler der Browser-Konsole an das Terminal des Entwicklungsservers weiterleiten. Das ist besonders hilfreich bei der Arbeit mit Coding-Agents, da Laufzeitfehler im Client so in der CLI-Ausgabe sichtbar werden. Aktiviere sie mit [`server.forwardConsole`](/config/server-options.md#server-forwardconsole); die Option wird automatisch aktiviert, wenn ein Coding-Agent erkannt wird.
 
 ## `@vitejs/plugin-react` v6
 
@@ -113,9 +113,9 @@ Zusammen mit Vite 8 veröffentlichen wir `@vitejs/plugin-react` v6. Das Plugin n
 
 Für Projekte, die den [React Compiler](https://react.dev/learn/react-compiler) benötigen, bietet v6 einen Helfer `reactCompilerPreset`, der mit `@rolldown/plugin-babel` zusammenarbeitet. So gibt es einen expliziten Opt-in-Weg, ohne die Standardkonfiguration zu belasten.
 
-Weitere Details finden Sie in den [Release Notes](https://github.com/vitejs/vite-plugin-react/releases/tag/plugin-react%406.0.0).
+Weitere Details findest du in den [Release Notes](https://github.com/vitejs/vite-plugin-react/releases/tag/plugin-react%406.0.0).
 
-Beachten Sie, dass v5 weiterhin mit Vite 8 funktioniert, sodass Sie das Plugin auch erst nach dem Upgrade von Vite aktualisieren können.
+Beachte, dass v5 weiterhin mit Vite 8 funktioniert, sodass du das Plugin auch erst nach dem Upgrade von Vite aktualisieren können.
 
 ## Ausblick
 
@@ -142,9 +142,9 @@ Wir werden die Installationsgröße weiter beobachten und daran arbeiten, sie zu
 
 Für die meisten Projekte sollte das Upgrade auf Vite 8 reibungslos verlaufen. Wir haben eine Kompatibilitätsschicht gebaut, die bestehende `esbuild`- und `rollupOptions`-Konfigurationen automatisch in ihre Rolldown- und Oxc-Entsprechungen umwandelt, sodass viele Projekte ohne Konfigurationsänderungen funktionieren.
 
-Für größere oder komplexere Projekte empfehlen wir eine schrittweise Migration: Wechseln Sie zuerst unter Vite 7 von `vite` zum Paket `rolldown-vite`, um Rolldown-spezifische Probleme zu isolieren, und aktualisieren Sie anschließend auf Vite 8. Mit diesem zweistufigen Vorgehen lässt sich leicht erkennen, ob Probleme vom Bundler-Wechsel oder von anderen Änderungen in Vite 8 herrühren.
+Für größere oder komplexere Projekte empfehlen wir eine schrittweise Migration: Wechsle zuerst unter Vite 7 von `vite` zum Paket `rolldown-vite`, um Rolldown-spezifische Probleme zu isolieren, und aktualisiere anschließend auf Vite 8. Mit diesem zweistufigen Vorgehen lässt sich leicht erkennen, ob Probleme vom Bundler-Wechsel oder von anderen Änderungen in Vite 8 herrühren.
 
-Bitte lesen Sie vor dem Upgrade den ausführlichen [Migrationsleitfaden](/guide/migration). Die vollständige Liste der Änderungen finden Sie im [Changelog von Vite 8](https://github.com/vitejs/vite/blob/main/packages/vite/CHANGELOG.md).
+Bitte lies vor dem Upgrade den ausführlichen [Migrationsleitfaden](/guide/migration). Die vollständige Liste der Änderungen findest du im [Changelog von Vite 8](https://github.com/vitejs/vite/blob/main/packages/vite/CHANGELOG.md).
 
 ## Danke, Rollup und esbuild
 
@@ -154,10 +154,10 @@ Rollup war von Anfang an der Produktions-Bundler von Vite. Das Design seiner ele
 
 esbuild hat Vites bemerkenswert schnelle Entwicklungserfahrung von Anfang an angetrieben: Vorab-Bündelung von Abhängigkeiten sowie TypeScript- und JSX-Transformationen, die in Millisekunden statt in Hunderten davon abgeschlossen waren. esbuild hat bewiesen, dass Build-Tools um Größenordnungen schneller sein können, und mit seiner Geschwindigkeit die Messlatte gesetzt, die eine ganze Generation von Rust- und Go-basierten Tools inspiriert hat. Danke, [Evan Wallace](https://github.com/evanw), dass du uns allen gezeigt hast, was möglich ist.
 
-Ohne diese beiden Projekte gäbe es Vite in seiner heutigen Form nicht. Auch wenn wir mit Rolldown weitergehen, ist der Einfluss von Rollup und esbuild tief in Vites DNA verankert, und wir sind dankbar für alles, was sie dem Ökosystem gegeben haben. Mehr über alle Projekte und Menschen, auf die Vite angewiesen ist, erfahren Sie auf unserer Seite [Danksagungen](/acknowledgements).
+Ohne diese beiden Projekte gäbe es Vite in seiner heutigen Form nicht. Auch wenn wir mit Rolldown weitergehen, ist der Einfluss von Rollup und esbuild tief in Vites DNA verankert, und wir sind dankbar für alles, was sie dem Ökosystem gegeben haben. Mehr über alle Projekte und Menschen, auf die Vite angewiesen ist, erfährst du auf unserer Seite [Danksagungen](/acknowledgements).
 
 ## Danksagungen
 
-Die Entwicklung von Vite 8 wurde von [sapphi-red](https://github.com/sapphi-red) und dem [Vite-Team](/team) geleitet, mit Unterstützung einer breiten Community aus Mitwirkenden, Downstream-Maintainern und Plugin-Autor:innen. Wir danken dem [Rolldown-Team](https://rolldown.rs/team) für die enge Zusammenarbeit, die das von Rolldown angetriebene Vite 8 möglich gemacht hat. Besonders dankbar sind wir außerdem allen, die an der Preview von `rolldown-vite` und der Beta-Phase von Vite 8 teilgenommen haben. Ihre Tests, Fehlerberichte und Ihr Feedback haben die Migration zu Rolldown erst möglich gemacht und dieses Release zu etwas geformt, auf das wir stolz sind.
+Die Entwicklung von Vite 8 wurde von [sapphi-red](https://github.com/sapphi-red) und dem [Vite-Team](/team) geleitet, mit Unterstützung einer breiten Community aus Mitwirkenden, Downstream-Maintainern und Plugin-Autor:innen. Wir danken dem [Rolldown-Team](https://rolldown.rs/team) für die enge Zusammenarbeit, die das von Rolldown angetriebene Vite 8 möglich gemacht hat. Besonders dankbar sind wir außerdem allen, die an der Preview von `rolldown-vite` und der Beta-Phase von Vite 8 teilgenommen haben. Ihre Tests, Fehlerberichte und ihr Feedback haben die Migration zu Rolldown erst möglich gemacht und dieses Release zu etwas geformt, auf das wir stolz sind.
 
-Vite wird Ihnen von [VoidZero](https://voidzero.dev) in Partnerschaft mit [Bolt](https://bolt.new/) und [NuxtLabs](https://nuxtlabs.com/) zur Verfügung gestellt. Wir danken außerdem unseren Sponsoren auf [Vites GitHub Sponsors](https://github.com/sponsors/vitejs) und [Vites Open Collective](https://opencollective.com/vite).
+Vite wird dir von [VoidZero](https://voidzero.dev) in Partnerschaft mit [Bolt](https://bolt.new/) und [NuxtLabs](https://nuxtlabs.com/) zur Verfügung gestellt. Wir danken außerdem unseren Sponsoren auf [Vites GitHub Sponsors](https://github.com/sponsors/vitejs) und [Vites Open Collective](https://opencollective.com/vite).

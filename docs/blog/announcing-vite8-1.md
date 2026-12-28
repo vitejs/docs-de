@@ -40,11 +40,11 @@ Schnelllinks:
 - Übersetzungen: [简体中文](https://cn.vite.dev/), [日本語](https://ja.vite.dev/), [Español](https://es.vite.dev/), [Português](https://pt.vite.dev/), [한국어](https://ko.vite.dev/), [Deutsch](https://de.vite.dev/), [فارسی](https://fa.vite.dev/)
 - [GitHub-Changelog](https://github.com/vitejs/vite/blob/main/packages/vite/CHANGELOG.md)
 
-Probieren Sie Vite 8.1 online auf [vite.new](https://vite.new) aus oder erstellen Sie lokal eine Vite-App mit Ihrem bevorzugten Framework, indem Sie `pnpm create vite` ausführen. Weitere Informationen finden Sie im [Leitfaden „Erste Schritte“](/guide/).
+Probier Vite 8.1 online auf [vite.new](https://vite.new) aus oder erstelle lokal eine Vite-App mit deinem bevorzugten Framework, indem du `pnpm create vite` ausführst. Weitere Informationen findest du im [Leitfaden „Erste Schritte“](/guide/).
 
-Wir laden Sie ein, uns dabei zu helfen, Vite zu verbessern (und sich den mehr als [1.200 Mitwirkenden am Vite-Kern](https://github.com/vitejs/vite/graphs/contributors) anzuschließen) – ebenso wie unsere Abhängigkeiten oder Plugins und Projekte im Ökosystem. Mehr dazu erfahren Sie in unserem [Leitfaden für Mitwirkende](https://github.com/vitejs/vite/blob/main/CONTRIBUTING.md). Ein guter Einstieg ist es, [Issues zu sichten](https://github.com/vitejs/vite/issues), [PRs zu reviewen](https://github.com/vitejs/vite/pulls), Test-PRs auf Basis offener Issues einzureichen und andere in den [Discussions](https://github.com/vitejs/vite/discussions) oder im [Hilfeforum](https://discord.com/channels/804011606160703521/1019670660856942652) von Vite Land zu unterstützen. Wenn Sie Fragen haben, treten Sie unserer [Discord-Community](https://chat.vite.dev) bei und sprechen Sie mit uns im [#contributing-Kanal](https://discord.com/channels/804011606160703521/804439875226173480).
+Wir laden dich ein, uns dabei zu helfen, Vite zu verbessern (und dich den mehr als [1.200 Mitwirkenden am Vite-Kern](https://github.com/vitejs/vite/graphs/contributors) anzuschließen) – ebenso wie unsere Abhängigkeiten oder Plugins und Projekte im Ökosystem. Mehr dazu erfährst du in unserem [Leitfaden für Mitwirkende](https://github.com/vitejs/vite/blob/main/CONTRIBUTING.md). Ein guter Einstieg ist es, [Issues zu sichten](https://github.com/vitejs/vite/issues), [PRs zu reviewen](https://github.com/vitejs/vite/pulls), Test-PRs auf Basis offener Issues einzureichen und andere in den [Discussions](https://github.com/vitejs/vite/discussions) oder im [Hilfeforum](https://discord.com/channels/804011606160703521/1019670660856942652) von Vite Land zu unterstützen. Wenn du Fragen hast, tritt unserer [Discord-Community](https://chat.vite.dev) bei und sprich mit uns im [#contributing-Kanal](https://discord.com/channels/804011606160703521/804439875226173480).
 
-Bleiben Sie auf dem Laufenden und vernetzen Sie sich mit anderen, die auf Vite aufbauen, indem Sie uns auf [Bluesky](https://bsky.app/profile/vite.dev), [X](https://twitter.com/vite_js) oder [Mastodon](https://webtoo.ls/@vite) folgen.
+Bleib auf dem Laufenden und vernetze dich mit anderen, die auf Vite aufbauen, indem du uns auf [Bluesky](https://bsky.app/profile/vite.dev), [X](https://twitter.com/vite_js) oder [Mastodon](https://webtoo.ls/@vite) folgst.
 
 ## Funktionen
 
@@ -68,9 +68,9 @@ Der Bundled-Dev-Modus ermöglicht es, gebündelte Dateien nicht nur in der Produ
 
 :::
 
-Derzeit liegt der Fokus auf der Browserseite, den grundlegenden Plugins und den wichtigsten Funktionen. Wenn Sie ein Drittanbieter-Plugin verwenden, funktioniert es möglicherweise nicht mit diesem Modus. Auch weniger verbreitete Funktionen funktionieren eventuell nicht ganz so gut. Wir arbeiten daran, die Unterstützung auszubauen, und bereiten eine Dokumentation vor, die klärt, welche Änderungen auf Plugin-Seite nötig sein könnten. Weitere Details zur Roadmap finden Sie im [Designdokument](https://github.com/vitejs/vite/discussions/22746).
+Derzeit liegt der Fokus auf der Browserseite, den grundlegenden Plugins und den wichtigsten Funktionen. Wenn du ein Drittanbieter-Plugin verwendest, funktioniert es möglicherweise nicht mit diesem Modus. Auch weniger verbreitete Funktionen funktionieren eventuell nicht ganz so gut. Wir arbeiten daran, die Unterstützung auszubauen, und bereiten eine Dokumentation vor, die klärt, welche Änderungen auf Plugin-Seite nötig sein könnten. Weitere Details zur Roadmap findest du im [Designdokument](https://github.com/vitejs/vite/discussions/22746).
 
-Um diesen Modus zu aktivieren, übergeben Sie `--experimental-bundle` oder fügen `experimental.bundledDev: true` zu Ihrer `vite.config.js` hinzu:
+Um diesen Modus zu aktivieren, übergib `--experimental-bundle` oder füge `experimental.bundledDev: true` zu deiner `vite.config.js` hinzu:
 
 ```ts [vite.config.js]
 import { defineConfig } from 'vite'
@@ -82,7 +82,7 @@ export default defineConfig({
 })
 ```
 
-Teilen Sie Ihr Feedback in [der Diskussion](https://github.com/vitejs/vite/discussions/22747).
+Teile dein Feedback in [der Diskussion](https://github.com/vitejs/vite/discussions/22747).
 
 ### Experimentelle Chunk-Import-Map
 
@@ -106,13 +106,13 @@ digraph chunk_hash_cascade {
 
 Die experimentelle Chunk-Import-Map-Funktion löst dieses Problem mithilfe von Import Maps und verbessert die Cache-Effizienz. Sie baut auf [der entsprechenden Funktion von Rolldown](https://rolldown.rs/reference/InputOptions.experimental#chunkimportmap) auf und ergänzt die Unterstützung für Vite-spezifische Funktionen. Ein großes Dankeschön an [Taisei Mima](https://github.com/bhbs) für die Recherche und die erste Implementierung dieser Funktion!
 
-Beachten Sie, dass `experimental.renderBuiltUrl` mit dieser Option derzeit nicht funktioniert.
+Beachte, dass `experimental.renderBuiltUrl` mit dieser Option derzeit nicht funktioniert.
 
-Weitere Details finden Sie im [Leitfaden](/guide/features#chunk-import-map-optimization) und in der [Dokumentation der Option](/config/build-options#build-chunkimportmap). Teilen Sie Ihr Feedback in [der Diskussion](https://github.com/vitejs/vite/discussions/22703).
+Weitere Details findest du im [Leitfaden](/guide/features#chunk-import-map-optimization) und in der [Dokumentation der Option](/config/build-options#build-chunkimportmap). Teile dein Feedback in [der Diskussion](https://github.com/vitejs/vite/discussions/22703).
 
 ### Unterstützung für die Wasm-ESM-Integration
 
-Das [Wasm ESM Integration Proposal](https://github.com/WebAssembly/esm-integration/blob/main/proposals/esm-integration/README.md) wird jetzt in Vite unterstützt. Sie können Wasm-Dateien nun importieren und die exportierten Funktionen direkt verwenden:
+Das [Wasm ESM Integration Proposal](https://github.com/WebAssembly/esm-integration/blob/main/proposals/esm-integration/README.md) wird jetzt in Vite unterstützt. Du kannst Wasm-Dateien nun importieren und die exportierten Funktionen direkt verwenden:
 
 ```ts
 import { add } from './add.wasm'
@@ -122,7 +122,7 @@ console.log(add(1, 2)) // 3
 
 Ein großes Dankeschön an [Menci](https://github.com/Menci) für die Entwicklung und Pflege von vite-plugin-wasm, als sich das Proposal noch in einem frühen Stadium befand, und dafür, die Implementierung in den Vite-Kern eingebracht zu haben!
 
-Weitere Details finden Sie im [Leitfaden](/guide/features#esm-integration).
+Weitere Details findest du im [Leitfaden](/guide/features#esm-integration).
 
 ### Ein Schritt näher an Lightning CSS als Standard
 
@@ -131,7 +131,7 @@ Gemeinsam mit dem Lightning-CSS-Team haben wir Funktionen ergänzt, die PostCSS 
 - Externe CSS-Dateien, die in CSS-Dateien importiert werden, sind erlaubt ([lightningcss#479](https://github.com/parcel-bundler/lightningcss/issues/479))
 - Plugins können Dateiabhängigkeiten registrieren ([lightningcss#877](https://github.com/parcel-bundler/lightningcss/issues/877))
 
-Wir überlegen, den Standard-CSS-Präprozessor in der nächsten Major-Version auf Lightning CSS umzustellen. Probieren Sie es mit [`css.transformer: 'lightningcss'`](/config/shared-options#css-transformer) aus und teilen Sie Ihr Feedback in [der Diskussion](https://github.com/vitejs/vite/discussions/13835).
+Wir überlegen, den Standard-CSS-Präprozessor in der nächsten Major-Version auf Lightning CSS umzustellen. Probier es mit [`css.transformer: 'lightningcss'`](/config/shared-options#css-transformer) aus und teile dein Feedback in [der Diskussion](https://github.com/vitejs/vite/discussions/13835).
 
 ### Abgleich ohne Beachtung der Groß-/Kleinschreibung für `import.meta.glob`
 
@@ -146,7 +146,7 @@ const modules = import.meta.glob('./dir/module*.js', {
 
 ### Asset-Erkennung für eigene HTML-Elemente und -Attribute
 
-Bisher erkannte Vite Assets nur für vordefinierte Elemente und Attribute. Mit der Option [`html.additionalAssetSources`](/config/shared-options#html-additionalassetsources) können Sie jetzt weitere Elemente und Attribute hinzufügen.
+Bisher erkannte Vite Assets nur für vordefinierte Elemente und Attribute. Mit der Option [`html.additionalAssetSources`](/config/shared-options#html-additionalassetsources) kannst du jetzt weitere Elemente und Attribute hinzufügen.
 
 ```html
 <html-import src="./some/other/file.html"></html-import>
@@ -176,8 +176,8 @@ export default defineConfig({
 
 ## Weitere Änderungen
 
-Weitere Funktionen und Fehlerbehebungen finden Sie im [Changelog](https://github.com/vitejs/vite/blob/v8.1.0/packages/vite/CHANGELOG.md).
+Weitere Funktionen und Fehlerbehebungen findest du im [Changelog](https://github.com/vitejs/vite/blob/v8.1.0/packages/vite/CHANGELOG.md).
 
 ## Danksagungen
 
-Vite 8.1 wurde dank unserer Community aus Mitwirkenden, den Maintainern im Ökosystem und dem [Vite-Team](/team) möglich. Vite wird Ihnen von [VoidZero](https://voidzero.dev) in Partnerschaft mit [Bolt](https://bolt.new/) und [Nuxt Labs](https://nuxtlabs.com/) zur Verfügung gestellt. Wir danken außerdem unseren Sponsoren auf [Vites GitHub Sponsors](https://github.com/sponsors/vitejs) und [Vites Open Collective](https://opencollective.com/vite).
+Vite 8.1 wurde dank unserer Community aus Mitwirkenden, den Maintainern im Ökosystem und dem [Vite-Team](/team) möglich. Vite wird dir von [VoidZero](https://voidzero.dev) in Partnerschaft mit [Bolt](https://bolt.new/) und [Nuxt Labs](https://nuxtlabs.com/) zur Verfügung gestellt. Wir danken außerdem unseren Sponsoren auf [Vites GitHub Sponsors](https://github.com/sponsors/vitejs) und [Vites Open Collective](https://opencollective.com/vite).

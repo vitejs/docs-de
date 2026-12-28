@@ -31,7 +31,7 @@ _3. Dezember 2025_
 
 ![Titelbild zur Ankündigung der Beta von Vite 8](/og-image-announcing-vite8-beta.webp)
 
-TL;DR: Die erste Beta-Version von Vite 8, die auf [Rolldown](https://rolldown.rs/) basiert, ist jetzt verfügbar. Vite 8 liefert deutlich schnellere Produktions-Builds und eröffnet Möglichkeiten für zukünftige Verbesserungen. Sie können die neue Version ausprobieren, indem Sie `vite` auf Version `8.0.0-beta.0` aktualisieren und den [Migrationsleitfaden](/guide/migration) lesen.
+TL;DR: Die erste Beta-Version von Vite 8, die auf [Rolldown](https://rolldown.rs/) basiert, ist jetzt verfügbar. Vite 8 liefert deutlich schnellere Produktions-Builds und eröffnet Möglichkeiten für zukünftige Verbesserungen. Du kannst die neue Version ausprobieren, indem du `vite` auf Version `8.0.0-beta.0` aktualisierst und den [Migrationsleitfaden](/guide/migration) liest.
 
 ---
 
@@ -79,18 +79,18 @@ Dadurch steht nun für alle ein reibungsloser Migrationspfad zu Vite 8 zur Verf�
 
 ## Umstellung auf Vite 8 Beta
 
-Da Vite 8 das Kernverhalten des Build-Prozesses betrifft, haben wir uns darauf konzentriert, die Konfigurations-API und die Plugin-Hooks unverändert zu lassen. Wir haben einen [Migrationsleitfaden](/guide/migration) erstellt, um euch bei der Umstellung zu unterstützen.
+Da Vite 8 das Kernverhalten des Build-Prozesses betrifft, haben wir uns darauf konzentriert, die Konfigurations-API und die Plugin-Hooks unverändert zu lassen. Wir haben einen [Migrationsleitfaden](/guide/migration) erstellt, um dich bei der Umstellung zu unterstützen.
 
 Es stehen zwei Upgrade-Pfade zur Verfügung:
 
-1. **Direktes Upgrade:** Aktualisiert `vite` in `package.json` und führt die üblichen Entwicklungs- und Build-Befehle aus.
-2. **Schrittweise Migration:** Migrieren Sie von Vite 7 zum `rolldown-vite`-Paket und anschließend zu Vite 8. So können Sie Inkompatibilitäten oder Probleme identifizieren, die ausschließlich Rolldown betreffen, ohne andere Änderungen an Vite vornehmen zu müssen. (Empfohlen für größere oder komplexe Projekte)
+1. **Direktes Upgrade:** Aktualisiere `vite` in `package.json` und führe die üblichen Entwicklungs- und Build-Befehle aus.
+2. **Schrittweise Migration:** Migriere von Vite 7 zum `rolldown-vite`-Paket und anschließend zu Vite 8. So kannst du Inkompatibilitäten oder Probleme identifizieren, die ausschließlich Rolldown betreffen, ohne andere Änderungen an Vite vornehmen zu müssen. (Empfohlen für größere oder komplexe Projekte)
 
 > [!IMPORTANT]
-> Wenn Sie auf bestimmte Rollup- oder esbuild-Optionen angewiesen sind, müssen Sie möglicherweise einige Anpassungen an Ihrer Vite-Konfiguration vornehmen. Detaillierte Anweisungen und Beispiele finden Sie im [Migrationsleitfaden](/guide/migration).
-> Wie bei allen nicht stabilen Hauptversionen wird nach dem Upgrade eine gründliche Testphase empfohlen, um sicherzustellen, dass alles wie erwartet funktioniert. Bitte melden Sie alle [Probleme](https://github.com/vitejs/rolldown-vite/issues).
+> Wenn du auf bestimmte Rollup- oder esbuild-Optionen angewiesen bist, musst du möglicherweise einige Anpassungen an deiner Vite-Konfiguration vornehmen. Detaillierte Anweisungen und Beispiele findest du im [Migrationsleitfaden](/guide/migration).
+> Wie bei allen nicht stabilen Hauptversionen wird nach dem Upgrade eine gründliche Testphase empfohlen, um sicherzustellen, dass alles wie erwartet funktioniert. Bitte melde alle [Probleme](https://github.com/vitejs/rolldown-vite/issues).
 
-Falls Sie ein Framework oder Tool nutzen, dass Vite als Abhängigkeit besitzt, zum Beispiel Astro, Nuxt oder Vitest, müssen Sie die Abhängigkeit `vite` in Ihrer `package.json` überschreiben, was je nach Paketmanager unterschiedlich funktioniert:
+Falls du ein Framework oder Tool nutzt, das Vite als Abhängigkeit besitzt, zum Beispiel Astro, Nuxt oder Vitest, musst du die Abhängigkeit `vite` in deiner `package.json` überschreiben, was je nach Paketmanager unterschiedlich funktioniert:
 
 :::code-group
 
@@ -130,14 +130,14 @@ Falls Sie ein Framework oder Tool nutzen, dass Vite als Abhängigkeit besitzt, z
 
 :::
 
-Nachdem diese Überschreibungen hinzugefügt wurden, müssen Sie die Abhängigkeiten erneut installieren und wie gewohnt Ihren Entwicklungsserver starten oder Ihr Projekt bauen.
+Nachdem diese Überschreibungen hinzugefügt wurden, musst du die Abhängigkeiten erneut installieren und wie gewohnt deinen Entwicklungsserver starten oder dein Projekt bauen.
 
 ## Zusätzliche Funktionen in Vite 8
 
 Neben der Integration von Rolldown bietet Vite 8 folgende Funktionen:
 
 - **Integrierte Unterstützung für tsconfig-`paths`:** Entwickler können diese Funktion aktivieren, indem sie [`resolve.tsconfigPaths`](/config/shared-options.md#resolve-tsconfigpaths) auf `true` setzen. Diese Funktion hat geringe Auswirkungen auf die Leistung und ist standardmäßig nicht aktiviert.
-- **Unterstützung für `emitDecoratorMetadata`:** Vite 8 bietet nun integrierte automatische Unterstützung für die [`emitDecoratorMetadata`-Option](https://www.typescriptlang.org/tsconfig/#emitDecoratorMetadata) von TypeScript. Weitere Details finden Sie auf der Seite [Features](/guide/features.md#emitdecoratormetadata).
+- **Unterstützung für `emitDecoratorMetadata`:** Vite 8 bietet nun integrierte automatische Unterstützung für die [`emitDecoratorMetadata`-Option](https://www.typescriptlang.org/tsconfig/#emitDecoratorMetadata) von TypeScript. Weitere Details findest du auf der Seite [Features](/guide/features.md#emitdecoratormetadata).
 
 ## Ausblick
 
@@ -152,13 +152,13 @@ Bevorstehende Optimierungen, die sich derzeit im experimentellen Stadium befinde
 - [**Rohe AST-Übertragung**](https://github.com/oxc-project/oxc/issues/2409). Ermöglicht JavaScript-Plugins den Zugriff auf den von Rust erzeugten AST mit minimalem Overhead.
 - [**Native MagicString-Transformationen**](https://rolldown.rs/in-depth/native-magic-string#native-magicstring). Einfache benutzerdefinierte Transformationen mit Logik in JavaScript, aber Berechnung in Rust.
 
-## **Nehmen Sie Kontakt mit uns auf**
+## **Nimm Kontakt mit uns auf** {#connect-with-us}
 
-Wenn Sie die Beta-Version von Vite 8 ausprobiert haben, würden wir uns sehr über Ihr Feedback freuen! Bitte melden Sie uns etwaige Probleme oder teilen Sie Ihre Erfahrungen mit:
+Wenn du die Beta-Version von Vite 8 ausprobiert hast, würden wir uns sehr über dein Feedback freuen! Bitte melde uns etwaige Probleme oder teile deine Erfahrungen mit:
 
-- **Discord**: Treten Sie unserem [Community-Server](https://chat.vite.dev/) bei, um in Echtzeit mitzudiskutieren
-- **GitHub**: Teilen Sie Ihr Feedback in den [GitHub-Diskussionen](https://github.com/vitejs/vite/discussions)
-- **Issues**: Melden Sie Probleme im [rolldown-vite-Repository](https://github.com/vitejs/rolldown-vite/issues) für Bugs und Regressionen
-- **Erfolge**: Teilen Sie Ihre verbesserten Build-Zeiten im [rolldown-vite-perf-wins-Repository](https://github.com/vitejs/rolldown-vite-perf-wins)
+- **Discord**: Tritt unserem [Community-Server](https://chat.vite.dev/) bei, um in Echtzeit mitzudiskutieren
+- **GitHub**: Teile dein Feedback in den [GitHub-Diskussionen](https://github.com/vitejs/vite/discussions)
+- **Issues**: Melde Probleme im [rolldown-vite-Repository](https://github.com/vitejs/rolldown-vite/issues) für Bugs und Regressionen
+- **Erfolge**: Teile deine verbesserten Build-Zeiten im [rolldown-vite-perf-wins-Repository](https://github.com/vitejs/rolldown-vite-perf-wins)
 
 Wir freuen uns über alle Meldungen und Reproduktionsfälle. Sie helfen uns dabei, die Veröffentlichung einer stabilen Version 8.0.0 voranzutreiben.

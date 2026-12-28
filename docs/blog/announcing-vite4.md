@@ -27,7 +27,7 @@ head:
 
 # Vite 4.0 ist da!
 
-_9. Dezember 2022_ - Lesen Sie die [Vite 5.0 Ankündigung](./announcing-vite5.md)
+_9. Dezember 2022_ - Lies die [Vite 5.0 Ankündigung](./announcing-vite5.md)
 
 Vite 3 [wurde](./announcing-vite3.md) vor fünf Monaten veröffentlicht. Die wöchentlichen npm-Downloads sind seitdem von 1 Million auf 2,5 Millionen gestiegen. Das Ökosystem hat sich ebenfalls weiterentwickelt und wächst kontinuierlich. In der diesjährigen [Jamstack Conf-Umfrage](https://twitter.com/vite_js/status/1589665610119585793) stieg die Verwendung in der Community von 14% auf 32%, bei gleichzeitig hoher Zufriedenheitsbewertung von 9,7. Wir haben die stabilen Veröffentlichungen von [Astro 1.0](https://astro.build/), [Nuxt 3](https://v3.nuxtjs.org/) und anderen von Vite unterstützten Frameworks gesehen, die innovative und kollaborative Lösungen bieten: [SvelteKit](https://kit.svelte.dev/), [Solid Start](https://www.solidjs.com/blog/introducing-solidstart), [Qwik City](https://qwik.builder.io/qwikcity/overview/). Storybook hat die Unterstützung für Vite als eines seiner Hauptmerkmale für [Storybook 7.0](https://storybook.js.org/blog/first-class-vite-support-in-storybook/) angekündigt. Deno [unterstützt jetzt Vite](https://www.youtube.com/watch?v=Zjojo9wdvmY). Die Akzeptanz von [Vitest](https://vitest.dev) nimmt explosionsartig zu und wird bald die Hälfte der npm-Downloads von Vite ausmachen. Nx investiert ebenfalls in das Ökosystem und [unterstützt Vite offiziell](https://nx.dev/packages/vite).
 
@@ -35,7 +35,7 @@ Vite 3 [wurde](./announcing-vite3.md) vor fünf Monaten veröffentlicht. Die wö
 
 Als Zeichen des Wachstums, das Vite und die damit verbundenen Projekte erfahren haben, hat sich das Vite-Ökosystem am 11. Oktober auf der [ViteConf 2022](https://viteconf.org/2022/replay) versammelt. Vertreter der wichtigsten Web-Frameworks und Tools erzählten Geschichten über Innovation und Zusammenarbeit. Und symbolisch wählte das Rollup-Team genau an diesem Tag, um [Rollup 3](https://rollupjs.org) zu veröffentlichen.
 
-Heute freut sich das Vite [Team](https://vite.dev/team) mit Unterstützung unserer Ökosystem-Partner, die Veröffentlichung von Vite 4 bekannt zu geben, das zur Build-Zeit von Rollup 3 angetrieben wird. Wir haben mit dem Ökosystem zusammengearbeitet, um einen reibungslosen Upgrade-Pfad für diese neue Hauptversion sicherzustellen. Vite verwendet jetzt [Rollup 3](https://github.com/vitejs/vite/issues/9870), was es uns ermöglicht hat, die interne Asset-Verarbeitung von Vite zu vereinfachen und viele Verbesserungen bietet. Die [Rollup 3 Versionshinweise finden Sie hier](https://github.com/rollup/rollup/releases/tag/v3.0.0).
+Heute freut sich das Vite [Team](https://vite.dev/team) mit Unterstützung unserer Ökosystem-Partner, die Veröffentlichung von Vite 4 bekannt zu geben, das zur Build-Zeit von Rollup 3 angetrieben wird. Wir haben mit dem Ökosystem zusammengearbeitet, um einen reibungslosen Upgrade-Pfad für diese neue Hauptversion sicherzustellen. Vite verwendet jetzt [Rollup 3](https://github.com/vitejs/vite/issues/9870), was es uns ermöglicht hat, die interne Asset-Verarbeitung von Vite zu vereinfachen und viele Verbesserungen bietet. Die [Rollup 3 Versionshinweise findest du hier](https://github.com/rollup/rollup/releases/tag/v3.0.0).
 
 ![Titelbild zur Ankündigung von Vite 4](/og-image-announcing-vite4.webp)
 
@@ -51,15 +51,15 @@ Dokumentationen in anderen Sprachen:
 - [日本語](https://ja.vite.dev/)
 - [Español](https://es.vite.dev/)
 
-Wenn Sie Vite kürzlich verwendet haben, empfehlen wir Ihnen das Lesen des [Warum Vite-Leitfadens](https://vite.dev/guide/why.html) und das Überprüfen der [Einführungsanleitung](https://vite.dev/guide/) und des [Funktionsleitfadens](https://vite.dev/guide/features). Wenn Sie sich beteiligen möchten, sind Beiträge auf [GitHub](https://github.com/vitejs/vite) willkommen. Fast [700 Mitwirkende](https://github.com/vitejs/vite/graphs/contributors) haben zu Vite beigetragen. Verfolgen Sie die Updates auf [Twitter](https://twitter.com/vite_js) und [Mastodon](https://webtoo.ls/@vite) oder arbeiten Sie mit anderen in unserer [Discord-Community](https://chat.vite.dev) zusammen.
+Wenn du Vite erst seit Kurzem verwendest, empfehlen wir dir das Lesen des [Warum Vite-Leitfadens](https://vite.dev/guide/why.html) und das Überprüfen der [Einführungsanleitung](https://vite.dev/guide/) und des [Funktionsleitfadens](https://vite.dev/guide/features). Wenn du dich beteiligen möchtest, sind Beiträge auf [GitHub](https://github.com/vitejs/vite) willkommen. Fast [700 Mitwirkende](https://github.com/vitejs/vite/graphs/contributors) haben zu Vite beigetragen. Verfolge die Updates auf [Twitter](https://twitter.com/vite_js) und [Mastodon](https://webtoo.ls/@vite) oder arbeite mit anderen in unserer [Discord-Community](https://chat.vite.dev) zusammen.
 
-## Spielen Sie mit Vite 4
+## Spiel mit Vite 4 {#start-playing-with-vite-4}
 
-Verwenden Sie `pnpm create vite`, um ein Vite-Projekt mit Ihrem bevorzugten Framework zu erstellen, oder öffnen Sie ein Starter-Template online, um mit Vite 4 zu experimentieren, indem Sie [vite.new](https://vite.new) verwenden.
+Verwende `pnpm create vite`, um ein Vite-Projekt mit deinem bevorzugten Framework zu erstellen, oder öffne ein Starter-Template online, um mit Vite 4 zu experimentieren, indem du [vite.new](https://vite.new) verwendest.
 
-Sie können auch `pnpm create vite-extra` ausführen, um Zugriff auf Vorlagen von anderen Frameworks und Laufzeiten (Solid, Deno, SSR und Bibliotheksstarter) zu erhalten. `create vite-extra`-Vorlagen sind auch verfügbar, wenn Sie `create vite` unter der Option `Others` ausführen.
+Du kannst auch `pnpm create vite-extra` ausführen, um Zugriff auf Vorlagen von anderen Frameworks und Laufzeiten (Solid, Deno, SSR und Bibliotheksstarter) zu erhalten. `create vite-extra`-Vorlagen sind auch verfügbar, wenn du `create vite` unter der Option `Others` ausführst.
 
-Beachten Sie, dass Vite-Startervorlagen als Spielwiese zum Testen von Vite mit verschiedenen Frameworks gedacht sind. Wenn Sie Ihr nächstes Projekt erstellen, empfehlen wir, sich an die von jedem Framework empfohlenen Starter zu wenden. Einige Frameworks leiten jetzt in `create vite` auch zu ihren Startvorlagen weiter (`create-vue` und `Nuxt 3` für Vue sowie `SvelteKit` für Svelte).
+Beachte, dass Vite-Startervorlagen als Spielwiese zum Testen von Vite mit verschiedenen Frameworks gedacht sind. Wenn du dein nächstes Projekt erstellst, empfehlen wir, dich an die von jedem Framework empfohlenen Starter zu wenden. Einige Frameworks leiten jetzt in `create vite` auch zu ihren Startvorlagen weiter (`create-vue` und `Nuxt 3` für Vue sowie `SvelteKit` für Svelte).
 
 ## Neues React-Plugin mit SWC während der Entwicklung
 
@@ -77,7 +77,7 @@ mit einem kleinen Paket-Footprint und der Flexibilität bietet, die Babel-Transf
 
 ## Browserkompatibilität
 
-Das moderne Browser-Build zielt standardmäßig auf `safari14` ab, um eine breitere ES2020-Kompatibilität zu erreichen. Dies bedeutet, dass moderne Builds jetzt [`BigInt`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigInt) verwenden können und der [Nullish Coalescing-Operator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing) nicht mehr transpiliert wird. Wenn Sie ältere Browser unterstützen müssen, können Sie [`@vitejs/plugin-legacy`](https://github.com/vitejs/vite/tree/main/packages/plugin-legacy) wie gewohnt hinzufügen.
+Das moderne Browser-Build zielt standardmäßig auf `safari14` ab, um eine breitere ES2020-Kompatibilität zu erreichen. Dies bedeutet, dass moderne Builds jetzt [`BigInt`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigInt) verwenden können und der [Nullish Coalescing-Operator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing) nicht mehr transpiliert wird. Wenn du ältere Browser unterstützen musst, kannst du [`@vitejs/plugin-legacy`](https://github.com/vitejs/vite/tree/main/packages/plugin-legacy) wie gewohnt hinzufügen.
 
 ## Importieren von CSS als Zeichenkette
 
@@ -93,22 +93,22 @@ Diese doppelte Ladung konnte auftreten, da eine `.css`-Datei ausgegeben wird und
 import stuff from './global.css?inline'
 ```
 
-Weitere Informationen finden Sie im [Migrationsleitfaden](https://v4.vite.dev/guide/migration.html).
+Weitere Informationen findest du im [Migrationsleitfaden](https://v4.vite.dev/guide/migration.html).
 
 ## Umgebungsvariablen
 
-Vite verwendet jetzt `dotenv` 16 und `dotenv-expand` 9 (zuvor `dotenv` 14 und `dotenv-expand` 5). Wenn Sie einen Wert einschließlich `#` oder `` ` `` haben, müssen Sie sie in Anführungszeichen setzen.
+Vite verwendet jetzt `dotenv` 16 und `dotenv-expand` 9 (zuvor `dotenv` 14 und `dotenv-expand` 5). Wenn du einen Wert hast, der `#` oder `` ` `` enthält, musst du ihn in Anführungszeichen setzen.
 
 ```diff
 -VITE_APP=ab#cd`ef
 +VITE_APP="ab#cd`ef"
 ```
 
-Weitere Details finden Sie in den Änderungsprotokollen von [`dotenv`](https://github.com/motdotla/dotenv/blob/master/CHANGELOG.md) und [`dotenv-expand`](https://github.com/motdotla/dotenv-expand/blob/master/CHANGELOG.md).
+Weitere Details findest du in den Änderungsprotokollen von [`dotenv`](https://github.com/motdotla/dotenv/blob/master/CHANGELOG.md) und [`dotenv-expand`](https://github.com/motdotla/dotenv-expand/blob/master/CHANGELOG.md).
 
 ## Weitere Funktionen
 
-- CLI-Verknüpfungen (drücken Sie während der Entwicklung `h`, um sie alle zu sehen) ([#11228](https://github.com/vitejs/vite/pull/11228))
+- CLI-Verknüpfungen (drücke während der Entwicklung `h`, um sie alle zu sehen) ([#11228](https://github.com/vitejs/vite/pull/11228))
 - Unterstützung für patch-package beim Vorab-Bündeln von Abhängigkeiten ([#10286](https://github.com/vitejs/vite/issues/10286))
 - Sauberere Build-Protokolle ([#10895](https://github.com/vitejs/vite/issues/10895)) und Wechsel zu `kB`, um sich an Browser-Entwicklungstools anzupassen ([#10982](https://github.com/vitejs/vite/issues/10982))
 - Verbesserte Fehlermeldungen während der SSR ([#11156](https://github.com/vitejs/vite/issues/11156))
@@ -123,13 +123,11 @@ Vite kümmert sich um seinen Footprint, um die Installation zu beschleunigen, in
 
 ### Framework-Plugins aus dem Core
 
-[`@vitejs/plugin-vue`](https://github.com/vitejs/vite-plugin-vue) und [`@vitejs/plugin-react`](https://github.com/vitejs/vite-plugin-react) waren seit den ersten Versionen von Vite Teil des Vite Core-Monorepos. Dies half uns, ein enges Feedback-Loop zu erhalten, wenn Änderungen vorgenommen wurden, da Core und die Plugins zusammen getestet und veröffentlicht wurden. Mit [vite-ecosystem-ci](https://github.com/vitejs/vite-ecosystem-ci) können wir dieses Feedback mit diesen Plugins entwickeln, die in unabhängigen Repositories entwickelt wurden. Daher wurden sie ab Vite 4 [aus dem Vite Core-Monorepo entfernt](https://github.com/vitejs/vite/pull/11158). Dies ist bedeutend für Vites framework-agnostische Geschichte und wird es uns ermöglichen, unabhängige Teams aufzubauen, um jedes der Plugins zu pflegen. Wenn Sie Fehler melden oder Funktionen anfordern möchten, erstellen Sie bitte ab sofort Issues in den neuen Repositories: [`vitejs/vite-plugin-vue`](https://github.com/vitejs/vite-plugin-vue) und [`vitejs/vite-plugin-react`](https://github.com/vitejs/vite-plugin-react).
+[`@vitejs/plugin-vue`](https://github.com/vitejs/vite-plugin-vue) und [`@vitejs/plugin-react`](https://github.com/vitejs/vite-plugin-react) waren seit den ersten Versionen von Vite Teil des Vite Core-Monorepos. Dies half uns, ein enges Feedback-Loop zu erhalten, wenn Änderungen vorgenommen wurden, da Core und die Plugins zusammen getestet und veröffentlicht wurden. Mit [vite-ecosystem-ci](https://github.com/vitejs/vite-ecosystem-ci) können wir dieses Feedback mit diesen Plugins entwickeln, die in unabhängigen Repositories entwickelt wurden. Daher wurden sie ab Vite 4 [aus dem Vite Core-Monorepo entfernt](https://github.com/vitejs/vite/pull/11158). Dies ist bedeutend für Vites framework-agnostische Geschichte und wird es uns ermöglichen, unabhängige Teams aufzubauen, um jedes der Plugins zu pflegen. Wenn du Fehler melden oder Funktionen anfordern möchtest, erstelle bitte ab sofort Issues in den neuen Repositories: [`vitejs/vite-plugin-vue`](https://github.com/vitejs/vite-plugin-vue) und [`vitejs/vite-plugin-react`](https://github.com/vitejs/vite-plugin-react).
 
 ### Verbesserungen von vite-ecosystem-ci
 
-[vite-ecosystem-ci](https://github.com/vitejs/vite-ecosystem-ci) erweitert die CI von Vite, indem es bedarfsgesteuerte Statusberichte über den Zustand der CIs von [den meisten wichtigen Downstream-Projekten](https://github.com/vitejs/vite-ecosystem-ci/tree/main/tests) bereitstellt. Wir führen vite-ecosystem-ci drei Mal pro Woche gegen den Hauptzweig von Vite aus und erhalten rechtzeitig Berichte, bevor eine Regression eingeführt wird. Vite 4 wird bald mit den meisten Projekten kompatibel sein, die Vite verwenden und bereits Branches mit den erforderlichen Änderungen vorbereitet haben und sie in den nächsten Tagen veröffentlichen werden
-
-. Wir können vite-ecosystem-ci auch on-demand auf PRs ausführen, indem Sie `/ecosystem-ci run` in einem Kommentar verwenden, um [die Auswirkungen von Änderungen zu kennen](https://github.com/vitejs/vite/pull/11269#issuecomment-1343365064), bevor sie den Hauptzweig erreichen.
+[vite-ecosystem-ci](https://github.com/vitejs/vite-ecosystem-ci) erweitert die CI von Vite, indem es bedarfsgesteuerte Statusberichte über den Zustand der CIs von [den meisten wichtigen Downstream-Projekten](https://github.com/vitejs/vite-ecosystem-ci/tree/main/tests) bereitstellt. Wir führen vite-ecosystem-ci drei Mal pro Woche gegen den Hauptzweig von Vite aus und erhalten rechtzeitig Berichte, bevor eine Regression eingeführt wird. Vite 4 wird bald mit den meisten Projekten kompatibel sein, die Vite verwenden und bereits Branches mit den erforderlichen Änderungen vorbereitet haben und sie in den nächsten Tagen veröffentlichen werden. Wir können vite-ecosystem-ci auch on-demand auf PRs ausführen, indem wir `/ecosystem-ci run` in einem Kommentar verwenden, um [die Auswirkungen von Änderungen zu kennen](https://github.com/vitejs/vite/pull/11269#issuecomment-1343365064), bevor sie den Hauptzweig erreichen.
 
 ## Danksagungen
 
@@ -139,6 +137,6 @@ Wir danken auch Einzelpersonen und Unternehmen, die das Vite-Team unterstützen,
 
 ## Nächste Schritte
 
-Unser unmittelbarer Fokus wird darauf liegen, neu eröffnete Issues zu triagieren, um mögliche Regressionen zu vermeiden. Wenn Sie sich beteiligen und uns bei der Verbesserung von Vite unterstützen möchten, schlagen wir vor, mit der Triage von Issues zu beginnen. Treten Sie [unserem Discord](https://chat.vite.dev) bei und melden Sie sich im `#contributing`-Kanal. Verbessern Sie unsere `#docs`-Geschichte und `#help`-en Sie anderen. Wir müssen weiterhin eine hilfreiche und einladende Community für die nächste Welle von Benutzern aufbauen, da die Akzeptanz von Vite weiterhin wächst.
+Unser unmittelbarer Fokus wird darauf liegen, neu eröffnete Issues zu triagieren, um mögliche Regressionen zu vermeiden. Wenn du dich beteiligen und uns bei der Verbesserung von Vite unterstützen möchtest, schlagen wir vor, mit der Triage von Issues zu beginnen. Tritt [unserem Discord](https://chat.vite.dev) bei und melde dich im `#contributing`-Kanal. Verbessere unsere `#docs`-Geschichte und hilf anderen in `#help`. Wir müssen weiterhin eine hilfreiche und einladende Community für die nächste Welle von Benutzern aufbauen, da die Akzeptanz von Vite weiterhin wächst.
 
 Es gibt viele offene Baustellen, um die DX von allen zu verbessern, die Vite gewählt haben, um ihre Frameworks zu betreiben und ihre Apps zu entwickeln. Weiter so!
