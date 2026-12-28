@@ -100,7 +100,19 @@ const plugin = {
 
 Vor Oxc 0.164.0 / Rolldown 1.6.0 / Vite 8.4.6 wurden Standard-Dekoratoren nicht unterstützt, und diese Seite empfahl, Babel- oder SWC-Plugins zu verwenden. Inzwischen werden sie unterstützt, und Sie können diese Plugins entfernen.
 
-Um Standard-Dekoratoren in JS-Dateien während der Entwicklung zu transformieren, setzen Sie wie bisher [`oxc.exclude: []`](/config/shared-options#oxc).
+Vite transformiert `.js`- und `.mjs`-Dateien während der Entwicklung standardmäßig nicht. Um darin Standard-Dekoratoren zu verwenden, setzen Sie [`oxc.include` und `oxc.exclude`](/config/shared-options#oxc):
+
+```js
+import { defineConfig } from 'vite'
+
+export default defineConfig({
+  oxc: {
+    include: /\.m?[jt]sx?$/,
+    // .js- und .mjs-Dateien in node_modules weiterhin überspringen
+    exclude: /\/node_modules\/.*\.m?js$/,
+  },
+})
+```
 
 :::
 
