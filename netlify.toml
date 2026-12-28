@@ -3,4 +3,4 @@
 
 [build]
   publish = "docs/.vitepress/dist"
-  command = "corepack enable && pnpm install --frozen-lockfile && pnpm docs:build"
+  command = "npm install -g pnpm@12 && pnpm install --frozen-lockfile && pnpm docs:build"
