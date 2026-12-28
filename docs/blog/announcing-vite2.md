@@ -53,7 +53,7 @@ Die [programmatische API](https://vite.dev/guide/api-javascript.html) wurde eben
 
 ### esbuild-angetriebene Vorbündelung von Abhängigkeiten
 
-Da Vite ein nativer ESM-Entwicklungsserver ist, werden Abhängigkeiten vorgebündelt, um die Anzahl der Browseranfragen zu reduzieren und die Konvertierung von CommonJS in ESM zu bewältigen. Früher tat Vite dies mit Rollup, und in 2.0 verwendet es nun `esbuild`, was zu einer 10-100x schnelleren Vorbündelung von Abhängigkeiten führt. Als Referenz: Der Kaltstart einer Testanwendung mit starken Abhängigkeiten wie React Material UI dauerte früher 28 Sekunden auf einem MacBook Pro mit M1-Power und dauert jetzt nur noch ~1,5 Sekunden. Du kannst ähnliche Verbesserungen erwarten, wenn du von einem traditionellen Bundler-basierten Setup wechseln.
+Da Vite ein nativer ESM-Entwicklungsserver ist, werden Abhängigkeiten vorgebündelt, um die Anzahl der Browseranfragen zu reduzieren und die Konvertierung von CommonJS in ESM zu bewältigen. Früher tat Vite dies mit Rollup, und in 2.0 verwendet es nun `esbuild`, was zu einer 10-100x schnelleren Vorbündelung von Abhängigkeiten führt. Als Referenz: Der Kaltstart einer Testanwendung mit starken Abhängigkeiten wie React Material UI dauerte früher 28 Sekunden auf einem MacBook Pro mit M1-Power und dauert jetzt nur noch ~1,5 Sekunden. Du kannst ähnliche Verbesserungen erwarten, wenn du von einem traditionellen Bundler-basierten Setup wechselst.
 
 ### Erstklassige CSS-Unterstützung
 

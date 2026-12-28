@@ -115,7 +115,7 @@ Für Projekte, die den [React Compiler](https://react.dev/learn/react-compiler) 
 
 Weitere Details findest du in den [Release Notes](https://github.com/vitejs/vite-plugin-react/releases/tag/plugin-react%406.0.0).
 
-Beachte, dass v5 weiterhin mit Vite 8 funktioniert, sodass du das Plugin auch erst nach dem Upgrade von Vite aktualisieren können.
+Beachte, dass v5 weiterhin mit Vite 8 funktioniert, sodass du das Plugin auch erst nach dem Upgrade von Vite aktualisieren kannst.
 
 ## Ausblick
 

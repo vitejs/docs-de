@@ -208,7 +208,7 @@ Konfiguriert die Optionen der WebSocket-Verbindung. Setze den Wert auf `false`, 
 - `host` – Host des WebSocket-Servers
 - `port` – Port des WebSocket-Servers
 - `path` – WebSocket-Pfad
-- `clientPort` – Überschreibt den Port nur auf der Clientseite, sodass du das WebSocket auf einem anderen Port bereitstellen können als dem, auf dem der Clientcode danach sucht
+- `clientPort` – Überschreibt den Port nur auf der Clientseite, sodass du das WebSocket auf einem anderen Port bereitstellen kannst als dem, auf dem der Clientcode danach sucht
 - `timeout` – Verbindungs-Timeout in Millisekunden (Standard: 30000)
 - `server` – Verwendet einen eigenen HTTP-Server für WebSocket-Verbindungen
 

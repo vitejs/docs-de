@@ -48,7 +48,7 @@ Bedingungen, die beim Importieren von externalisierten direkten Abhängigkeiten 
 
 :::tip
 
-Falls du diese Option nutzt, dann stell sicher, dass du Node mit dem Flag [`--conditions`](https://nodejs.org/docs/latest/api/cli.html#-c-condition---conditionscondition) und denselben Werten sowohl in der Entwicklung als auch beim Build ausführen, um ein konsistentes Verhalten zu erzielen.
+Falls du diese Option nutzt, dann stell sicher, dass du Node mit dem Flag [`--conditions`](https://nodejs.org/docs/latest/api/cli.html#-c-condition---conditionscondition) und denselben Werten sowohl in der Entwicklung als auch beim Build ausführst, um ein konsistentes Verhalten zu erzielen.
 
 Wenn du beispielsweise `['node', 'custom']` festlegst, solltest du `NODE_OPTIONS='--conditions custom' vite` in der Entwicklungsumgebung und `NODE_OPTIONS="--conditions custom" node ./dist/server.js` nach dem Build ausführen.
 

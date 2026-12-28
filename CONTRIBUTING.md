@@ -57,7 +57,7 @@ Einige Fehler werden aufgrund der Abstraktionsebenen und der sandboxartigen Natu
 
 ## Testen von Vite mit externen Paketen
 
-Vielleicht möchtest du deine lokal geänderte Kopie von Vite gegen ein anderes Paket testen, das mit Vite erstellt wurde. Bei pnpm kannst du nach dem Erstellen von Vite das [`pnpm.overrides`](https://pnpm.io/package_json#pnpmoverrides) verwenden. Beachte, dass `pnpm.overrides` in der Root-`package.json` angegeben sein muss und du das Paket zuerst als Abhängigkeit in der Root-`package.json` auflisten müssen:
+Vielleicht möchtest du deine lokal geänderte Kopie von Vite gegen ein anderes Paket testen, das mit Vite erstellt wurde. Bei pnpm kannst du nach dem Erstellen von Vite das [`pnpm.overrides`](https://pnpm.io/package_json#pnpmoverrides) verwenden. Beachte, dass `pnpm.overrides` in der Root-`package.json` angegeben sein muss und du das Paket zuerst als Abhängigkeit in der Root-`package.json` auflisten musst:
 
 ```json
 {
@@ -204,7 +204,7 @@ Wir haben bereits viele Konfigurationsoptionen, und wir sollten Probleme nicht d
 
 - Die Commit-Nachrichten müssen dem [Commit-Nachrichten-Konvention](./.github/commit-convention.md) folgen, damit Änderungsprotokolle automatisch generiert werden können. Commit-Nachrichten werden automatisch vor dem Commit validiert (durch Aufrufen von [Git Hooks](https://git-scm.com/docs/githooks) über [yorkie](https://github.com/yyx990803/yorkie)).
 
-- Du musst dir keine Gedanken über den Code-Stil machen, solange du die Entwicklungsabhängigkeiten installiert haben - geänderte Dateien werden automatisch mit Prettier bei Commit formatiert (durch Aufrufen von [Git Hooks](https://git-scm.com/docs/githooks) über [yorkie](https://github.com/yyx990803/yorkie)).
+- Du musst dir keine Gedanken über den Code-Stil machen, solange du die Entwicklungsabhängigkeiten installiert hast - geänderte Dateien werden automatisch mit Prettier bei Commit formatiert (durch Aufrufen von [Git Hooks](https://git-scm.com/docs/githooks) über [yorkie](https://github.com/yyx990803/yorkie)).
 
 ## Wartungsrichtlinien
 
