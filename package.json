@@ -40,7 +40,7 @@
     "@algolia/client-search": "5.68.0",
     "@eslint/js": "10.0.1",
     "@iconify/vue": "5.0.6",
-    "@shikijs/vitepress-twoslash": "4.8.2",
+    "@shikijs/vitepress-twoslash": "4.8.3",
     "@types/express": "5.0.6",
     "@types/node": "26.6.12",
     "@types/react": "19.3.4",
